@@ -89,7 +89,7 @@ The cap on one tool's output is `context_window * 3.5 * output_cap_share` charac
 
 | Key | Default | What it changes |
 |---|---:|---|
-| `repeat_limit` | `3` | The identical call at this count in a row is refused by the repeat guard. A command is refused only if its earlier runs failed the same way. |
+| `repeat_limit` | `3` | The identical call at this count in a row is refused by the repeat guard. So is an identical `edit_file` or `write_file` alternating with one other identical call this many times. A command is refused only if its earlier runs failed the same way. |
 | `stuck_limit` | `2` | After this many repeat-guard refusals in a task, tools are taken away and the model must report. The task ends with reason `stuck_guard`. |
 | `main_max_steps` | `60` | The main agent's step limit. Reaching it asks for a wrap-up and ends with reason `step_limit`. Helpers keep `agents.max_steps`. |
 | `max_follow_ups` | `2` | How many times the model is reminded to follow through on a promised action in one task. |

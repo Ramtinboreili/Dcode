@@ -351,3 +351,22 @@ def test_a_call_with_broken_arguments_leaves_no_payload_in_history(isolated):
     assert "Invalid JSON arguments" in next(m for m in agent.messages if m["role"] == "tool")["content"]
     assert not (isolated / "a.py").exists()
     assert "x" * 100 not in json.dumps(llm.calls[-1])
+
+
+def test_an_edit_and_a_read_going_round_in_circles_are_stopped(isolated):
+    """long-build-tool on gemma4: the same failed edit and the same read, 15 times, for 40 minutes."""
+    (isolated / "a.py").write_text("x = 1\n")
+    edit, read = call("edit_file", '{"path": "a.py", "old_text": "nope", "new_text": "y"}'), call("read_file", '{"path": "a.py"}')
+    agent, llm = _agent(scripted(*[AssistantTurn(tool_calls=[dict(c, function=dict(c["function"]))]) for _ in range(3) for c in (edit, read)],
+                                 AssistantTurn(content="stopped")))
+    agent.run_turn("change it")
+    results = [m["content"] for m in agent.messages if m["role"] == "tool"]
+    assert "nothing changed" in results[-1] and "nothing changed" not in results[-2]
+
+
+def test_polling_with_two_commands_is_not_a_loop(isolated):
+    wait, look = call("run_command", '{"command": "true"}'), call("run_command", '{"command": "echo up"}')
+    agent, llm = _agent(scripted(*[AssistantTurn(tool_calls=[dict(c, function=dict(c["function"]))]) for _ in range(3) for c in (wait, look)],
+                                 AssistantTurn(content="stopped")), permission_mode="auto")
+    agent.run_turn("wait for it")
+    assert not any("nothing changed" in m["content"] for m in agent.messages if m["role"] == "tool")

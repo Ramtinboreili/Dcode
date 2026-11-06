@@ -98,6 +98,15 @@ def _call_signature(name: str, args: dict[str, Any]) -> str:
     return f"{name}:{json.dumps(args, sort_keys=True)}"
 
 
+def _edit_cycle_partner(recent: list[str], limit: int) -> str:
+    """The other tool's name when the last calls just alternate A, B, A, B with identical arguments and one of
+    them edits a file: an identical edit can't work the next time. Other pairs may be polling, which is fine."""
+    if len(recent) < 2 * limit or recent[-1] == recent[-2] or len({*recent[-1::-2]}) != 1 or len({*recent[-2::-2]}) != 1:
+        return ""
+    names = recent[-1].split(":", 1)[0], recent[-2].split(":", 1)[0]
+    return names[1] if {"edit_file", "write_file"} & set(names) else ""
+
+
 def _failed(output: str) -> bool:
     """A command result that says it went wrong (a refusal, a timeout or a non-zero exit)."""
     return "(return code:" in output or output.startswith(("Not run:", "Command timed out")) or "(stopped after" in output
@@ -1004,8 +1013,16 @@ class Agent:
             return self._refuse("invalid_arguments", "Invalid JSON arguments. Call the tool again with valid JSON.")
         signature = _call_signature(name, args)
         limit = self.config.experiment["repeat_limit"]
-        self._repeat = (self._repeat + [signature])[-limit:]
-        same = len(self._repeat) == limit and len(set(self._repeat)) == 1
+        self._repeat = (self._repeat + [signature])[-2 * limit:]
+        last = self._repeat[-limit:]
+        same = len(last) == limit and len(set(last)) == 1
+        other = _edit_cycle_partner(self._repeat, limit)
+        if other:
+            self._stuck += 1
+            return self._refuse("repeat_guard", (
+                f"You repeated {name} and {other} with identical arguments {limit} times each and nothing changed. "
+                "Doing it again won't help: change the text you are matching (a smaller edit, copied exactly from "
+                "the file), rewrite the file, or ask the user."))
         if same and name == "run_command":
             # Running a command again is normal (tests after a fix); the same failure each time is not.
             outputs = self._command_outputs[-(limit - 1):]
