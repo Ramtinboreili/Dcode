@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Gemma 4's own tool-call format is read when it arrives as text**, with or without its opening token. On diffusiongemma, 16 of 42 tasks used to end silently, the call taken for the final answer. Its reasoning tokens no longer reach answers.
+- **Broken tool arguments never go back to the server.** One such call made vLLM answer 400 to every later request and killed the task.
+- **The repeat guard catches an identical edit going round in circles** with one other identical call, not just identical calls in a row.
+
 ## 0.8.0 — a research instrument: tracing, experiments and a benchmark
 
 Off unless asked for, except the fixes and counting below. See `docs/research/`.
