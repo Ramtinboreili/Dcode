@@ -49,6 +49,12 @@ _HARMONY_TOKENS_RE = re.compile(r"<\|(start|end|call|channel|message|constrain|r
 _TOOL_CODE_RE = re.compile(r"```tool_code\s*\n(.*?)```", re.DOTALL)
 _FENCE_RE = re.compile(r"```(?:json|tool_call|tool|tools)?\s*\n?(\{.*?\}|\[.*?\])\s*```", re.DOTALL)
 _PYTHON_TAG = "<|python_tag|>"
+_GEMMA_MARKS = ("<|tool_call>", "<tool_call|>", '<|"|>')
+_GEMMA_STRING = '<|"|>'
+_GEMMA_CALL_RE = re.compile(r"(?:<\|tool_call>\s*)?\bcall:([\w.-]+)\s*(?=\{)")
+_GEMMA_KEY_RE = re.compile(r"\s*(?:<\|\"\|>)?([\w.-]+)(?:<\|\"\|>)?\s*:")
+_GEMMA_BARE_RE = re.compile(r"[^,}\]]*")
+_GEMMA_TOKENS_RE = re.compile(r"<\|channel>\s*thought\b.*?<channel\|>|<\|?(?:channel|tool_call|tool_response)\|?>", re.DOTALL)
 
 
 def _json_at(text: str, start: int = 0) -> tuple[Any, int] | None:
@@ -189,6 +195,79 @@ def _mistral(text: str, known: set[str]) -> list[Call]:
     return calls
 
 
+def _gemma_value(text: str, index: int) -> tuple[Any, int]:
+    """A value of Gemma 4's call syntax and where it ends; ValueError when it is cut off or malformed."""
+    while index < len(text) and text[index].isspace():
+        index += 1
+    if text.startswith(_GEMMA_STRING, index):
+        start = index + len(_GEMMA_STRING)
+        end = text.find(_GEMMA_STRING, start)
+        if end < 0:
+            raise ValueError("unterminated string")
+        return text[start:end], end + len(_GEMMA_STRING)
+    if text.startswith("{", index):
+        return _gemma_object(text, index)
+    if text.startswith("[", index):
+        items: list[Any] = []
+        index += 1
+        while True:
+            while index < len(text) and text[index] in " \t\r\n,":
+                index += 1
+            if index >= len(text):
+                raise ValueError("unterminated list")
+            if text[index] == "]":
+                return items, index + 1
+            value, index = _gemma_value(text, index)
+            items.append(value)
+    match = _GEMMA_BARE_RE.match(text, index)
+    bare = match.group(0).strip() if match else ""
+    if not bare or match is None or match.end() >= len(text):
+        raise ValueError("no value")
+    try:
+        return json.loads(bare), match.end()  # numbers, true, false, null
+    except json.JSONDecodeError:
+        return bare, match.end()
+
+
+def _gemma_object(text: str, index: int) -> tuple[dict[str, Any], int]:
+    found: dict[str, Any] = {}
+    index += 1
+    while True:
+        while index < len(text) and text[index] in " \t\r\n,":
+            index += 1
+        if index >= len(text):
+            raise ValueError("unterminated object")
+        if text[index] == "}":
+            return found, index + 1
+        match = _GEMMA_KEY_RE.match(text, index)
+        if not match:
+            raise ValueError("no key")
+        found[match.group(1)], index = _gemma_value(text, match.end())
+
+
+def _gemma(text: str, known: set[str]) -> tuple[str, list[Call]]:
+    """Gemma 4's own format. A server that misses it, or eats its opening token, hands it over as text."""
+    calls: list[Call] = []
+    kept, index = [], 0
+    while True:
+        match = _GEMMA_CALL_RE.search(text, index)
+        if not match:
+            break
+        name = short_name(match.group(1), known)
+        try:
+            args, end = _gemma_object(text, match.end())
+        except ValueError:
+            args, end = None, match.end()
+        if name in known and args is not None:
+            kept.append(text[index:match.start()])
+            calls.append((name, args))
+        else:
+            kept.append(text[index:end])
+        index = end
+    kept.append(text[index:])
+    return _GEMMA_TOKENS_RE.sub("", "".join(kept)).strip(), calls
+
+
 def parse(content: str, known: Iterable[str]) -> tuple[str, list[Call]]:
     """(the text without the calls, the calls). Unknown tool names are left alone, as prose."""
     known = set(known)
@@ -223,6 +302,10 @@ def parse(content: str, known: Iterable[str]) -> tuple[str, list[Call]]:
         calls = _mistral(text, known)
         if calls:
             return text.split("[TOOL_CALLS]", 1)[0].strip(), calls
+    if any(mark in text for mark in _GEMMA_MARKS):
+        remaining, calls = _gemma(text, known)
+        if calls:
+            return remaining, calls
     if "to=" in text and "<|" in text:
         calls, cut = [], len(text)
         for match in _HARMONY_RE.finditer(text):

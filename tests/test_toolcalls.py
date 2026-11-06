@@ -45,6 +45,14 @@ KNOWN = ["read_file", "run_command", "edit_file", "git_status", "list_files"]
      [("read_file", {"path": "a.py", "start_line": 3})]),
     ("Gemini-style print", '```tool_code\nprint(default_api.run_command(command="ls"))\n```',
      [("run_command", {"command": "ls"})]),
+    ("Gemma 4 native", '<|tool_call>call:read_file{path:<|"|>manifests/cleanup.yaml<|"|>}<tool_call|>',
+     [("read_file", {"path": "manifests/cleanup.yaml"})]),
+    ("Gemma 4, opening token eaten", 'call:list_files{path:<|"|>.<|"|>}<tool_call|>',
+     [("list_files", {"path": "."})]),
+    ("Gemma 4, after an empty thought", '<|channel>thought\n<channel|>call:list_files{path:<|"|>.<|"|>}<tool_call|>',
+     [("list_files", {"path": "."})]),
+    ("Gemma 4, a number", '<|tool_call>call:read_file{path:<|"|>a.py<|"|>,start_line:1}<tool_call|>',
+     [("read_file", {"path": "a.py", "start_line": 1})]),
     ("gpt-oss harmony leak", '<|channel|>commentary to=functions.run_command <|constrain|>json<|message|>'
      '{"command": "pytest -q"}<|call|>', [("run_command", {"command": "pytest -q"})]),
     ("fenced JSON", '```json\n{"name": "run_command", "parameters": {"command": "ls"}}\n```',
@@ -75,3 +83,21 @@ def test_the_words_around_a_call_stay():
 ])
 def test_unknown_tools_and_prose_are_left_alone(text):
     assert parse(text, KNOWN) == (text, [])
+
+
+def test_gemma_multiline_strings_and_nesting_survive():
+    text = ('<|tool_call>call:write_file{content:<|"|>def f(a, b):\n    return {"x": a}  # call:read_file{no}\n<|"|>,'
+            'path:<|"|>utils/f.py<|"|>}<tool_call|>'
+            '<|tool_call>call:todo_write{items:[{status:<|"|>pending<|"|>,text:<|"|>a, b<|"|>},{done:true}]}<tool_call|>')
+    remaining, calls = parse(text, [*KNOWN, "write_file", "todo_write"])
+    assert calls == [("write_file", {"content": 'def f(a, b):\n    return {"x": a}  # call:read_file{no}\n', "path": "utils/f.py"}),
+                     ("todo_write", {"items": [{"status": "pending", "text": "a, b"}, {"done": True}]})]
+    assert remaining == ""
+
+
+def test_gemma_text_around_calls_stays_and_prose_is_not_a_call():
+    remaining, calls = parse('Let me look.\n<|tool_call>call:read_file{path:<|"|>a<|"|>}<tool_call|>', KNOWN)
+    assert (remaining, calls) == ("Let me look.", [("read_file", {"path": "a"})])
+    for prose in ("use call:read_file{path:a} in the docs", 'call:read_file{path:<|"|>cut off',
+                  '<|tool_call>call:rm_rf{path:<|"|>/<|"|>}<tool_call|>'):
+        assert parse(prose, KNOWN) == (prose, [])

@@ -49,7 +49,7 @@ FAMILIES: dict[str, Family] = {f.key: f for f in (
     Family("gemini", "Gemini", least_effort="low", note="reasoning_effort; keeps thought signatures on tool calls"),
     Family("gemini-flash", "Gemini Flash", least_effort="none",
            note="reasoning_effort (none switches thinking off); keeps thought signatures"),
-    Family("gemma", "Gemma", thinking="fixed", note="reads tool_code blocks as tool calls"),
+    Family("gemma", "Gemma", thinking="fixed", note="reads Gemma call tokens and tool_code blocks as tool calls"),
     Family("gemma-legacy", "Gemma 2", thinking="fixed", system_role=False,
            note="no system role: the instructions go into the first message"),
     Family("qwen", "Qwen3", thinking="template", note="thinking on/off through the chat template"),

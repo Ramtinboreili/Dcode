@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 
+from conftest import make_config
+
 from dcode.llm import AssistantTurn, LLMClient, parse_text_tool_calls, strip_thinking
 
 KNOWN = ["read_file", "run_command"]
@@ -55,3 +57,13 @@ def test_leaked_markup_is_stripped_from_tool_calls():
     turn = LLMClient._finish(AssistantTurn(tool_calls=[
         {"id": "c1", "type": "function", "function": {"name": "git_diff</｜DSML｜ parameter>", "arguments": "{}"}}]), tools)
     assert turn.tool_calls[0]["function"]["name"] == "git_diff"
+
+
+def test_gemma_thought_tokens_never_reach_the_answer():
+    assert strip_thinking("<|channel>thought\nplan<channel|>Answer") == "Answer"
+    assert strip_thinking("<channel|>I have implemented it.") == "I have implemented it."  # opening token eaten
+    assert strip_thinking("<|channel>thought\nnever closed") == ""
+    turn = LLMClient._finish(AssistantTurn(content='<|channel>thought\nlook first<channel|>call:read_file{path:<|"|>x<|"|>}'
+                                                   "<tool_call|>"), [{"function": {"name": "read_file"}}])
+    assert turn.content == "" and turn.reasoning == "look first"
+    assert json.loads(turn.tool_calls[0]["function"]["arguments"]) == {"path": "x"}

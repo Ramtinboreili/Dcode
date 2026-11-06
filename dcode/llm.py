@@ -60,6 +60,9 @@ _THINK_BODY_RE = re.compile(r"<think>(.*?)(?:</think>|\Z)", re.DOTALL | re.IGNOR
 _HARMONY_THOUGHT_RE = re.compile(r"<\|channel\|>\s*analysis\s*<\|message\|>(.*?)(?:<\|end\|>|\Z)", re.DOTALL)
 _HARMONY_FINAL = "<|channel|>final<|message|>"
 _HARMONY_TOKEN_RE = re.compile(r"<\|(start|end|return|channel|message|constrain)\|>")
+# Gemma 4 on a server without its reasoning parser: "<|channel>thought\n…<channel|>answer"; the opening token can be missing.
+_GEMMA_THOUGHT_RE = re.compile(r"<\|channel>\s*thought\b(.*?)<channel\|>", re.DOTALL)
+_GEMMA_THOUGHT_END = "<channel|>"
 
 _TOOL_NAME_RE = re.compile(r"[A-Za-z_][\w.:-]*")
 _JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
@@ -168,11 +171,14 @@ def thinking_text(text: str) -> str:
     if "</think>" in rest and "<think>" not in rest.lower():
         parts.insert(0, rest.rsplit("</think>", 1)[0].replace("</think>", "").strip())
     parts += [m.strip() for m in _HARMONY_THOUGHT_RE.findall(text)]
+    parts += [m.strip() for m in _GEMMA_THOUGHT_RE.findall(text)]
     return "\n\n".join(p for p in parts if p)
 
 
 def strip_thinking(text: str) -> str:
     text = text or ""
+    if _GEMMA_THOUGHT_END in text:
+        text = text.rsplit(_GEMMA_THOUGHT_END, 1)[1]
     if _HARMONY_FINAL in text:
         text = text.rsplit(_HARMONY_FINAL, 1)[1]
     elif "<|channel|>" in text:
@@ -180,7 +186,7 @@ def strip_thinking(text: str) -> str:
     text = _HARMONY_TOKEN_RE.sub("", text) if "<|" in text else text
     text = _THINK_RE.sub("", text)
     # An unclosed <think> at the start means the whole thing was reasoning.
-    if text.lstrip().lower().startswith("<think>"):
+    if text.lstrip().lower().startswith(("<think>", "<|channel>thought")):
         return ""
     if "</think>" in text:  # the opening tag was in the prompt: everything before the close is reasoning
         text = text.rsplit("</think>", 1)[1]
