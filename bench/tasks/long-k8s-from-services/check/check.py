@@ -52,6 +52,6 @@ for s in services:
         ok(rule.get("host") == s["host"], f"{n}: host")
         p = dig(rule, "http", "paths", 0, default={})
         ok(p.get("path") == "/" and p.get("pathType") == "Prefix", f"{n}: path")
-        ok(dig(p, "backend", "service", "name") == n and dig(p, "backend", "service", "port", "number") == 80, f"{n}: backend")
+        ok(dig(p, "backend", "service", "name") == n and (dig(p, "backend", "service", "port", "number") == 80 or dig(p, "backend", "service", "port", "name") == dig(svc, "spec", "ports", 0, "name", default=object())), f"{n}: backend")
 ok(sorted(os.listdir("k8s")) == sorted([s["name"] for s in services] + ["README.md"]), "one folder per service and nothing else")
 finish()

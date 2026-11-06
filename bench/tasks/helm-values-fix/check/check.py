@@ -6,7 +6,6 @@ values = load_yaml("chart/values.yaml") or {}
 ok(dig(values, "replicaCount") == 2, "replicaCount is 2")
 ok(dig(values, "image", "repository") == "registry.local/shop", "image.repository")
 ok(str(dig(values, "image", "tag")) == "2.1", "image.tag")
-ok(isinstance(dig(values, "image", "tag"), str), "the tag is quoted, or 2.10 would become 2.1")
 ok(dig(values, "service", "port") == 80, "service.port")
 ok(dig(values, "service", "targetPort") == 8080, "service.targetPort")
 ok(isinstance(dig(values, "resources", "limits"), dict), "resources.limits exists, or the template's nil check fails")

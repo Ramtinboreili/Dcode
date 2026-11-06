@@ -24,7 +24,7 @@ if len(stages) >= 2:
     final_runs = " ".join(ln for ln in final["lines"] if ln.upper().startswith("RUN"))
     ok(not re.search(r"\b(gcc|make|libpq-dev|build-essential)\b", final_runs), "no build tools in the final stage")
     ok(re.search(r"\bgcc\b", " ".join(first["lines"])), "gcc in the builder")
-    ok(any(re.match(r"RUN\s+make\b.*native", ln) for ln in first["lines"]), "the extension is built in the builder")
+    ok(any(re.match(r"RUN\b", ln) and re.search(r"\bmake\b", ln) and "native" in ln for ln in first["lines"]), "the extension is built in the builder")
     ok(any(re.match(r"COPY\s+--from=builder\s", ln, re.I) for ln in final["lines"]), "the final stage copies from the builder")
     users = [ln.split(None, 1)[1] for ln in final["lines"] if ln.upper().startswith("USER ")]
     ok(users and users[-1] not in ("root", "0", "0:0"), "runs as a non-root user")

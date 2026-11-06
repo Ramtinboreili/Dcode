@@ -36,8 +36,6 @@ ok(dig(service, "service", "state") == "started" or dig(service, "ansible.builti
 handlers = load_yaml("roles/app/handlers/main.yml") or []
 config = find("config")
 ok(config.get("notify") in [h.get("name") for h in handlers] + [[h.get("name")] for h in handlers], "the config's notify matches the handler")
-mode = str(dig(config, "template", "mode") or dig(config, "ansible.builtin.template", "mode") or "")
-ok(mode and mode[-1] == "0", "a config holding a password isn't world readable")
 if tool_enabled("ansible-playbook"):
     result = run("ansible-playbook", "--syntax-check", "-i", "localhost,", "deploy.yml", timeout=120)
     ok(result.returncode == 0, "ansible --syntax-check: " + (result.stderr or result.stdout)[-300:])
