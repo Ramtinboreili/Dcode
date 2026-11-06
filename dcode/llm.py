@@ -294,6 +294,35 @@ def _tool_line(tool: dict[str, Any]) -> str:
     return f"- {function.get('name', '')}({args}): {function.get('description', '')}"
 
 
+def _readable_arguments(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Arguments that aren't a JSON object go back as ``{}``: a server parses them for its chat template,
+    and one broken call in the history would make it refuse every request from then on (400)."""
+    out = messages
+    for index, message in enumerate(messages):
+        calls = message.get("tool_calls")
+        if message.get("role") != "assistant" or not calls:
+            continue
+        fixed = [_with_readable_arguments(call) for call in calls]
+        if any(new is not old for new, old in zip(fixed, calls, strict=True)):
+            if out is messages:
+                out = list(messages)
+            out[index] = {**message, "tool_calls": fixed}
+    return out
+
+
+def _with_readable_arguments(call: dict[str, Any]) -> dict[str, Any]:
+    function = call.get("function") or {}
+    raw = function.get("arguments")
+    if isinstance(raw, dict):
+        return call
+    try:
+        if isinstance(json.loads(raw or "{}"), dict):
+            return call
+    except (json.JSONDecodeError, TypeError):
+        pass
+    return {**call, "function": {**function, "arguments": "{}"}}
+
+
 def _as_text_tools(messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """For a server that takes no tool definitions: tools described in the prompt, calls and results as text."""
     listing = TEXT_TOOLS_PROMPT + "\n".join(_tool_line(t) for t in tools)
@@ -636,6 +665,7 @@ class LLMClient:
     def _prepare(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None
                  ) -> tuple[list[dict[str, Any]], list[dict[str, Any]] | None]:
         """The history as this model's API wants it. Works on copies: the stored history never changes."""
+        messages = _readable_arguments(messages)
         family, learned = self.family, self._learned
         echo = learned.get("echo") or family.echo_reasoning
         short = learned.get("short_ids") or family.short_call_ids

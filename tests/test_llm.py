@@ -67,3 +67,17 @@ def test_gemma_thought_tokens_never_reach_the_answer():
                                                    "<tool_call|>"), [{"function": {"name": "read_file"}}])
     assert turn.content == "" and turn.reasoning == "look first"
     assert json.loads(turn.tool_calls[0]["function"]["arguments"]) == {"path": "x"}
+
+
+def test_broken_arguments_never_go_back_to_the_server():
+    """long-build-tool on diffusiongemma: vLLM parses them for the template, 400 on every request, task dead."""
+    client = LLMClient(make_config(model="some-model"))
+    good = {"id": "a", "function": {"name": "read_file", "arguments": '{"path": "x"}'}}
+    broken = {"id": "b", "function": {"name": "write_file", "arguments": '{"path": "x", "content": "cut off'}}
+    listed = {"id": "c", "function": {"name": "write_file", "arguments": "[1]"}}
+    stored = [{"role": "assistant", "content": "", "tool_calls": [good, broken, listed]}]
+    sent, _ = client._prepare(stored, None)
+    assert [c["function"]["arguments"] for c in sent[0]["tool_calls"]] == ['{"path": "x"}', "{}", "{}"]
+    assert broken["function"]["arguments"].endswith("cut off")  # a copy: the stored history is not touched
+    clean = [{"role": "assistant", "content": "", "tool_calls": [good]}]
+    assert client._prepare(clean, None)[0] is clean  # nothing to fix, nothing copied

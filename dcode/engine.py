@@ -1000,6 +1000,7 @@ class Agent:
         raw = function.get("arguments")
         args = parse_arguments(raw)
         if raw and raw.strip() not in ("", "{}") and not args:
+            function["arguments"] = "{}"  # this call never ran: no broken payload stays in history
             return self._refuse("invalid_arguments", "Invalid JSON arguments. Call the tool again with valid JSON.")
         signature = _call_signature(name, args)
         limit = self.config.experiment["repeat_limit"]

@@ -338,3 +338,16 @@ def test_retrying_a_failed_request_does_not_repeat_the_message(isolated):
         pass
     agent.run_turn("save this on memory")
     assert [m["content"] for m in agent.messages if m["role"] == "user"] == ["save this on memory"]
+
+
+def test_a_call_with_broken_arguments_leaves_no_payload_in_history(isolated):
+    agent, llm = _agent(scripted(
+        AssistantTurn(tool_calls=[call("write_file", '{"path": "a.py", "content": "' + "x" * 5000)]),
+        AssistantTurn(content="done"),
+    ))
+    agent.run_turn("write it")
+    stored = next(m for m in agent.messages if m.get("tool_calls"))
+    assert stored["tool_calls"][0]["function"]["arguments"] == "{}"
+    assert "Invalid JSON arguments" in next(m for m in agent.messages if m["role"] == "tool")["content"]
+    assert not (isolated / "a.py").exists()
+    assert "x" * 100 not in json.dumps(llm.calls[-1])
