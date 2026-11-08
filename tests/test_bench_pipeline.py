@@ -575,6 +575,28 @@ def test_the_report_warns_about_what_changes_the_reading():
     assert "no cached tokens" in " ".join(analyze.warnings([row("a", cached_tokens=None)], analyze.arm_summary([row("a", cached_tokens=None)], 50)))
 
 
+def test_the_report_says_why_tokens_are_estimates(tmp_path):
+    # The OpenRouter runs said "93 calls had no usage from the server": every one was a reply Dcode cut off itself.
+    folder = tmp_path / "runs" / "m" / "baseline" / "t" / "r0"
+    folder.mkdir(parents=True)
+    calls = [{"type": "llm_call", "usage_estimated": True, "finish_reason": "thought too long"},
+             {"type": "llm_call", "usage_estimated": True, "finish_reason": "thought in circles"},
+             {"type": "llm_call", "usage_estimated": True, "error_class": "Interrupted"},
+             {"type": "llm_call", "usage_estimated": True, "finish_reason": "stop"},
+             {"type": "llm_call", "reported_prompt_tokens": 1100, "estimated_prompt_tokens": 1000,
+              "reported_completion_tokens": 450, "estimated_completion_tokens": 500},
+             {"type": "llm_call", "reported_completion_tokens": 90, "estimated_completion_tokens": 10}]
+    (folder / "trace.jsonl").write_text("\n".join(json.dumps(call) for call in calls))
+    gaps = analyze.usage_gaps(tmp_path, [row()])
+    assert (gaps["cut"], gaps["stopped"], gaps["silent"]) == (2, 1, 1)
+    assert gaps["prompt_ratio"] == pytest.approx(1.1) and gaps["completion_ratio"] == pytest.approx(0.9)
+    rows = [row(estimated_calls=4)]
+    text = " ".join(analyze.warnings(rows, analyze.arm_summary(rows, 50), gaps))
+    assert "4 model call(s) have estimated tokens" in text and "2 were replies Dcode cut off" in text
+    assert "1 were stopped by a timeout" in text and "1 finished without the server" in text
+    assert "prompt +10%, completion -10%" in text
+
+
 class FakeAxis:
     def __init__(self, log):
         self.log = log

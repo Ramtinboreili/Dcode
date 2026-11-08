@@ -200,7 +200,51 @@ def regret_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def warnings(rows: list[dict[str, Any]], summary: list[dict[str, Any]]) -> list[str]:
+# Dcode stopped these replies itself, so the stream closed before the server's usage chunk.
+CUT_REASONS = ("thought too long", "thought in circles")
+
+
+def usage_gaps(folder: Path, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Why some calls have estimated tokens, and how close the estimate is where the server did report."""
+    cut = stopped = silent = 0
+    ratios: dict[str, list[float]] = {"prompt": [], "completion": []}
+    for row in rows:
+        if row["status"] == "skipped":
+            continue
+        for call in llm_calls(trace_path(folder, row)):
+            if call.get("usage_estimated"):
+                if call.get("finish_reason") in CUT_REASONS:
+                    cut += 1
+                elif call.get("error_class") == "Interrupted":
+                    stopped += 1
+                else:
+                    silent += 1
+            for part in ratios:
+                reported, estimated = call.get(f"reported_{part}_tokens"), call.get(f"estimated_{part}_tokens")
+                if reported and estimated and estimated >= 200:  # tiny counts make wild ratios
+                    ratios[part].append(reported / estimated)
+    return {"cut": cut, "stopped": stopped, "silent": silent,
+            **{f"{part}_ratio": statistics.median(values) if values else None for part, values in ratios.items()}}
+
+
+def _usage_note(estimated: int, gaps: dict[str, Any] | None) -> str:
+    if not gaps or gaps["cut"] + gaps["stopped"] + gaps["silent"] == 0:
+        return f"{estimated} model call(s) had no usage from the server, so their tokens are estimates."
+    why = []
+    if gaps["cut"]:
+        why.append(f"{gaps['cut']} were replies Dcode cut off for reasoning too long, so the stream closed before the server sent usage")
+    if gaps["stopped"]:
+        why.append(f"{gaps['stopped']} were stopped by a timeout or an interrupt")
+    if gaps["silent"]:
+        why.append(f"{gaps['silent']} finished without the server sending usage")
+    text = f"{gaps['cut'] + gaps['stopped'] + gaps['silent']} model call(s) have estimated tokens: " + "; ".join(why) + "."
+    ratios = [f"{part} {100 * (gaps[f'{part}_ratio'] - 1):+.0f}%" for part in ("prompt", "completion") if gaps.get(f"{part}_ratio")]
+    if ratios:
+        text += " Where the server did report, it counted (median, against the estimate): " + ", ".join(ratios) + "."
+    return text
+
+
+def warnings(rows: list[dict[str, Any]], summary: list[dict[str, Any]], gaps: dict[str, Any] | None = None) -> list[str]:
     """What would change how the numbers should be read. Better said at the top of the report than found out later."""
     out = []
     by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -214,7 +258,7 @@ def warnings(rows: list[dict[str, Any]], summary: list[dict[str, Any]]) -> list[
             out.append(f"{model}: {sum(i['errors'] for i in items)} run(s) ended in `error` and aren't in the pass rates (most in `{top[1]}`, {top[0]:.0%}).{spread}")
     estimated = sum(row["estimated_calls"] or 0 for row in rows)
     if estimated:
-        out.append(f"{estimated} model call(s) had no usage from the server, so their tokens are estimates.")
+        out.append(_usage_note(estimated, gaps))
     commits = {row.get("dcode_commit") for row in rows if row["status"] != "skipped"}
     if len(commits) > 1:
         out.append(f"These runs came from {len(commits)} different Dcode commits, so differences may not be the arms' doing.")
@@ -269,14 +313,15 @@ def _reasons(counts: dict[str, int]) -> str:
     return ", ".join(f"{name} {count}" for name, count in counts.items()) or "–"
 
 
-def build_report(rows: list[dict[str, Any]], summary: list[dict[str, Any]], pairs: list[dict[str, Any]], prefix: list[dict[str, Any]], regret: list[dict[str, Any]], note: str = "") -> str:
+def build_report(rows: list[dict[str, Any]], summary: list[dict[str, Any]], pairs: list[dict[str, Any]], prefix: list[dict[str, Any]], regret: list[dict[str, Any]], note: str = "",
+                 gaps: dict[str, Any] | None = None) -> str:
     statuses = Counter(row["status"] for row in rows)
     lines = ["# Benchmark report", ""]
     if note:
         lines += [f"> {note}", ""]
     lines += [f"{len(rows)} runs of {len({r['task'] for r in rows})} tasks, {len({r['arm'] for r in rows})} arms, {len({r['model'] for r in rows})} model(s): "
               + ", ".join(f"{statuses[s]} {s}" for s in ("pass", "fail", "timeout", "error", "skipped")) + ".", ""]
-    notes = warnings(rows, summary)
+    notes = warnings(rows, summary, gaps)
     if notes:
         lines += ["## Read this first", ""] + [f"- {item}" for item in notes] + [""]
 
@@ -374,7 +419,7 @@ def analyze(folder: Path, note: str = "", resamples: int = RESAMPLES) -> str:
     write_csv(folder / "paired.csv", pairs)
     write_csv(folder / "prefix.csv", prefix)
     write_csv(folder / "regret.csv", regret)
-    report = build_report(rows, summary, pairs, prefix, regret, note)
+    report = build_report(rows, summary, pairs, prefix, regret, note, usage_gaps(folder, rows))
     drawn = plots(folder, summary, pairs)
     report += "\n" + ("Plots: " + ", ".join(f"`plots/{path.name}`" for path in drawn) if drawn else "No plots: matplotlib isn't installed, or there was nothing to draw.") + "\n"
     (folder / "report.md").write_text(report, encoding="utf-8")
