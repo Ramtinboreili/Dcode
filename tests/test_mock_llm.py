@@ -78,6 +78,9 @@ def test_a_long_task_survives_on_a_server_that_enforces_its_window(mock, isolate
     config.trace = {"path": str(trace_file), "snapshots": False}
     session = Session(config)
     session.set_mode("auto", source="run")
+    # Named like `dcode run` names its chats, so no title request races the steps: the mock's one-slot cache
+    # would take a title landing between two steps for a broken prefix (it failed this way under load).
+    session.thread_name = "run long task"
     events = []
     session.bus.subscribe(events.append)
     try:
