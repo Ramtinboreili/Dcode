@@ -1,6 +1,6 @@
 # Project history
 
-The story of how **code-one** became **Dcode**, built in one long pairing session with Claude Code (Opus 5.5), October 3–5, 2026. Each section lists what was asked, what was built, and what broke along the way. For the reasons behind each choice see [decisions.md](decisions.md); for the current code layout see [architecture.md](architecture.md).
+The story of how **code-one** became **Dcode**, built in one long pairing session with Claude Code (Opus 5.5), October 3–5, 2026, and continued in later sessions through November. Each section lists what was asked, what was built, and what broke along the way. For the reasons behind each choice see [decisions.md](decisions.md); for the current code layout see [architecture.md](architecture.md).
 
 ---
 

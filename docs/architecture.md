@@ -1,6 +1,6 @@
 # Architecture
 
-Dcode is a coding agent for local and air-gapped LLMs. One Python package (`dcode/`, about 10k lines including the web assets) provides a terminal app, a per-user localhost web UI, and an agent engine that both of them drive.
+Dcode is a coding agent for local and air-gapped LLMs. One Python package (`dcode/`, about 20k lines of Python plus the web assets) provides a terminal app, a per-user localhost web UI, and an agent engine that both of them drive.
 
 ```
 dcode (terminal) ──┐                         ┌── browser (per OS user)

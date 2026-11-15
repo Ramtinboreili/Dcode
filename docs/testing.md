@@ -2,7 +2,7 @@
 
 Three layers. Run the first always, the second for any terminal or packaging change, and the third when layout or colors matter.
 
-## 1. Unit tests (`tests/`, about 426 tests, about 60 s)
+## 1. Unit tests (`tests/`, about 785 tests, about 2 minutes)
 
 ```bash
 .venv/bin/python -m pytest -q

@@ -5,6 +5,8 @@
 - **Gemma 4's own tool-call format is read when it arrives as text**, with or without its opening token. On diffusiongemma, 16 of 42 tasks used to end silently, the call taken for the final answer. Its reasoning tokens no longer reach answers.
 - **Broken tool arguments never go back to the server.** One such call made vLLM answer 400 to every later request and killed the task.
 - **The repeat guard catches an identical edit going round in circles** with one other identical call, not just identical calls in a row.
+- **The benchmark report says why some tokens are estimates**: nearly every call without usage was a reply Dcode cut off for reasoning too long, not a server that reported nothing. It also shows how close the estimates were to the server's counts.
+- **First results on real models** are in `docs/research/results.md`, with each set's per-run table in `docs/research/results/`.
 
 ## 0.8.0 — a research instrument: tracing, experiments and a benchmark
 

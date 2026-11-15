@@ -1,24 +1,24 @@
 # Roadmap and plans
 
-## Current status (November 6, 2026)
+## Current status (November 12, 2026)
 
-- **Released:** v0.8.0 on 2026-11-06 (the research instrument: experiment config, tracing, `dcode run` study flags and the benchmark in `bench/`), with portable Linux packages in `builds/linux-amd64/`. The benchmark has only run against the mock server so far. Before it: v0.7.1 on 2026-10-17 (fewer tokens per task: earlier turns' big outputs become stubs; the binary no longer leaks its libraries into commands), v0.7.0 on 2026-10-16 (the Dcode Manager, model families), v0.6.0 on 2026-10-13 (more than one model), v0.5.0 on 2026-10-08 (Phase 4), v0.4.0 the same day (Phase 3, the lean hub, databases, scheduled jobs), and v0.3.1. On 2026-10-07 everything was pushed: `main` and `dev` (same commit), the tags `v0.3.0` and `v0.3.1`, the macOS binary in `builds/`, and Claude's memory files in `docs/claude-memory/`.
+- **Released:** v0.8.0 on 2026-11-06 (the research instrument: experiment config, tracing, `dcode run` study flags and the benchmark in `bench/`), with portable Linux packages in `builds/linux-amd64/`. The benchmark has since run on real models: 1,741 runs on the cluster's two vLLM models and on OpenRouter, recorded in `docs/research/results.md`. The fixes they led to are in the changelog's "Unreleased" section, not yet released. Before it: v0.7.1 on 2026-10-17 (fewer tokens per task: earlier turns' big outputs become stubs; the binary no longer leaks its libraries into commands), v0.7.0 on 2026-10-16 (the Dcode Manager, model families), v0.6.0 on 2026-10-13 (more than one model), v0.5.0 on 2026-10-08 (Phase 4), v0.4.0 the same day (Phase 3, the lean hub, databases, scheduled jobs), and v0.3.1. On 2026-10-07 everything was pushed: `main` and `dev` (same commit), the tags `v0.3.0` and `v0.3.1`, the macOS binary in `builds/`, and Claude's memory files in `docs/claude-memory/`.
 - **In 0.4.0, after 0.3.1:** the hub fix (clean environment, version and asset health check), these docs, and **Phase 3** (Tier 1 + 2 from the opencode comparison: post-edit checks, `@file` mentions, checklist, `/init`, helper model, custom helpers and commands, permission rules, hooks, questions). See CHANGELOG "Unreleased".
 - **Also in 0.4.0** (2026-10-08): a lean hub process, **databases** (connections, schema, guarded queries, summary, export; web UI, `/db`, model tools) and **scheduled jobs** (`/cron`, the Scheduled screen, `dcode run`).
 - **In 0.5.0: Phase 4**, the rest of the opencode comparison (Tier 3 and Tier 4): `!command`, `/editor`, `/thinking`, `/details`, `/notify`, `/redo`, `/sessions` with `--continue` / `--resume`, export and import, `dcode stats`, helper sessions in the web UI, MCP servers with a lazy tool index, `dcode attach`, the OpenAPI document, `dcode acp` for Zed, a VS Code extension, and `.rpm` / tarball / Docker packages from one portable binary.
 - **In 0.6.0 (2026-10-09 to 13):** more than one model. Named model profiles (each may be on its own server), a reasoning model that hard tasks are routed to, a model for small jobs, `/models`.
 - **In 0.7.0 (October 15–16):** model families (detection, reasoning and tool calls per family, learned server quirks, a reasoning cut-off, one shell for every model), tested live on OpenRouter; and the **Dcode Manager** (gateway, users, limits, guards, discovery, monitoring, web UI, `dcode login`, `/usage`), tested against OpenRouter and deployed on the cluster (`dcode` namespace, NodePort 31010).
-- **Quality bar:** 773 unit tests. `docs/dev/terminal_e2e.py` runs 99 real-terminal checks (every slash command). All pass from source on Linux x86_64 (Ubuntu 24.04, Python 3.12). The 0.6.0 binary (AlmaLinux 8 container) passed the 64 checks of that time; the earlier 31 also passed on macOS arm64.
+- **Quality bar:** 785 unit tests. `docs/dev/terminal_e2e.py` runs 99 real-terminal checks (every slash command). All pass from source on Linux x86_64 (Ubuntu 24.04, Python 3.12). The 0.6.0 binary (AlmaLinux 8 container) passed the 64 checks of that time; the earlier 31 also passed on macOS arm64.
 - **Pending decision:** the user wanted **v1.0.0**; Claude recommended **1.0.0-rc.1** (see below). The user said "don't build it yet".
 
 ## Is it production-ready? Claude's honest assessment
 
 **Not yet.** It's a solid, well-tested beta. What blocks a real 1.0:
 
-1. **The real target is only half verified.** Dcode is meant for **air-gapped Linux with local ~32K models**. Linux packages now exist and install on RHEL 8/9-family, Debian 11/12 and Ubuntu 20.04 (in containers), but Dcode has still never run against Ollama, vLLM or llama.cpp with a real 7B–32B model. All testing so far: a mock model and one hosted endpoint.
+1. **The real target is only half verified.** Dcode is meant for **air-gapped Linux with local ~32K models**. Linux packages now exist and install on RHEL 8/9-family, Debian 11/12 and Ubuntu 20.04 (in containers), and Dcode has run on vLLM (`gemma4:31b`, `diffusiongemma-26B-A4B-it`, 16K) and through OpenRouter, including the benchmark ([results](research/results.md)). Still never run: Ollama, llama.cpp, an install on a machine with no network, and a 7B model.
 2. **Real use keeps finding bugs:** the artifact never built, then the re-save loop, then duplicates, then the hub breaking after a session exit. Expect more.
 3. **Untuned heuristics:** compaction thresholds, follow-through regexes, recall budgets, tool-call recovery.
-4. **No CI**, and only macOS tested. Terminals checked: macOS Terminal and VS Code.
+4. **No CI.** Tested on macOS arm64 and Linux x86_64 (Ubuntu 24.04). Terminals checked: macOS Terminal, VS Code and a Linux pty.
 5. **Days old, with one user.** The commands and config format aren't stable yet.
 
 ## Path to 1.0
@@ -32,7 +32,7 @@
 - [ ] **Editors:** run `dcode acp` inside a real Zed and the extension inside a real VS Code (so far: the official ACP schema and a node stand-in).
 - [ ] **MCP with real servers** the owner uses, and with a small model: does a 7B model reliably call `mcp_tools` before `mcp_call`?
 - [x] **First real local models (2026-10-09):** vLLM with `gemma4:31b` (main) and `diffusiongemma-26B-A4B-it` (reasoning) at 16K: tool calls, edits, routing, plan mode and helpers work; one bug found and fixed (`edit_file` and the space after the line number).
-- [ ] **Local models:** run real tasks with Ollama, llama.cpp (`llama-server --parallel N`) and vLLM, using at least Qwen2.5-Coder 7B and 32B and a DeepSeek-style model, at 16K and 32K context. Record the failures.
+- [ ] **Local models:** run real tasks with Ollama, llama.cpp (`llama-server --parallel N`) and vLLM, using at least Qwen2.5-Coder 7B and 32B and a DeepSeek-style model, at 16K and 32K context. Record the failures. vLLM is done for `gemma4:31b` and `diffusiongemma-26B-A4B-it` at 16K, with the benchmark (`docs/research/results.md`); Ollama, llama.cpp, Qwen2.5-Coder and 32K on a local server are still open.
 - [ ] **The router with real models:** does it send the right tasks to the reasoning model? Tune the keyword list and the utility prompt from real sessions; check a 16K reasoning model taking over a long 32K chat.
 - [ ] Tune from that data: compaction thresholds, `MAX_FOLLOW_UPS`, the `PROMISE` / `ARTIFACT_REQUEST` patterns, output caps, helper step limits.
 - [ ] Test terminals: iTerm2, GNOME Terminal, tmux and screen, an SSH session, a narrow 80-column terminal, and a light background.

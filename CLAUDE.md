@@ -15,7 +15,7 @@ Dcode is a coding agent (terminal + per-user localhost web UI) for **local / air
 ## Commands
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest -q                 # ~473 tests, ~70 s
+.venv/bin/python -m pytest -q                 # ~785 tests, ~2 min
 .venv/bin/ruff check dcode tests              # must pass
 PYTHONPATH=. .venv/bin/dcode                  # run from source (see macOS .pth gotcha)
 PYTHONPATH=. .venv/bin/python -m dcode manager serve --host 127.0.0.1 --port 8790 --data /tmp/dm   # the Dcode Manager
