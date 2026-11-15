@@ -1,0 +1,2 @@
+model,arm,runs,stubbed_outputs,regrets,regret_rate,regrets_per_run,runs_with_regret
+diffusion,baseline,42,74,25,0.33783783783783783,0.5952380952380952,5

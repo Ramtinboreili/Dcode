@@ -1,0 +1,4 @@
+model,arm,calls,mean_lcp_ratio,intact_share,tools_changed,breaks_by_role
+or-gemma4,baseline,787,0.9397579438505748,0.9847522236340533,3,"{""assistant"": 1, ""system"": 10, ""tool"": 1}"
+or-gemma4,no_delegation,885,0.9454689422889619,0.9830508474576272,3,"{""assistant"": 8, ""system"": 5, ""tool"": 2}"
+or-gemma4,window_16k,901,0.9018574494812416,0.9123196448390677,9,"{""assistant"": 22, ""system"": 15, ""tool"": 39, ""user"": 3}"

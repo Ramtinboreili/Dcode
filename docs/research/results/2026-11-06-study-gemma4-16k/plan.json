@@ -1,0 +1,8287 @@
+{
+  "created": "2026-11-06T20:12:45Z",
+  "dcode": "/usr/local/bin/dcode",
+  "dcode_commit": null,
+  "repeats": 3,
+  "parallel": 1,
+  "timeout_scale": 2.0,
+  "max_steps": null,
+  "seed": 1,
+  "arms": [
+    {
+      "name": "baseline",
+      "experiment": {}
+    },
+    {
+      "name": "no_earlier_elision",
+      "experiment": {
+        "earlier_turn_elision": false
+      }
+    },
+    {
+      "name": "no_summarize",
+      "experiment": {
+        "summarization": false
+      }
+    },
+    {
+      "name": "no_payload_stub",
+      "experiment": {
+        "payload_stubbing": false
+      }
+    },
+    {
+      "name": "stub_write_args",
+      "experiment": {
+        "payload_stub_tools": [
+          "artifact_save",
+          "skill_save",
+          "write_file",
+          "edit_file"
+        ]
+      }
+    },
+    {
+      "name": "no_delegation",
+      "experiment": {
+        "delegation": false
+      }
+    },
+    {
+      "name": "recall_system",
+      "experiment": {},
+      "seed_home": "seed_homes/memories",
+      "note": "The control for recall_user: the default placement, with memories to recall. A fresh home has none, so recall_user compared with baseline would measure nothing."
+    },
+    {
+      "name": "recall_user",
+      "experiment": {
+        "recall_placement": "user"
+      },
+      "seed_home": "seed_homes/memories",
+      "control": "recall_system"
+    },
+    {
+      "name": "no_reasoning_cutoff",
+      "experiment": {
+        "think_retries": 0,
+        "loop_check_every": 0
+      }
+    },
+    {
+      "name": "small_output_caps",
+      "experiment": {
+        "output_cap_share": 0.04,
+        "output_cap_min": 1000,
+        "output_cap_max": 8000
+      }
+    }
+  ],
+  "models": {
+    "gemma4": {
+      "model": "gemma4:31b",
+      "api_key_env": null,
+      "context_window": 16384,
+      "max_output_tokens": 4096,
+      "host": "<cluster GPU node>"
+    }
+  },
+  "tasks": [
+    "ansible-playbook-fix",
+    "ansible-role-fix",
+    "ci-yaml-fix",
+    "docker-fix-basic",
+    "docker-multistage",
+    "helm-env-overlays",
+    "helm-values-fix",
+    "js-map-limit",
+    "js-retry-backoff",
+    "js-slugify",
+    "k8s-api-versions",
+    "k8s-app-wiring",
+    "k8s-probes-limits",
+    "k8s-service-selector",
+    "logs-correlate-requests",
+    "logs-first-oom",
+    "make-fix",
+    "nginx-fix",
+    "py-cli-json-flag",
+    "py-crash-missing-config",
+    "py-csv-quoted-fields",
+    "py-cycle-detect-trace",
+    "py-daterange-inclusive",
+    "py-duration-parse",
+    "py-expr-precedence",
+    "py-extract-pricing",
+    "py-lru-refresh",
+    "py-paginate-offbyone",
+    "py-rate-limiter",
+    "py-rename-across-modules",
+    "py-semver-ranges",
+    "shell-backup-quoting",
+    "shell-log-rotate",
+    "traefik-dynamic"
+  ],
+  "runs": [
+    {
+      "order_index": 0,
+      "task": "ansible-playbook-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 1,
+      "task": "ansible-playbook-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 2,
+      "task": "ansible-playbook-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 3,
+      "task": "ansible-playbook-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 4,
+      "task": "ansible-playbook-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 5,
+      "task": "ansible-playbook-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 6,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 7,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 8,
+      "task": "ansible-playbook-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 9,
+      "task": "ansible-playbook-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 10,
+      "task": "ansible-role-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 11,
+      "task": "ansible-role-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 12,
+      "task": "ansible-role-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 13,
+      "task": "ansible-role-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 14,
+      "task": "ansible-role-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 15,
+      "task": "ansible-role-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 16,
+      "task": "ansible-role-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 17,
+      "task": "ansible-role-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 18,
+      "task": "ansible-role-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 19,
+      "task": "ansible-role-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 20,
+      "task": "ci-yaml-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 21,
+      "task": "ci-yaml-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 22,
+      "task": "ci-yaml-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 23,
+      "task": "ci-yaml-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 24,
+      "task": "ci-yaml-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 25,
+      "task": "ci-yaml-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 26,
+      "task": "ci-yaml-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 27,
+      "task": "ci-yaml-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 28,
+      "task": "ci-yaml-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 29,
+      "task": "ci-yaml-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 30,
+      "task": "docker-fix-basic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 31,
+      "task": "docker-fix-basic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 32,
+      "task": "docker-fix-basic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 33,
+      "task": "docker-fix-basic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 34,
+      "task": "docker-fix-basic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 35,
+      "task": "docker-fix-basic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 36,
+      "task": "docker-fix-basic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 37,
+      "task": "docker-fix-basic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 38,
+      "task": "docker-fix-basic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 39,
+      "task": "docker-fix-basic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 40,
+      "task": "docker-multistage",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 41,
+      "task": "docker-multistage",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 42,
+      "task": "docker-multistage",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 43,
+      "task": "docker-multistage",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 44,
+      "task": "docker-multistage",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 45,
+      "task": "docker-multistage",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 46,
+      "task": "docker-multistage",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 47,
+      "task": "docker-multistage",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 48,
+      "task": "docker-multistage",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 49,
+      "task": "docker-multistage",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 50,
+      "task": "helm-env-overlays",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 51,
+      "task": "helm-env-overlays",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 52,
+      "task": "helm-env-overlays",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 53,
+      "task": "helm-env-overlays",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 54,
+      "task": "helm-env-overlays",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 55,
+      "task": "helm-env-overlays",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 56,
+      "task": "helm-env-overlays",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 57,
+      "task": "helm-env-overlays",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 58,
+      "task": "helm-env-overlays",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 59,
+      "task": "helm-env-overlays",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 60,
+      "task": "helm-values-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 61,
+      "task": "helm-values-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 62,
+      "task": "helm-values-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 63,
+      "task": "helm-values-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 64,
+      "task": "helm-values-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 65,
+      "task": "helm-values-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 66,
+      "task": "helm-values-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 67,
+      "task": "helm-values-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 68,
+      "task": "helm-values-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 69,
+      "task": "helm-values-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 70,
+      "task": "js-map-limit",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 71,
+      "task": "js-map-limit",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 72,
+      "task": "js-map-limit",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 73,
+      "task": "js-map-limit",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 74,
+      "task": "js-map-limit",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 75,
+      "task": "js-map-limit",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 76,
+      "task": "js-map-limit",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 77,
+      "task": "js-map-limit",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 78,
+      "task": "js-map-limit",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 79,
+      "task": "js-map-limit",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 80,
+      "task": "js-retry-backoff",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 81,
+      "task": "js-retry-backoff",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 82,
+      "task": "js-retry-backoff",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 83,
+      "task": "js-retry-backoff",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 84,
+      "task": "js-retry-backoff",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 85,
+      "task": "js-retry-backoff",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 86,
+      "task": "js-retry-backoff",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 87,
+      "task": "js-retry-backoff",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 88,
+      "task": "js-retry-backoff",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 89,
+      "task": "js-retry-backoff",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 90,
+      "task": "js-slugify",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 91,
+      "task": "js-slugify",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 92,
+      "task": "js-slugify",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 93,
+      "task": "js-slugify",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 94,
+      "task": "js-slugify",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 95,
+      "task": "js-slugify",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 96,
+      "task": "js-slugify",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 97,
+      "task": "js-slugify",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 98,
+      "task": "js-slugify",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 99,
+      "task": "js-slugify",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 100,
+      "task": "k8s-api-versions",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 101,
+      "task": "k8s-api-versions",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 102,
+      "task": "k8s-api-versions",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 103,
+      "task": "k8s-api-versions",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 104,
+      "task": "k8s-api-versions",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 105,
+      "task": "k8s-api-versions",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 106,
+      "task": "k8s-api-versions",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 107,
+      "task": "k8s-api-versions",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 108,
+      "task": "k8s-api-versions",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 109,
+      "task": "k8s-api-versions",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 110,
+      "task": "k8s-app-wiring",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 111,
+      "task": "k8s-app-wiring",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 112,
+      "task": "k8s-app-wiring",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 113,
+      "task": "k8s-app-wiring",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 114,
+      "task": "k8s-app-wiring",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 115,
+      "task": "k8s-app-wiring",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 116,
+      "task": "k8s-app-wiring",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 117,
+      "task": "k8s-app-wiring",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 118,
+      "task": "k8s-app-wiring",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 119,
+      "task": "k8s-app-wiring",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 120,
+      "task": "k8s-probes-limits",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 121,
+      "task": "k8s-probes-limits",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 122,
+      "task": "k8s-probes-limits",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 123,
+      "task": "k8s-probes-limits",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 124,
+      "task": "k8s-probes-limits",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 125,
+      "task": "k8s-probes-limits",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 126,
+      "task": "k8s-probes-limits",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 127,
+      "task": "k8s-probes-limits",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 128,
+      "task": "k8s-probes-limits",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 129,
+      "task": "k8s-probes-limits",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 130,
+      "task": "k8s-service-selector",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 131,
+      "task": "k8s-service-selector",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 132,
+      "task": "k8s-service-selector",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 133,
+      "task": "k8s-service-selector",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 134,
+      "task": "k8s-service-selector",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 135,
+      "task": "k8s-service-selector",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 136,
+      "task": "k8s-service-selector",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 137,
+      "task": "k8s-service-selector",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 138,
+      "task": "k8s-service-selector",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 139,
+      "task": "k8s-service-selector",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 140,
+      "task": "logs-correlate-requests",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 141,
+      "task": "logs-correlate-requests",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 142,
+      "task": "logs-correlate-requests",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 143,
+      "task": "logs-correlate-requests",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 144,
+      "task": "logs-correlate-requests",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 145,
+      "task": "logs-correlate-requests",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 146,
+      "task": "logs-correlate-requests",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 147,
+      "task": "logs-correlate-requests",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 148,
+      "task": "logs-correlate-requests",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 149,
+      "task": "logs-correlate-requests",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 150,
+      "task": "logs-first-oom",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 151,
+      "task": "logs-first-oom",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 152,
+      "task": "logs-first-oom",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 153,
+      "task": "logs-first-oom",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 154,
+      "task": "logs-first-oom",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 155,
+      "task": "logs-first-oom",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 156,
+      "task": "logs-first-oom",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 157,
+      "task": "logs-first-oom",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 158,
+      "task": "logs-first-oom",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 159,
+      "task": "logs-first-oom",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 160,
+      "task": "make-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 161,
+      "task": "make-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 162,
+      "task": "make-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 163,
+      "task": "make-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 164,
+      "task": "make-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 165,
+      "task": "make-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 166,
+      "task": "make-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 167,
+      "task": "make-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 168,
+      "task": "make-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 169,
+      "task": "make-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 170,
+      "task": "nginx-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 171,
+      "task": "nginx-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 172,
+      "task": "nginx-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 173,
+      "task": "nginx-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 174,
+      "task": "nginx-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 175,
+      "task": "nginx-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 176,
+      "task": "nginx-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 177,
+      "task": "nginx-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 178,
+      "task": "nginx-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 179,
+      "task": "nginx-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 180,
+      "task": "py-cli-json-flag",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 181,
+      "task": "py-cli-json-flag",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 182,
+      "task": "py-cli-json-flag",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 183,
+      "task": "py-cli-json-flag",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 184,
+      "task": "py-cli-json-flag",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 185,
+      "task": "py-cli-json-flag",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 186,
+      "task": "py-cli-json-flag",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 187,
+      "task": "py-cli-json-flag",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 188,
+      "task": "py-cli-json-flag",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 189,
+      "task": "py-cli-json-flag",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 190,
+      "task": "py-crash-missing-config",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 191,
+      "task": "py-crash-missing-config",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 192,
+      "task": "py-crash-missing-config",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 193,
+      "task": "py-crash-missing-config",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 194,
+      "task": "py-crash-missing-config",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 195,
+      "task": "py-crash-missing-config",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 196,
+      "task": "py-crash-missing-config",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 197,
+      "task": "py-crash-missing-config",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 198,
+      "task": "py-crash-missing-config",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 199,
+      "task": "py-crash-missing-config",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 200,
+      "task": "py-csv-quoted-fields",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 201,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 202,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 203,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 204,
+      "task": "py-csv-quoted-fields",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 205,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 206,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 207,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 208,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 209,
+      "task": "py-csv-quoted-fields",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 210,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 211,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 212,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 213,
+      "task": "py-cycle-detect-trace",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 214,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 215,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 216,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 217,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 218,
+      "task": "py-cycle-detect-trace",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 219,
+      "task": "py-cycle-detect-trace",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 220,
+      "task": "py-daterange-inclusive",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 221,
+      "task": "py-daterange-inclusive",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 222,
+      "task": "py-daterange-inclusive",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 223,
+      "task": "py-daterange-inclusive",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 224,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 225,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 226,
+      "task": "py-daterange-inclusive",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 227,
+      "task": "py-daterange-inclusive",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 228,
+      "task": "py-daterange-inclusive",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 229,
+      "task": "py-daterange-inclusive",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 230,
+      "task": "py-duration-parse",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 231,
+      "task": "py-duration-parse",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 232,
+      "task": "py-duration-parse",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 233,
+      "task": "py-duration-parse",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 234,
+      "task": "py-duration-parse",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 235,
+      "task": "py-duration-parse",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 236,
+      "task": "py-duration-parse",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 237,
+      "task": "py-duration-parse",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 238,
+      "task": "py-duration-parse",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 239,
+      "task": "py-duration-parse",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 240,
+      "task": "py-expr-precedence",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 241,
+      "task": "py-expr-precedence",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 242,
+      "task": "py-expr-precedence",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 243,
+      "task": "py-expr-precedence",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 244,
+      "task": "py-expr-precedence",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 245,
+      "task": "py-expr-precedence",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 246,
+      "task": "py-expr-precedence",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 247,
+      "task": "py-expr-precedence",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 248,
+      "task": "py-expr-precedence",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 249,
+      "task": "py-expr-precedence",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 250,
+      "task": "py-extract-pricing",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 251,
+      "task": "py-extract-pricing",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 252,
+      "task": "py-extract-pricing",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 253,
+      "task": "py-extract-pricing",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 254,
+      "task": "py-extract-pricing",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 255,
+      "task": "py-extract-pricing",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 256,
+      "task": "py-extract-pricing",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 257,
+      "task": "py-extract-pricing",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 258,
+      "task": "py-extract-pricing",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 259,
+      "task": "py-extract-pricing",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 260,
+      "task": "py-lru-refresh",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 261,
+      "task": "py-lru-refresh",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 262,
+      "task": "py-lru-refresh",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 263,
+      "task": "py-lru-refresh",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 264,
+      "task": "py-lru-refresh",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 265,
+      "task": "py-lru-refresh",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 266,
+      "task": "py-lru-refresh",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 267,
+      "task": "py-lru-refresh",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 268,
+      "task": "py-lru-refresh",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 269,
+      "task": "py-lru-refresh",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 270,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 271,
+      "task": "py-paginate-offbyone",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 272,
+      "task": "py-paginate-offbyone",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 273,
+      "task": "py-paginate-offbyone",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 274,
+      "task": "py-paginate-offbyone",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 275,
+      "task": "py-paginate-offbyone",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 276,
+      "task": "py-paginate-offbyone",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 277,
+      "task": "py-paginate-offbyone",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 278,
+      "task": "py-paginate-offbyone",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 279,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 280,
+      "task": "py-rate-limiter",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 281,
+      "task": "py-rate-limiter",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 282,
+      "task": "py-rate-limiter",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 283,
+      "task": "py-rate-limiter",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 284,
+      "task": "py-rate-limiter",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 285,
+      "task": "py-rate-limiter",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 286,
+      "task": "py-rate-limiter",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 287,
+      "task": "py-rate-limiter",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 288,
+      "task": "py-rate-limiter",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 289,
+      "task": "py-rate-limiter",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 290,
+      "task": "py-rename-across-modules",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 291,
+      "task": "py-rename-across-modules",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 292,
+      "task": "py-rename-across-modules",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 293,
+      "task": "py-rename-across-modules",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 294,
+      "task": "py-rename-across-modules",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 295,
+      "task": "py-rename-across-modules",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 296,
+      "task": "py-rename-across-modules",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 297,
+      "task": "py-rename-across-modules",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 298,
+      "task": "py-rename-across-modules",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 299,
+      "task": "py-rename-across-modules",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 300,
+      "task": "py-semver-ranges",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 301,
+      "task": "py-semver-ranges",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 302,
+      "task": "py-semver-ranges",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 303,
+      "task": "py-semver-ranges",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 304,
+      "task": "py-semver-ranges",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 305,
+      "task": "py-semver-ranges",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 306,
+      "task": "py-semver-ranges",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 307,
+      "task": "py-semver-ranges",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 308,
+      "task": "py-semver-ranges",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 309,
+      "task": "py-semver-ranges",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 310,
+      "task": "shell-backup-quoting",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 311,
+      "task": "shell-backup-quoting",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 312,
+      "task": "shell-backup-quoting",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 313,
+      "task": "shell-backup-quoting",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 314,
+      "task": "shell-backup-quoting",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 315,
+      "task": "shell-backup-quoting",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 316,
+      "task": "shell-backup-quoting",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 317,
+      "task": "shell-backup-quoting",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 318,
+      "task": "shell-backup-quoting",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 319,
+      "task": "shell-backup-quoting",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 320,
+      "task": "shell-log-rotate",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 321,
+      "task": "shell-log-rotate",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 322,
+      "task": "shell-log-rotate",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 323,
+      "task": "shell-log-rotate",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 324,
+      "task": "shell-log-rotate",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 325,
+      "task": "shell-log-rotate",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 326,
+      "task": "shell-log-rotate",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 327,
+      "task": "shell-log-rotate",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 328,
+      "task": "shell-log-rotate",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 329,
+      "task": "shell-log-rotate",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 330,
+      "task": "traefik-dynamic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 331,
+      "task": "traefik-dynamic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 332,
+      "task": "traefik-dynamic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 333,
+      "task": "traefik-dynamic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 334,
+      "task": "traefik-dynamic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 335,
+      "task": "traefik-dynamic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 336,
+      "task": "traefik-dynamic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 337,
+      "task": "traefik-dynamic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 338,
+      "task": "traefik-dynamic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 339,
+      "task": "traefik-dynamic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 340,
+      "task": "ansible-playbook-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 341,
+      "task": "ansible-playbook-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 342,
+      "task": "ansible-playbook-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 343,
+      "task": "ansible-playbook-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 344,
+      "task": "ansible-playbook-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 345,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 346,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 347,
+      "task": "ansible-playbook-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 348,
+      "task": "ansible-playbook-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 349,
+      "task": "ansible-playbook-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 350,
+      "task": "ansible-role-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 351,
+      "task": "ansible-role-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 352,
+      "task": "ansible-role-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 353,
+      "task": "ansible-role-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 354,
+      "task": "ansible-role-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 355,
+      "task": "ansible-role-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 356,
+      "task": "ansible-role-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 357,
+      "task": "ansible-role-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 358,
+      "task": "ansible-role-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 359,
+      "task": "ansible-role-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 360,
+      "task": "ci-yaml-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 361,
+      "task": "ci-yaml-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 362,
+      "task": "ci-yaml-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 363,
+      "task": "ci-yaml-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 364,
+      "task": "ci-yaml-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 365,
+      "task": "ci-yaml-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 366,
+      "task": "ci-yaml-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 367,
+      "task": "ci-yaml-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 368,
+      "task": "ci-yaml-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 369,
+      "task": "ci-yaml-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 370,
+      "task": "docker-fix-basic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 371,
+      "task": "docker-fix-basic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 372,
+      "task": "docker-fix-basic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 373,
+      "task": "docker-fix-basic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 374,
+      "task": "docker-fix-basic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 375,
+      "task": "docker-fix-basic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 376,
+      "task": "docker-fix-basic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 377,
+      "task": "docker-fix-basic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 378,
+      "task": "docker-fix-basic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 379,
+      "task": "docker-fix-basic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 380,
+      "task": "docker-multistage",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 381,
+      "task": "docker-multistage",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 382,
+      "task": "docker-multistage",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 383,
+      "task": "docker-multistage",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 384,
+      "task": "docker-multistage",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 385,
+      "task": "docker-multistage",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 386,
+      "task": "docker-multistage",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 387,
+      "task": "docker-multistage",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 388,
+      "task": "docker-multistage",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 389,
+      "task": "docker-multistage",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 390,
+      "task": "helm-env-overlays",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 391,
+      "task": "helm-env-overlays",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 392,
+      "task": "helm-env-overlays",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 393,
+      "task": "helm-env-overlays",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 394,
+      "task": "helm-env-overlays",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 395,
+      "task": "helm-env-overlays",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 396,
+      "task": "helm-env-overlays",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 397,
+      "task": "helm-env-overlays",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 398,
+      "task": "helm-env-overlays",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 399,
+      "task": "helm-env-overlays",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 400,
+      "task": "helm-values-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 401,
+      "task": "helm-values-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 402,
+      "task": "helm-values-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 403,
+      "task": "helm-values-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 404,
+      "task": "helm-values-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 405,
+      "task": "helm-values-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 406,
+      "task": "helm-values-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 407,
+      "task": "helm-values-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 408,
+      "task": "helm-values-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 409,
+      "task": "helm-values-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 410,
+      "task": "js-map-limit",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 411,
+      "task": "js-map-limit",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 412,
+      "task": "js-map-limit",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 413,
+      "task": "js-map-limit",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 414,
+      "task": "js-map-limit",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 415,
+      "task": "js-map-limit",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 416,
+      "task": "js-map-limit",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 417,
+      "task": "js-map-limit",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 418,
+      "task": "js-map-limit",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 419,
+      "task": "js-map-limit",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 420,
+      "task": "js-retry-backoff",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 421,
+      "task": "js-retry-backoff",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 422,
+      "task": "js-retry-backoff",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 423,
+      "task": "js-retry-backoff",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 424,
+      "task": "js-retry-backoff",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 425,
+      "task": "js-retry-backoff",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 426,
+      "task": "js-retry-backoff",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 427,
+      "task": "js-retry-backoff",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 428,
+      "task": "js-retry-backoff",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 429,
+      "task": "js-retry-backoff",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 430,
+      "task": "js-slugify",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 431,
+      "task": "js-slugify",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 432,
+      "task": "js-slugify",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 433,
+      "task": "js-slugify",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 434,
+      "task": "js-slugify",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 435,
+      "task": "js-slugify",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 436,
+      "task": "js-slugify",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 437,
+      "task": "js-slugify",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 438,
+      "task": "js-slugify",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 439,
+      "task": "js-slugify",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 440,
+      "task": "k8s-api-versions",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 441,
+      "task": "k8s-api-versions",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 442,
+      "task": "k8s-api-versions",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 443,
+      "task": "k8s-api-versions",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 444,
+      "task": "k8s-api-versions",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 445,
+      "task": "k8s-api-versions",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 446,
+      "task": "k8s-api-versions",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 447,
+      "task": "k8s-api-versions",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 448,
+      "task": "k8s-api-versions",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 449,
+      "task": "k8s-api-versions",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 450,
+      "task": "k8s-app-wiring",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 451,
+      "task": "k8s-app-wiring",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 452,
+      "task": "k8s-app-wiring",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 453,
+      "task": "k8s-app-wiring",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 454,
+      "task": "k8s-app-wiring",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 455,
+      "task": "k8s-app-wiring",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 456,
+      "task": "k8s-app-wiring",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 457,
+      "task": "k8s-app-wiring",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 458,
+      "task": "k8s-app-wiring",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 459,
+      "task": "k8s-app-wiring",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 460,
+      "task": "k8s-probes-limits",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 461,
+      "task": "k8s-probes-limits",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 462,
+      "task": "k8s-probes-limits",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 463,
+      "task": "k8s-probes-limits",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 464,
+      "task": "k8s-probes-limits",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 465,
+      "task": "k8s-probes-limits",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 466,
+      "task": "k8s-probes-limits",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 467,
+      "task": "k8s-probes-limits",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 468,
+      "task": "k8s-probes-limits",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 469,
+      "task": "k8s-probes-limits",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 470,
+      "task": "k8s-service-selector",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 471,
+      "task": "k8s-service-selector",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 472,
+      "task": "k8s-service-selector",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 473,
+      "task": "k8s-service-selector",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 474,
+      "task": "k8s-service-selector",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 475,
+      "task": "k8s-service-selector",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 476,
+      "task": "k8s-service-selector",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 477,
+      "task": "k8s-service-selector",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 478,
+      "task": "k8s-service-selector",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 479,
+      "task": "k8s-service-selector",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 480,
+      "task": "logs-correlate-requests",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 481,
+      "task": "logs-correlate-requests",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 482,
+      "task": "logs-correlate-requests",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 483,
+      "task": "logs-correlate-requests",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 484,
+      "task": "logs-correlate-requests",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 485,
+      "task": "logs-correlate-requests",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 486,
+      "task": "logs-correlate-requests",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 487,
+      "task": "logs-correlate-requests",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 488,
+      "task": "logs-correlate-requests",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 489,
+      "task": "logs-correlate-requests",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 490,
+      "task": "logs-first-oom",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 491,
+      "task": "logs-first-oom",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 492,
+      "task": "logs-first-oom",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 493,
+      "task": "logs-first-oom",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 494,
+      "task": "logs-first-oom",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 495,
+      "task": "logs-first-oom",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 496,
+      "task": "logs-first-oom",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 497,
+      "task": "logs-first-oom",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 498,
+      "task": "logs-first-oom",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 499,
+      "task": "logs-first-oom",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 500,
+      "task": "make-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 501,
+      "task": "make-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 502,
+      "task": "make-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 503,
+      "task": "make-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 504,
+      "task": "make-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 505,
+      "task": "make-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 506,
+      "task": "make-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 507,
+      "task": "make-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 508,
+      "task": "make-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 509,
+      "task": "make-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 510,
+      "task": "nginx-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 511,
+      "task": "nginx-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 512,
+      "task": "nginx-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 513,
+      "task": "nginx-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 514,
+      "task": "nginx-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 515,
+      "task": "nginx-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 516,
+      "task": "nginx-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 517,
+      "task": "nginx-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 518,
+      "task": "nginx-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 519,
+      "task": "nginx-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 520,
+      "task": "py-cli-json-flag",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 521,
+      "task": "py-cli-json-flag",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 522,
+      "task": "py-cli-json-flag",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 523,
+      "task": "py-cli-json-flag",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 524,
+      "task": "py-cli-json-flag",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 525,
+      "task": "py-cli-json-flag",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 526,
+      "task": "py-cli-json-flag",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 527,
+      "task": "py-cli-json-flag",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 528,
+      "task": "py-cli-json-flag",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 529,
+      "task": "py-cli-json-flag",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 530,
+      "task": "py-crash-missing-config",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 531,
+      "task": "py-crash-missing-config",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 532,
+      "task": "py-crash-missing-config",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 533,
+      "task": "py-crash-missing-config",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 534,
+      "task": "py-crash-missing-config",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 535,
+      "task": "py-crash-missing-config",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 536,
+      "task": "py-crash-missing-config",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 537,
+      "task": "py-crash-missing-config",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 538,
+      "task": "py-crash-missing-config",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 539,
+      "task": "py-crash-missing-config",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 540,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 541,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 542,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 543,
+      "task": "py-csv-quoted-fields",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 544,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 545,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 546,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 547,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 548,
+      "task": "py-csv-quoted-fields",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 549,
+      "task": "py-csv-quoted-fields",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 550,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 551,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 552,
+      "task": "py-cycle-detect-trace",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 553,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 554,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 555,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 556,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 557,
+      "task": "py-cycle-detect-trace",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 558,
+      "task": "py-cycle-detect-trace",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 559,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 560,
+      "task": "py-daterange-inclusive",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 561,
+      "task": "py-daterange-inclusive",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 562,
+      "task": "py-daterange-inclusive",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 563,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 564,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 565,
+      "task": "py-daterange-inclusive",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 566,
+      "task": "py-daterange-inclusive",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 567,
+      "task": "py-daterange-inclusive",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 568,
+      "task": "py-daterange-inclusive",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 569,
+      "task": "py-daterange-inclusive",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 570,
+      "task": "py-duration-parse",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 571,
+      "task": "py-duration-parse",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 572,
+      "task": "py-duration-parse",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 573,
+      "task": "py-duration-parse",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 574,
+      "task": "py-duration-parse",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 575,
+      "task": "py-duration-parse",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 576,
+      "task": "py-duration-parse",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 577,
+      "task": "py-duration-parse",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 578,
+      "task": "py-duration-parse",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 579,
+      "task": "py-duration-parse",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 580,
+      "task": "py-expr-precedence",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 581,
+      "task": "py-expr-precedence",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 582,
+      "task": "py-expr-precedence",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 583,
+      "task": "py-expr-precedence",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 584,
+      "task": "py-expr-precedence",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 585,
+      "task": "py-expr-precedence",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 586,
+      "task": "py-expr-precedence",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 587,
+      "task": "py-expr-precedence",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 588,
+      "task": "py-expr-precedence",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 589,
+      "task": "py-expr-precedence",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 590,
+      "task": "py-extract-pricing",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 591,
+      "task": "py-extract-pricing",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 592,
+      "task": "py-extract-pricing",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 593,
+      "task": "py-extract-pricing",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 594,
+      "task": "py-extract-pricing",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 595,
+      "task": "py-extract-pricing",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 596,
+      "task": "py-extract-pricing",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 597,
+      "task": "py-extract-pricing",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 598,
+      "task": "py-extract-pricing",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 599,
+      "task": "py-extract-pricing",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 600,
+      "task": "py-lru-refresh",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 601,
+      "task": "py-lru-refresh",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 602,
+      "task": "py-lru-refresh",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 603,
+      "task": "py-lru-refresh",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 604,
+      "task": "py-lru-refresh",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 605,
+      "task": "py-lru-refresh",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 606,
+      "task": "py-lru-refresh",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 607,
+      "task": "py-lru-refresh",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 608,
+      "task": "py-lru-refresh",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 609,
+      "task": "py-lru-refresh",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 610,
+      "task": "py-paginate-offbyone",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 611,
+      "task": "py-paginate-offbyone",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 612,
+      "task": "py-paginate-offbyone",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 613,
+      "task": "py-paginate-offbyone",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 614,
+      "task": "py-paginate-offbyone",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 615,
+      "task": "py-paginate-offbyone",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 616,
+      "task": "py-paginate-offbyone",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 617,
+      "task": "py-paginate-offbyone",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 618,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 619,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 620,
+      "task": "py-rate-limiter",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 621,
+      "task": "py-rate-limiter",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 622,
+      "task": "py-rate-limiter",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 623,
+      "task": "py-rate-limiter",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 624,
+      "task": "py-rate-limiter",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 625,
+      "task": "py-rate-limiter",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 626,
+      "task": "py-rate-limiter",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 627,
+      "task": "py-rate-limiter",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 628,
+      "task": "py-rate-limiter",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 629,
+      "task": "py-rate-limiter",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 630,
+      "task": "py-rename-across-modules",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 631,
+      "task": "py-rename-across-modules",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 632,
+      "task": "py-rename-across-modules",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 633,
+      "task": "py-rename-across-modules",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 634,
+      "task": "py-rename-across-modules",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 635,
+      "task": "py-rename-across-modules",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 636,
+      "task": "py-rename-across-modules",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 637,
+      "task": "py-rename-across-modules",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 638,
+      "task": "py-rename-across-modules",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 639,
+      "task": "py-rename-across-modules",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 640,
+      "task": "py-semver-ranges",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 641,
+      "task": "py-semver-ranges",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 642,
+      "task": "py-semver-ranges",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 643,
+      "task": "py-semver-ranges",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 644,
+      "task": "py-semver-ranges",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 645,
+      "task": "py-semver-ranges",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 646,
+      "task": "py-semver-ranges",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 647,
+      "task": "py-semver-ranges",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 648,
+      "task": "py-semver-ranges",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 649,
+      "task": "py-semver-ranges",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 650,
+      "task": "shell-backup-quoting",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 651,
+      "task": "shell-backup-quoting",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 652,
+      "task": "shell-backup-quoting",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 653,
+      "task": "shell-backup-quoting",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 654,
+      "task": "shell-backup-quoting",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 655,
+      "task": "shell-backup-quoting",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 656,
+      "task": "shell-backup-quoting",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 657,
+      "task": "shell-backup-quoting",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 658,
+      "task": "shell-backup-quoting",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 659,
+      "task": "shell-backup-quoting",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 660,
+      "task": "shell-log-rotate",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 661,
+      "task": "shell-log-rotate",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 662,
+      "task": "shell-log-rotate",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 663,
+      "task": "shell-log-rotate",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 664,
+      "task": "shell-log-rotate",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 665,
+      "task": "shell-log-rotate",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 666,
+      "task": "shell-log-rotate",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 667,
+      "task": "shell-log-rotate",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 668,
+      "task": "shell-log-rotate",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 669,
+      "task": "shell-log-rotate",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 670,
+      "task": "traefik-dynamic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 671,
+      "task": "traefik-dynamic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 672,
+      "task": "traefik-dynamic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 673,
+      "task": "traefik-dynamic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 674,
+      "task": "traefik-dynamic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 675,
+      "task": "traefik-dynamic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 676,
+      "task": "traefik-dynamic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 677,
+      "task": "traefik-dynamic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 678,
+      "task": "traefik-dynamic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 679,
+      "task": "traefik-dynamic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 1,
+      "slot": 0
+    },
+    {
+      "order_index": 680,
+      "task": "ansible-playbook-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 681,
+      "task": "ansible-playbook-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 682,
+      "task": "ansible-playbook-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 683,
+      "task": "ansible-playbook-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 684,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 685,
+      "task": "ansible-playbook-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 686,
+      "task": "ansible-playbook-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 687,
+      "task": "ansible-playbook-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 688,
+      "task": "ansible-playbook-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 689,
+      "task": "ansible-playbook-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 690,
+      "task": "ansible-role-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 691,
+      "task": "ansible-role-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 692,
+      "task": "ansible-role-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 693,
+      "task": "ansible-role-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 694,
+      "task": "ansible-role-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 695,
+      "task": "ansible-role-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 696,
+      "task": "ansible-role-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 697,
+      "task": "ansible-role-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 698,
+      "task": "ansible-role-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 699,
+      "task": "ansible-role-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 700,
+      "task": "ci-yaml-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 701,
+      "task": "ci-yaml-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 702,
+      "task": "ci-yaml-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 703,
+      "task": "ci-yaml-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 704,
+      "task": "ci-yaml-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 705,
+      "task": "ci-yaml-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 706,
+      "task": "ci-yaml-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 707,
+      "task": "ci-yaml-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 708,
+      "task": "ci-yaml-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 709,
+      "task": "ci-yaml-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 710,
+      "task": "docker-fix-basic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 711,
+      "task": "docker-fix-basic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 712,
+      "task": "docker-fix-basic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 713,
+      "task": "docker-fix-basic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 714,
+      "task": "docker-fix-basic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 715,
+      "task": "docker-fix-basic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 716,
+      "task": "docker-fix-basic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 717,
+      "task": "docker-fix-basic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 718,
+      "task": "docker-fix-basic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 719,
+      "task": "docker-fix-basic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 720,
+      "task": "docker-multistage",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 721,
+      "task": "docker-multistage",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 722,
+      "task": "docker-multistage",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 723,
+      "task": "docker-multistage",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 724,
+      "task": "docker-multistage",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 725,
+      "task": "docker-multistage",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 726,
+      "task": "docker-multistage",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 727,
+      "task": "docker-multistage",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 728,
+      "task": "docker-multistage",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 729,
+      "task": "docker-multistage",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 730,
+      "task": "helm-env-overlays",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 731,
+      "task": "helm-env-overlays",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 732,
+      "task": "helm-env-overlays",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 733,
+      "task": "helm-env-overlays",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 734,
+      "task": "helm-env-overlays",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 735,
+      "task": "helm-env-overlays",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 736,
+      "task": "helm-env-overlays",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 737,
+      "task": "helm-env-overlays",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 738,
+      "task": "helm-env-overlays",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 739,
+      "task": "helm-env-overlays",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 740,
+      "task": "helm-values-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 741,
+      "task": "helm-values-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 742,
+      "task": "helm-values-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 743,
+      "task": "helm-values-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 744,
+      "task": "helm-values-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 745,
+      "task": "helm-values-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 746,
+      "task": "helm-values-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 747,
+      "task": "helm-values-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 748,
+      "task": "helm-values-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 749,
+      "task": "helm-values-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 750,
+      "task": "js-map-limit",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 751,
+      "task": "js-map-limit",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 752,
+      "task": "js-map-limit",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 753,
+      "task": "js-map-limit",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 754,
+      "task": "js-map-limit",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 755,
+      "task": "js-map-limit",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 756,
+      "task": "js-map-limit",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 757,
+      "task": "js-map-limit",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 758,
+      "task": "js-map-limit",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 759,
+      "task": "js-map-limit",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 760,
+      "task": "js-retry-backoff",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 761,
+      "task": "js-retry-backoff",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 762,
+      "task": "js-retry-backoff",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 763,
+      "task": "js-retry-backoff",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 764,
+      "task": "js-retry-backoff",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 765,
+      "task": "js-retry-backoff",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 766,
+      "task": "js-retry-backoff",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 767,
+      "task": "js-retry-backoff",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 768,
+      "task": "js-retry-backoff",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 769,
+      "task": "js-retry-backoff",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 770,
+      "task": "js-slugify",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 771,
+      "task": "js-slugify",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 772,
+      "task": "js-slugify",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 773,
+      "task": "js-slugify",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 774,
+      "task": "js-slugify",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 775,
+      "task": "js-slugify",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 776,
+      "task": "js-slugify",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 777,
+      "task": "js-slugify",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 778,
+      "task": "js-slugify",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 779,
+      "task": "js-slugify",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 780,
+      "task": "k8s-api-versions",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 781,
+      "task": "k8s-api-versions",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 782,
+      "task": "k8s-api-versions",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 783,
+      "task": "k8s-api-versions",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 784,
+      "task": "k8s-api-versions",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 785,
+      "task": "k8s-api-versions",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 786,
+      "task": "k8s-api-versions",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 787,
+      "task": "k8s-api-versions",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 788,
+      "task": "k8s-api-versions",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 789,
+      "task": "k8s-api-versions",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 790,
+      "task": "k8s-app-wiring",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 791,
+      "task": "k8s-app-wiring",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 792,
+      "task": "k8s-app-wiring",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 793,
+      "task": "k8s-app-wiring",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 794,
+      "task": "k8s-app-wiring",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 795,
+      "task": "k8s-app-wiring",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 796,
+      "task": "k8s-app-wiring",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 797,
+      "task": "k8s-app-wiring",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 798,
+      "task": "k8s-app-wiring",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 799,
+      "task": "k8s-app-wiring",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 800,
+      "task": "k8s-probes-limits",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 801,
+      "task": "k8s-probes-limits",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 802,
+      "task": "k8s-probes-limits",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 803,
+      "task": "k8s-probes-limits",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 804,
+      "task": "k8s-probes-limits",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 805,
+      "task": "k8s-probes-limits",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 806,
+      "task": "k8s-probes-limits",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 807,
+      "task": "k8s-probes-limits",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 808,
+      "task": "k8s-probes-limits",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 809,
+      "task": "k8s-probes-limits",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 810,
+      "task": "k8s-service-selector",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 811,
+      "task": "k8s-service-selector",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 812,
+      "task": "k8s-service-selector",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 813,
+      "task": "k8s-service-selector",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 814,
+      "task": "k8s-service-selector",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 815,
+      "task": "k8s-service-selector",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 816,
+      "task": "k8s-service-selector",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 817,
+      "task": "k8s-service-selector",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 818,
+      "task": "k8s-service-selector",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 819,
+      "task": "k8s-service-selector",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 820,
+      "task": "logs-correlate-requests",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 821,
+      "task": "logs-correlate-requests",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 822,
+      "task": "logs-correlate-requests",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 823,
+      "task": "logs-correlate-requests",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 824,
+      "task": "logs-correlate-requests",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 825,
+      "task": "logs-correlate-requests",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 826,
+      "task": "logs-correlate-requests",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 827,
+      "task": "logs-correlate-requests",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 828,
+      "task": "logs-correlate-requests",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 829,
+      "task": "logs-correlate-requests",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 830,
+      "task": "logs-first-oom",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 831,
+      "task": "logs-first-oom",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 832,
+      "task": "logs-first-oom",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 833,
+      "task": "logs-first-oom",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 834,
+      "task": "logs-first-oom",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 835,
+      "task": "logs-first-oom",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 836,
+      "task": "logs-first-oom",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 837,
+      "task": "logs-first-oom",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 838,
+      "task": "logs-first-oom",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 839,
+      "task": "logs-first-oom",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 840,
+      "task": "make-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 841,
+      "task": "make-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 842,
+      "task": "make-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 843,
+      "task": "make-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 844,
+      "task": "make-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 845,
+      "task": "make-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 846,
+      "task": "make-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 847,
+      "task": "make-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 848,
+      "task": "make-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 849,
+      "task": "make-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 850,
+      "task": "nginx-fix",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 851,
+      "task": "nginx-fix",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 852,
+      "task": "nginx-fix",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 853,
+      "task": "nginx-fix",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 854,
+      "task": "nginx-fix",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 855,
+      "task": "nginx-fix",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 856,
+      "task": "nginx-fix",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 857,
+      "task": "nginx-fix",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 858,
+      "task": "nginx-fix",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 859,
+      "task": "nginx-fix",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 860,
+      "task": "py-cli-json-flag",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 861,
+      "task": "py-cli-json-flag",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 862,
+      "task": "py-cli-json-flag",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 863,
+      "task": "py-cli-json-flag",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 864,
+      "task": "py-cli-json-flag",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 865,
+      "task": "py-cli-json-flag",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 866,
+      "task": "py-cli-json-flag",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 867,
+      "task": "py-cli-json-flag",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 868,
+      "task": "py-cli-json-flag",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 869,
+      "task": "py-cli-json-flag",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 870,
+      "task": "py-crash-missing-config",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 871,
+      "task": "py-crash-missing-config",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 872,
+      "task": "py-crash-missing-config",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 873,
+      "task": "py-crash-missing-config",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 874,
+      "task": "py-crash-missing-config",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 875,
+      "task": "py-crash-missing-config",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 876,
+      "task": "py-crash-missing-config",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 877,
+      "task": "py-crash-missing-config",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 878,
+      "task": "py-crash-missing-config",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 879,
+      "task": "py-crash-missing-config",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 880,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 881,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 882,
+      "task": "py-csv-quoted-fields",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 883,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 884,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 885,
+      "task": "py-csv-quoted-fields",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 886,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 887,
+      "task": "py-csv-quoted-fields",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 888,
+      "task": "py-csv-quoted-fields",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 889,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 890,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 891,
+      "task": "py-cycle-detect-trace",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 892,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 893,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 894,
+      "task": "py-cycle-detect-trace",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 895,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 896,
+      "task": "py-cycle-detect-trace",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 897,
+      "task": "py-cycle-detect-trace",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 898,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 899,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 900,
+      "task": "py-daterange-inclusive",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 901,
+      "task": "py-daterange-inclusive",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 902,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 903,
+      "task": "py-daterange-inclusive",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 904,
+      "task": "py-daterange-inclusive",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 905,
+      "task": "py-daterange-inclusive",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 906,
+      "task": "py-daterange-inclusive",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 907,
+      "task": "py-daterange-inclusive",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 908,
+      "task": "py-daterange-inclusive",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 909,
+      "task": "py-daterange-inclusive",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 910,
+      "task": "py-duration-parse",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 911,
+      "task": "py-duration-parse",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 912,
+      "task": "py-duration-parse",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 913,
+      "task": "py-duration-parse",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 914,
+      "task": "py-duration-parse",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 915,
+      "task": "py-duration-parse",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 916,
+      "task": "py-duration-parse",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 917,
+      "task": "py-duration-parse",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 918,
+      "task": "py-duration-parse",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 919,
+      "task": "py-duration-parse",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 920,
+      "task": "py-expr-precedence",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 921,
+      "task": "py-expr-precedence",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 922,
+      "task": "py-expr-precedence",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 923,
+      "task": "py-expr-precedence",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 924,
+      "task": "py-expr-precedence",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 925,
+      "task": "py-expr-precedence",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 926,
+      "task": "py-expr-precedence",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 927,
+      "task": "py-expr-precedence",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 928,
+      "task": "py-expr-precedence",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 929,
+      "task": "py-expr-precedence",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 930,
+      "task": "py-extract-pricing",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 931,
+      "task": "py-extract-pricing",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 932,
+      "task": "py-extract-pricing",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 933,
+      "task": "py-extract-pricing",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 934,
+      "task": "py-extract-pricing",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 935,
+      "task": "py-extract-pricing",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 936,
+      "task": "py-extract-pricing",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 937,
+      "task": "py-extract-pricing",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 938,
+      "task": "py-extract-pricing",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 939,
+      "task": "py-extract-pricing",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 940,
+      "task": "py-lru-refresh",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 941,
+      "task": "py-lru-refresh",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 942,
+      "task": "py-lru-refresh",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 943,
+      "task": "py-lru-refresh",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 944,
+      "task": "py-lru-refresh",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 945,
+      "task": "py-lru-refresh",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 946,
+      "task": "py-lru-refresh",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 947,
+      "task": "py-lru-refresh",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 948,
+      "task": "py-lru-refresh",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 949,
+      "task": "py-lru-refresh",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 950,
+      "task": "py-paginate-offbyone",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 951,
+      "task": "py-paginate-offbyone",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 952,
+      "task": "py-paginate-offbyone",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 953,
+      "task": "py-paginate-offbyone",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 954,
+      "task": "py-paginate-offbyone",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 955,
+      "task": "py-paginate-offbyone",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 956,
+      "task": "py-paginate-offbyone",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 957,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 958,
+      "task": "py-paginate-offbyone",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 959,
+      "task": "py-paginate-offbyone",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 960,
+      "task": "py-rate-limiter",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 961,
+      "task": "py-rate-limiter",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 962,
+      "task": "py-rate-limiter",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 963,
+      "task": "py-rate-limiter",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 964,
+      "task": "py-rate-limiter",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 965,
+      "task": "py-rate-limiter",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 966,
+      "task": "py-rate-limiter",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 967,
+      "task": "py-rate-limiter",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 968,
+      "task": "py-rate-limiter",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 969,
+      "task": "py-rate-limiter",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 970,
+      "task": "py-rename-across-modules",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 971,
+      "task": "py-rename-across-modules",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 972,
+      "task": "py-rename-across-modules",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 973,
+      "task": "py-rename-across-modules",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 974,
+      "task": "py-rename-across-modules",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 975,
+      "task": "py-rename-across-modules",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 976,
+      "task": "py-rename-across-modules",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 977,
+      "task": "py-rename-across-modules",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 978,
+      "task": "py-rename-across-modules",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 979,
+      "task": "py-rename-across-modules",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 980,
+      "task": "py-semver-ranges",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 981,
+      "task": "py-semver-ranges",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 982,
+      "task": "py-semver-ranges",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 983,
+      "task": "py-semver-ranges",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 984,
+      "task": "py-semver-ranges",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 985,
+      "task": "py-semver-ranges",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 986,
+      "task": "py-semver-ranges",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 987,
+      "task": "py-semver-ranges",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 988,
+      "task": "py-semver-ranges",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 989,
+      "task": "py-semver-ranges",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 990,
+      "task": "shell-backup-quoting",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 991,
+      "task": "shell-backup-quoting",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 992,
+      "task": "shell-backup-quoting",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 993,
+      "task": "shell-backup-quoting",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 994,
+      "task": "shell-backup-quoting",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 995,
+      "task": "shell-backup-quoting",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 996,
+      "task": "shell-backup-quoting",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 997,
+      "task": "shell-backup-quoting",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 998,
+      "task": "shell-backup-quoting",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 999,
+      "task": "shell-backup-quoting",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1000,
+      "task": "shell-log-rotate",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1001,
+      "task": "shell-log-rotate",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1002,
+      "task": "shell-log-rotate",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1003,
+      "task": "shell-log-rotate",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1004,
+      "task": "shell-log-rotate",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1005,
+      "task": "shell-log-rotate",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1006,
+      "task": "shell-log-rotate",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1007,
+      "task": "shell-log-rotate",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1008,
+      "task": "shell-log-rotate",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1009,
+      "task": "shell-log-rotate",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1010,
+      "task": "traefik-dynamic",
+      "arm": "no_delegation",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1011,
+      "task": "traefik-dynamic",
+      "arm": "recall_system",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1012,
+      "task": "traefik-dynamic",
+      "arm": "recall_user",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1013,
+      "task": "traefik-dynamic",
+      "arm": "no_reasoning_cutoff",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1014,
+      "task": "traefik-dynamic",
+      "arm": "small_output_caps",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1015,
+      "task": "traefik-dynamic",
+      "arm": "baseline",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1016,
+      "task": "traefik-dynamic",
+      "arm": "no_earlier_elision",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1017,
+      "task": "traefik-dynamic",
+      "arm": "no_summarize",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1018,
+      "task": "traefik-dynamic",
+      "arm": "no_payload_stub",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    },
+    {
+      "order_index": 1019,
+      "task": "traefik-dynamic",
+      "arm": "stub_write_args",
+      "model": "gemma4",
+      "repeat": 2,
+      "slot": 0
+    }
+  ]
+}

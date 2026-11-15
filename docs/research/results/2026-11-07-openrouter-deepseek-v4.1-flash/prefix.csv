@@ -1,0 +1,5 @@
+model,arm,calls,mean_lcp_ratio,intact_share,tools_changed,breaks_by_role
+or-deepseek,baseline,614,0.9126271309007943,0.9201954397394136,2,"{""assistant"": 2, ""system"": 2, ""tool"": 44, ""user"": 1}"
+or-deepseek,no_delegation,612,0.9205727525155103,0.8986928104575164,1,"{""assistant"": 14, ""system"": 3, ""tool"": 44, ""user"": 1}"
+or-deepseek,window_16k,886,0.7770381743487194,0.5654627539503386,4,"{""assistant"": 15, ""system"": 6, ""tool"": 334, ""user"": 30}"
+or-deepseek,window_64k,607,0.9377369735704749,0.9967051070840197,2,"{""system"": 1, ""tool"": 1}"

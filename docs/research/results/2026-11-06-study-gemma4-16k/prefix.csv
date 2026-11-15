@@ -1,0 +1,11 @@
+model,arm,calls,mean_lcp_ratio,intact_share,tools_changed,breaks_by_role
+gemma4,baseline,215,0.9232629301706902,0.9813953488372092,2,"{""tool"": 3, ""user"": 1}"
+gemma4,no_delegation,179,0.9461787714779044,0.9888268156424581,0,"{""assistant"": 1, ""system"": 1}"
+gemma4,no_earlier_elision,191,0.9368954555149918,0.9738219895287958,0,"{""assistant"": 1, ""system"": 2, ""tool"": 1, ""user"": 1}"
+gemma4,no_payload_stub,184,0.9352300939029883,0.9836956521739131,0,"{""tool"": 2, ""user"": 1}"
+gemma4,no_reasoning_cutoff,218,0.9264845513785455,0.981651376146789,2,"{""tool"": 3, ""user"": 1}"
+gemma4,no_summarize,207,0.942683800370984,0.9758454106280193,0,"{""assistant"": 1, ""system"": 1, ""tool"": 3}"
+gemma4,recall_system,191,0.950459979949493,0.9895287958115183,0,"{""system"": 2}"
+gemma4,recall_user,212,0.9529121338624125,0.9858490566037735,0,"{""tool"": 3}"
+gemma4,small_output_caps,193,0.9464089258725995,0.9896373056994818,0,"{""system"": 1, ""tool"": 1}"
+gemma4,stub_write_args,217,0.9455602232803056,0.9907834101382489,1,"{""system"": 1, ""user"": 1}"

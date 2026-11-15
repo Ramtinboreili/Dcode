@@ -1,0 +1,4 @@
+model,arm,runs,stubbed_outputs,regrets,regret_rate,regrets_per_run,runs_with_regret
+or-gemma4,baseline,42,20,6,0.3,0.14285714285714285,2
+or-gemma4,no_delegation,42,44,14,0.3181818181818182,0.3333333333333333,3
+or-gemma4,window_16k,42,99,56,0.5656565656565656,1.3333333333333333,6

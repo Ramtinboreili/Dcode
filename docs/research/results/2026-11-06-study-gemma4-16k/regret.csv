@@ -1,0 +1,11 @@
+model,arm,runs,stubbed_outputs,regrets,regret_rate,regrets_per_run,runs_with_regret
+gemma4,baseline,19,9,0,0.0,0.0,0
+gemma4,no_delegation,19,2,0,0.0,0.0,0
+gemma4,no_earlier_elision,19,5,0,0.0,0.0,0
+gemma4,no_payload_stub,19,4,0,0.0,0.0,0
+gemma4,no_reasoning_cutoff,19,7,0,0.0,0.0,0
+gemma4,no_summarize,19,5,1,0.2,0.05263157894736842,1
+gemma4,recall_system,19,5,0,0.0,0.0,0
+gemma4,recall_user,19,6,0,0.0,0.0,0
+gemma4,small_output_caps,19,5,0,0.0,0.0,0
+gemma4,stub_write_args,19,6,1,0.16666666666666666,0.05263157894736842,1

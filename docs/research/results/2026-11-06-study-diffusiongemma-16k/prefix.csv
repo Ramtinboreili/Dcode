@@ -1,0 +1,11 @@
+model,arm,calls,mean_lcp_ratio,intact_share,tools_changed,breaks_by_role
+diffusion,baseline,1730,0.8892429983703296,0.9179190751445087,13,"{""assistant"": 46, ""system"": 32, ""tool"": 33, ""user"": 31}"
+diffusion,no_delegation,1493,0.8967344120944164,0.9176155391828533,5,"{""assistant"": 28, ""system"": 27, ""tool"": 45, ""user"": 23}"
+diffusion,no_earlier_elision,1751,0.8906699298904981,0.9211878926327812,11,"{""assistant"": 46, ""system"": 20, ""tool"": 27, ""user"": 45}"
+diffusion,no_payload_stub,1599,0.9002086234343624,0.9280800500312696,4,"{""assistant"": 32, ""system"": 24, ""tool"": 40, ""user"": 19}"
+diffusion,no_reasoning_cutoff,1635,0.8816197737079731,0.8954128440366973,14,"{""assistant"": 54, ""system"": 27, ""tool"": 52, ""user"": 38}"
+diffusion,no_summarize,1618,0.8963034112394723,0.919035846724351,9,"{""assistant"": 55, ""system"": 26, ""tool"": 49, ""user"": 1}"
+diffusion,recall_system,1684,0.8832458811879168,0.9079572446555819,14,"{""assistant"": 51, ""system"": 27, ""tool"": 37, ""user"": 40}"
+diffusion,recall_user,1662,0.900489725529315,0.9235860409145608,9,"{""assistant"": 43, ""system"": 31, ""tool"": 24, ""user"": 29}"
+diffusion,small_output_caps,1631,0.9071033056296267,0.9386879215205396,5,"{""assistant"": 39, ""system"": 28, ""tool"": 18, ""user"": 15}"
+diffusion,stub_write_args,1879,0.9152909854031451,0.9771154869611496,33,"{""system"": 12, ""tool"": 22, ""user"": 9}"

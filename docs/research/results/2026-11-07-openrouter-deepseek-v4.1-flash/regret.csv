@@ -1,0 +1,5 @@
+model,arm,runs,stubbed_outputs,regrets,regret_rate,regrets_per_run,runs_with_regret
+or-deepseek,baseline,42,147,15,0.10204081632653061,0.35714285714285715,3
+or-deepseek,no_delegation,42,121,37,0.30578512396694213,0.8809523809523809,3
+or-deepseek,window_16k,42,492,105,0.21341463414634146,2.5,5
+or-deepseek,window_64k,42,26,3,0.11538461538461539,0.07142857142857142,1

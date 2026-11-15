@@ -1,0 +1,1431 @@
+{
+  "created": "2026-11-08T11:49:51Z",
+  "dcode": "/usr/local/bin/dcode",
+  "dcode_commit": null,
+  "repeats": 1,
+  "parallel": 2,
+  "timeout_scale": 1.0,
+  "max_steps": null,
+  "seed": 1,
+  "arms": [
+    {
+      "name": "baseline",
+      "experiment": {}
+    },
+    {
+      "name": "no_delegation",
+      "experiment": {
+        "delegation": false
+      }
+    },
+    {
+      "name": "window_16k",
+      "experiment": {},
+      "context_window": 16384
+    },
+    {
+      "name": "window_64k",
+      "experiment": {},
+      "context_window": 65536
+    }
+  ],
+  "models": {
+    "or-deepseek": {
+      "api_key_env": "BENCH_API_KEY",
+      "context_window": 32768,
+      "max_output_tokens": 4096,
+      "model": "deepseek/deepseek-v4.1-flash",
+      "host": "openrouter.ai"
+    }
+  },
+  "tasks": [
+    "ansible-playbook-fix",
+    "ansible-role-fix",
+    "ci-yaml-fix",
+    "docker-fix-basic",
+    "docker-multistage",
+    "helm-env-overlays",
+    "helm-values-fix",
+    "js-map-limit",
+    "js-retry-backoff",
+    "js-slugify",
+    "k8s-api-versions",
+    "k8s-app-wiring",
+    "k8s-probes-limits",
+    "k8s-service-selector",
+    "logs-correlate-requests",
+    "logs-first-oom",
+    "long-api-migration",
+    "long-build-tool",
+    "long-json-toolkit",
+    "long-k8s-from-services",
+    "long-kv-store",
+    "long-split-legacy",
+    "long-twenty-bugs",
+    "long-typehints-docs",
+    "make-fix",
+    "nginx-fix",
+    "py-cli-json-flag",
+    "py-crash-missing-config",
+    "py-csv-quoted-fields",
+    "py-cycle-detect-trace",
+    "py-daterange-inclusive",
+    "py-duration-parse",
+    "py-expr-precedence",
+    "py-extract-pricing",
+    "py-lru-refresh",
+    "py-paginate-offbyone",
+    "py-rate-limiter",
+    "py-rename-across-modules",
+    "py-semver-ranges",
+    "shell-backup-quoting",
+    "shell-log-rotate",
+    "traefik-dynamic"
+  ],
+  "runs": [
+    {
+      "order_index": 0,
+      "task": "ansible-playbook-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 1,
+      "task": "ansible-playbook-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 2,
+      "task": "ansible-playbook-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 3,
+      "task": "ansible-playbook-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 4,
+      "task": "ansible-role-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 5,
+      "task": "ansible-role-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 6,
+      "task": "ansible-role-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 7,
+      "task": "ansible-role-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 8,
+      "task": "ci-yaml-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 9,
+      "task": "ci-yaml-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 10,
+      "task": "ci-yaml-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 11,
+      "task": "ci-yaml-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 12,
+      "task": "docker-fix-basic",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 13,
+      "task": "docker-fix-basic",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 14,
+      "task": "docker-fix-basic",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 15,
+      "task": "docker-fix-basic",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 16,
+      "task": "docker-multistage",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 17,
+      "task": "docker-multistage",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 18,
+      "task": "docker-multistage",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 19,
+      "task": "docker-multistage",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 20,
+      "task": "helm-env-overlays",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 21,
+      "task": "helm-env-overlays",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 22,
+      "task": "helm-env-overlays",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 23,
+      "task": "helm-env-overlays",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 24,
+      "task": "helm-values-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 25,
+      "task": "helm-values-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 26,
+      "task": "helm-values-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 27,
+      "task": "helm-values-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 28,
+      "task": "js-map-limit",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 29,
+      "task": "js-map-limit",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 30,
+      "task": "js-map-limit",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 31,
+      "task": "js-map-limit",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 32,
+      "task": "js-retry-backoff",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 33,
+      "task": "js-retry-backoff",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 34,
+      "task": "js-retry-backoff",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 35,
+      "task": "js-retry-backoff",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 36,
+      "task": "js-slugify",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 37,
+      "task": "js-slugify",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 38,
+      "task": "js-slugify",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 39,
+      "task": "js-slugify",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 40,
+      "task": "k8s-api-versions",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 41,
+      "task": "k8s-api-versions",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 42,
+      "task": "k8s-api-versions",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 43,
+      "task": "k8s-api-versions",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 44,
+      "task": "k8s-app-wiring",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 45,
+      "task": "k8s-app-wiring",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 46,
+      "task": "k8s-app-wiring",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 47,
+      "task": "k8s-app-wiring",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 48,
+      "task": "k8s-probes-limits",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 49,
+      "task": "k8s-probes-limits",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 50,
+      "task": "k8s-probes-limits",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 51,
+      "task": "k8s-probes-limits",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 52,
+      "task": "k8s-service-selector",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 53,
+      "task": "k8s-service-selector",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 54,
+      "task": "k8s-service-selector",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 55,
+      "task": "k8s-service-selector",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 56,
+      "task": "logs-correlate-requests",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 57,
+      "task": "logs-correlate-requests",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 58,
+      "task": "logs-correlate-requests",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 59,
+      "task": "logs-correlate-requests",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 60,
+      "task": "logs-first-oom",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 61,
+      "task": "logs-first-oom",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 62,
+      "task": "logs-first-oom",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 63,
+      "task": "logs-first-oom",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 64,
+      "task": "long-api-migration",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 65,
+      "task": "long-api-migration",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 66,
+      "task": "long-api-migration",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 67,
+      "task": "long-api-migration",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 68,
+      "task": "long-build-tool",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 69,
+      "task": "long-build-tool",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 70,
+      "task": "long-build-tool",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 71,
+      "task": "long-build-tool",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 72,
+      "task": "long-json-toolkit",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 73,
+      "task": "long-json-toolkit",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 74,
+      "task": "long-json-toolkit",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 75,
+      "task": "long-json-toolkit",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 76,
+      "task": "long-k8s-from-services",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 77,
+      "task": "long-k8s-from-services",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 78,
+      "task": "long-k8s-from-services",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 79,
+      "task": "long-k8s-from-services",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 80,
+      "task": "long-kv-store",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 81,
+      "task": "long-kv-store",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 82,
+      "task": "long-kv-store",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 83,
+      "task": "long-kv-store",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 84,
+      "task": "long-split-legacy",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 85,
+      "task": "long-split-legacy",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 86,
+      "task": "long-split-legacy",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 87,
+      "task": "long-split-legacy",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 88,
+      "task": "long-twenty-bugs",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 89,
+      "task": "long-twenty-bugs",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 90,
+      "task": "long-twenty-bugs",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 91,
+      "task": "long-twenty-bugs",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 92,
+      "task": "long-typehints-docs",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 93,
+      "task": "long-typehints-docs",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 94,
+      "task": "long-typehints-docs",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 95,
+      "task": "long-typehints-docs",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 96,
+      "task": "make-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 97,
+      "task": "make-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 98,
+      "task": "make-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 99,
+      "task": "make-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 100,
+      "task": "nginx-fix",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 101,
+      "task": "nginx-fix",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 102,
+      "task": "nginx-fix",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 103,
+      "task": "nginx-fix",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 104,
+      "task": "py-cli-json-flag",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 105,
+      "task": "py-cli-json-flag",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 106,
+      "task": "py-cli-json-flag",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 107,
+      "task": "py-cli-json-flag",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 108,
+      "task": "py-crash-missing-config",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 109,
+      "task": "py-crash-missing-config",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 110,
+      "task": "py-crash-missing-config",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 111,
+      "task": "py-crash-missing-config",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 112,
+      "task": "py-csv-quoted-fields",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 113,
+      "task": "py-csv-quoted-fields",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 114,
+      "task": "py-csv-quoted-fields",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 115,
+      "task": "py-csv-quoted-fields",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 116,
+      "task": "py-cycle-detect-trace",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 117,
+      "task": "py-cycle-detect-trace",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 118,
+      "task": "py-cycle-detect-trace",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 119,
+      "task": "py-cycle-detect-trace",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 120,
+      "task": "py-daterange-inclusive",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 121,
+      "task": "py-daterange-inclusive",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 122,
+      "task": "py-daterange-inclusive",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 123,
+      "task": "py-daterange-inclusive",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 124,
+      "task": "py-duration-parse",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 125,
+      "task": "py-duration-parse",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 126,
+      "task": "py-duration-parse",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 127,
+      "task": "py-duration-parse",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 128,
+      "task": "py-expr-precedence",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 129,
+      "task": "py-expr-precedence",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 130,
+      "task": "py-expr-precedence",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 131,
+      "task": "py-expr-precedence",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 132,
+      "task": "py-extract-pricing",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 133,
+      "task": "py-extract-pricing",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 134,
+      "task": "py-extract-pricing",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 135,
+      "task": "py-extract-pricing",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 136,
+      "task": "py-lru-refresh",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 137,
+      "task": "py-lru-refresh",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 138,
+      "task": "py-lru-refresh",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 139,
+      "task": "py-lru-refresh",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 140,
+      "task": "py-paginate-offbyone",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 141,
+      "task": "py-paginate-offbyone",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 142,
+      "task": "py-paginate-offbyone",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 143,
+      "task": "py-paginate-offbyone",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 144,
+      "task": "py-rate-limiter",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 145,
+      "task": "py-rate-limiter",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 146,
+      "task": "py-rate-limiter",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 147,
+      "task": "py-rate-limiter",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 148,
+      "task": "py-rename-across-modules",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 149,
+      "task": "py-rename-across-modules",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 150,
+      "task": "py-rename-across-modules",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 151,
+      "task": "py-rename-across-modules",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 152,
+      "task": "py-semver-ranges",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 153,
+      "task": "py-semver-ranges",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 154,
+      "task": "py-semver-ranges",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 155,
+      "task": "py-semver-ranges",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 156,
+      "task": "shell-backup-quoting",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 157,
+      "task": "shell-backup-quoting",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 158,
+      "task": "shell-backup-quoting",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 159,
+      "task": "shell-backup-quoting",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 160,
+      "task": "shell-log-rotate",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 161,
+      "task": "shell-log-rotate",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 162,
+      "task": "shell-log-rotate",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 163,
+      "task": "shell-log-rotate",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 164,
+      "task": "traefik-dynamic",
+      "arm": "no_delegation",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 165,
+      "task": "traefik-dynamic",
+      "arm": "window_16k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 166,
+      "task": "traefik-dynamic",
+      "arm": "window_64k",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    },
+    {
+      "order_index": 167,
+      "task": "traefik-dynamic",
+      "arm": "baseline",
+      "model": "or-deepseek",
+      "repeat": 0,
+      "slot": 1
+    }
+  ]
+}

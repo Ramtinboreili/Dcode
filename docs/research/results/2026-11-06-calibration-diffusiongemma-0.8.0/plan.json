@@ -1,0 +1,407 @@
+{
+  "created": "2026-11-06T18:19:48Z",
+  "dcode": "/usr/local/bin/dcode",
+  "dcode_commit": null,
+  "repeats": 1,
+  "parallel": 1,
+  "timeout_scale": 1.0,
+  "max_steps": null,
+  "seed": 1,
+  "arms": [
+    {
+      "name": "baseline",
+      "experiment": {}
+    }
+  ],
+  "models": {
+    "diffusion": {
+      "model": "diffusiongemma-26B-A4B-it",
+      "api_key_env": null,
+      "context_window": 16384,
+      "max_output_tokens": 4096,
+      "host": "<cluster GPU node>"
+    }
+  },
+  "tasks": [
+    "ansible-playbook-fix",
+    "ansible-role-fix",
+    "ci-yaml-fix",
+    "docker-fix-basic",
+    "docker-multistage",
+    "helm-env-overlays",
+    "helm-values-fix",
+    "js-map-limit",
+    "js-retry-backoff",
+    "js-slugify",
+    "k8s-api-versions",
+    "k8s-app-wiring",
+    "k8s-probes-limits",
+    "k8s-service-selector",
+    "logs-correlate-requests",
+    "logs-first-oom",
+    "long-api-migration",
+    "long-build-tool",
+    "long-json-toolkit",
+    "long-k8s-from-services",
+    "long-kv-store",
+    "long-split-legacy",
+    "long-twenty-bugs",
+    "long-typehints-docs",
+    "make-fix",
+    "nginx-fix",
+    "py-cli-json-flag",
+    "py-crash-missing-config",
+    "py-csv-quoted-fields",
+    "py-cycle-detect-trace",
+    "py-daterange-inclusive",
+    "py-duration-parse",
+    "py-expr-precedence",
+    "py-extract-pricing",
+    "py-lru-refresh",
+    "py-paginate-offbyone",
+    "py-rate-limiter",
+    "py-rename-across-modules",
+    "py-semver-ranges",
+    "shell-backup-quoting",
+    "shell-log-rotate",
+    "traefik-dynamic"
+  ],
+  "runs": [
+    {
+      "order_index": 0,
+      "task": "ansible-playbook-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 1,
+      "task": "ansible-role-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 2,
+      "task": "ci-yaml-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 3,
+      "task": "docker-fix-basic",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 4,
+      "task": "docker-multistage",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 5,
+      "task": "helm-env-overlays",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 6,
+      "task": "helm-values-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 7,
+      "task": "js-map-limit",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 8,
+      "task": "js-retry-backoff",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 9,
+      "task": "js-slugify",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 10,
+      "task": "k8s-api-versions",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 11,
+      "task": "k8s-app-wiring",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 12,
+      "task": "k8s-probes-limits",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 13,
+      "task": "k8s-service-selector",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 14,
+      "task": "logs-correlate-requests",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 15,
+      "task": "logs-first-oom",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 16,
+      "task": "long-api-migration",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 17,
+      "task": "long-build-tool",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 18,
+      "task": "long-json-toolkit",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 19,
+      "task": "long-k8s-from-services",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 20,
+      "task": "long-kv-store",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 21,
+      "task": "long-split-legacy",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 22,
+      "task": "long-twenty-bugs",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 23,
+      "task": "long-typehints-docs",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 24,
+      "task": "make-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 25,
+      "task": "nginx-fix",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 26,
+      "task": "py-cli-json-flag",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 27,
+      "task": "py-crash-missing-config",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 28,
+      "task": "py-csv-quoted-fields",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 29,
+      "task": "py-cycle-detect-trace",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 30,
+      "task": "py-daterange-inclusive",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 31,
+      "task": "py-duration-parse",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 32,
+      "task": "py-expr-precedence",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 33,
+      "task": "py-extract-pricing",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 34,
+      "task": "py-lru-refresh",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 35,
+      "task": "py-paginate-offbyone",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 36,
+      "task": "py-rate-limiter",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 37,
+      "task": "py-rename-across-modules",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 38,
+      "task": "py-semver-ranges",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 39,
+      "task": "shell-backup-quoting",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 40,
+      "task": "shell-log-rotate",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    },
+    {
+      "order_index": 41,
+      "task": "traefik-dynamic",
+      "arm": "baseline",
+      "model": "diffusion",
+      "repeat": 0,
+      "slot": 0
+    }
+  ]
+}

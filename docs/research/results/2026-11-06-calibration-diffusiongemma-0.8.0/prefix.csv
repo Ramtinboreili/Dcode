@@ -1,0 +1,2 @@
+model,arm,calls,mean_lcp_ratio,intact_share,tools_changed,breaks_by_role
+diffusion,baseline,417,0.918107191069251,0.9688249400479616,2,"{""assistant"": 5, ""system"": 5, ""tool"": 2, ""user"": 1}"
