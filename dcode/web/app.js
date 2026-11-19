@@ -254,10 +254,10 @@
     }
   }
   const MODES = {
-    accept_edits: ["Accept edits", "Edit freely, ask before commands", "#2563EB"],
-    auto: ["Auto", "Never ask", "#16A34A"],
-    plan: ["Plan", "Read-only — propose a plan first", "#8B5CF6"],
-    manual: ["Manual", "Ask before every edit and command", "#64748B"],
+    accept_edits: ["Accept edits", "Edit freely, ask before commands", "var(--primary)"],
+    auto: ["Auto", "Never ask", "var(--success)"],
+    plan: ["Plan", "Read-only — propose a plan first", "var(--plan)"],
+    manual: ["Manual", "Ask before every edit and command", "var(--muted)"],
   };
   const ROLES = { explore: ["Explorer", "compass"], code: ["Coder", "code"], review: ["Reviewer", "eye"], test: ["Tester", "flask"] };
   const roleOf = (agentId) => String(agentId || "").replace(/-\d+$/, "");
@@ -1392,7 +1392,7 @@
           a.model ? h("span", { class: "tag" }, a.model) : "", a.read_only ? h("span", { class: "tag" }, "read-only") : h("span", { class: "tag" }, "can change files")];
         list.append(h("div", { class: "skill" },
           h("div", { class: "skill-head" }, icon((ROLES[a.name] || [0, "users"])[1]), h("span", { class: "skill-name" }, "@" + a.name, ...tags),
-            a.scope === "user" ? h("button", { class: "btn sm ghost", title: "Delete", "aria-label": "Delete", onclick: async () => {
+            a.scope === "user" ? h("button", { class: "btn sm ghost icon", title: "Delete", "aria-label": "Delete", onclick: async () => {
               if (!confirm(`Delete the ${a.name} helper?`)) return;
               await api("DELETE", "/api/agents/" + encodeURIComponent(a.name)); openSettings("agents");
             } }, icon("trash")) : ""),
@@ -1461,7 +1461,7 @@
           h("div", { class: "skill-head" }, icon("zap"), h("span", { class: "skill-name" }, sk.name,
             sk.builtin ? h("span", { class: "tag blue" }, "built-in") : "", sk.scope === "project" ? h("span", { class: "tag" }, "project") : ""),
             h("button", { class: "btn sm ghost", onclick: () => (editor.hidden = !editor.hidden) }, "Edit"),
-            h("button", { class: "btn sm ghost", title: "Delete", "aria-label": "Delete", onclick: async () => {
+            h("button", { class: "btn sm ghost icon", title: "Delete", "aria-label": "Delete", onclick: async () => {
               if (!confirm(`Delete the ${sk.name} skill?`)) return;
               await api("DELETE", "/api/skills/" + encodeURIComponent(sk.name)); S.skills = await api("GET", "/api/skills"); renderSettings();
             } }, icon("trash")),
@@ -1571,7 +1571,7 @@
     const draw = () => {
       rows.replaceChildren(...Object.entries(profiles).map(([name, p]) => h("div", { class: "mcp-row" },
         h("div", { class: "mcp-head" }, h("b", {}, name), h("span", { class: "grow" }),
-          h("button", { class: "btn sm ghost", title: "Remove", "aria-label": "Remove", onclick: () => {
+          h("button", { class: "btn sm ghost icon", title: "Remove", "aria-label": "Remove", onclick: () => {
             delete profiles[name];
             for (const key of ["reasoning", "utility"]) if (c.models[key] === name) c.models[key] = "";
             draw();
@@ -1621,7 +1621,7 @@
             h("span", { class: "grow" }),
             seg(["ask", "allow"], spec.approve || "ask", (v) => (spec.approve = v)),
             toggle(spec.enabled !== false, (v) => { spec.enabled = v; draw(); }),
-            h("button", { class: "btn sm ghost", title: "Remove", "aria-label": "Remove", onclick: () => { delete servers[name]; draw(); } }, icon("x"))),
+            h("button", { class: "btn sm ghost icon", title: "Remove", "aria-label": "Remove", onclick: () => { delete servers[name]; draw(); } }, icon("x"))),
           h("code", { class: "rule-pat", title: command }, command),
           now?.error ? h("div", { class: "mcp-error" }, now.error) : "",
           now?.tools?.length ? h("div", { class: "skill-desc" }, now.tools.map((t) => t.name).join(" · ")) : "");
@@ -1653,7 +1653,7 @@
       rows.replaceChildren(...c.hooks.map((hk, i) => h("div", { class: "rule-row" },
         h("span", { class: "tag" }, hk.on.replace("_", " ")), hk.match ? h("span", { class: "tag" }, hk.match) : "",
         h("code", { class: "rule-pat", title: hk.command }, hk.command),
-        h("button", { class: "btn sm ghost", title: "Remove", "aria-label": "Remove", onclick: () => { c.hooks.splice(i, 1); draw(); } }, icon("x")))));
+        h("button", { class: "btn sm ghost icon", title: "Remove", "aria-label": "Remove", onclick: () => { c.hooks.splice(i, 1); draw(); } }, icon("x")))));
       if (!c.hooks.length) rows.append(h("div", { class: "skill-desc" }, "No hooks yet."));
     };
     draw();
@@ -1680,7 +1680,7 @@
         rows.replaceChildren(...Object.entries(c.rules[key] || {}).map(([pat, dec]) => h("div", { class: "rule-row" },
           h("code", { class: "rule-pat", title: pat }, pat),
           seg(DEC, dec, (v) => { c.rules[key][pat] = v; }),
-          h("button", { class: "btn sm ghost", title: "Remove", "aria-label": "Remove", onclick: () => { delete c.rules[key][pat]; draw(); } }, icon("x")))));
+          h("button", { class: "btn sm ghost icon", title: "Remove", "aria-label": "Remove", onclick: () => { delete c.rules[key][pat]; draw(); } }, icon("x")))));
         if (!rows.children.length) rows.append(h("div", { class: "skill-desc" }, "No rules yet."));
       };
       draw();
@@ -1737,7 +1737,7 @@
           ...(m.tags || []).map((t) => h("span", { class: "tag" }, t)),
           h("span", { class: "grow" }), h("span", { class: "when" }, ago(m.updated)),
           h("button", { class: "btn sm ghost", onclick: () => (bodyEl.hidden = !bodyEl.hidden) }, "View"),
-          h("button", { class: "btn sm ghost", title: "Forget", "aria-label": "Forget", onclick: async () => {
+          h("button", { class: "btn sm ghost icon", title: "Forget", "aria-label": "Forget", onclick: async () => {
             if (!confirm(`Forget “${m.name}”?`)) return;
             await api("DELETE", `/api/memory/${encodeURIComponent(m.scope_key)}/${encodeURIComponent(m.name)}`);
             openMemory();
@@ -2284,7 +2284,7 @@
         section("Guards", `A query shows at most ${fmtN(lim.row_limit)} rows by default and is cancelled after ${lim.timeout} seconds. An export stops at ${fmtN(lim.export_max_rows)} rows or ${lim.export_max_mb} MB. Change these in Settings → Permissions → Databases.`),
         files.length ? section("Exported files", "Kept in ~/.dcode/db/exports until you delete them.", ...files.slice(0, 30).map((f) => h("div", { class: "rule-row" },
           h("a", { class: "rule-pat", href: "/api/db/exports/" + encodeURIComponent(f.file) }, f.file), h("span", { class: "meta" }, f.size),
-          h("button", { class: "btn sm ghost", title: "Delete", "aria-label": "Delete", onclick: async () => { await api("DELETE", "/api/db/exports/" + encodeURIComponent(f.file)); renderDbMain(); } }, icon("trash"))))) : "");
+          h("button", { class: "btn sm ghost icon", title: "Delete", "aria-label": "Delete", onclick: async () => { await api("DELETE", "/api/db/exports/" + encodeURIComponent(f.file)); renderDbMain(); } }, icon("trash"))))) : "");
     }).catch((e) => wrap.replaceChildren(h("div", { class: "db-note error" }, icon("alert"), e.message)));
     return wrap;
   }
@@ -2536,7 +2536,7 @@
     $("#jira-side").replaceChildren(
       h("div", { class: "with-btn" },
         h("button", { class: "btn grow", onclick: () => jiraForm() }, icon("settings"), "Settings"),
-        st.enabled ? h("button", { class: "btn", title: "Check Jira now", "aria-label": "Check Jira now", onclick: async () => {
+        st.enabled ? h("button", { class: "btn icon", title: "Check Jira now", "aria-label": "Check Jira now", onclick: async () => {
           try { await api("POST", "/api/jira/poll", {}); toast("Checking Jira…"); setTimeout(async () => { await refreshJira(); renderJira(); }, 2500); } catch (e) { toast(e.message, true); }
         } }, icon("refresh")) : ""),
       st.url ? h("div", { class: "sb-empty jira-watch" + (d.status?.last_error ? " bad" : "") }, h("span", { class: "live-dot" + (st.enabled ? "" : " off") }), watch) : "",
@@ -2575,7 +2575,7 @@
       busy ? h("button", { class: "btn sm danger", onclick: () => act("stop", "Stopping…") }, icon("stop"), "Stop")
         : h("button", { class: "btn sm", onclick: () => act("plan", "Planning…") }, icon("refresh"), steps.length ? "Plan again" : "Plan"),
       canWork ? h("button", { class: "btn sm primary", onclick: start }, icon("play"), i.state === "failed" || i.state === "stopped" ? "Continue" : "Start work") : "",
-      !busy ? h("button", { class: "btn sm ghost", title: "Hide from this list", onclick: () => act("dismiss") }, icon("x")) : "");
+      !busy ? h("button", { class: "btn sm ghost icon", title: "Hide from this list", "aria-label": "Hide from this list", onclick: () => act("dismiss") }, icon("x")) : "");
     const head = h("div", { class: "db-pad jira-head" },
       h("h3", {}, i.summary),
       i.note ? h("div", { class: "help" + (["failed", "plan_failed"].includes(i.state) ? " lock" : "") }, i.note) : "",

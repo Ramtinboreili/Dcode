@@ -10,36 +10,56 @@
 </script>
 <link rel="stylesheet" href="/theme.css">
 <style>
+  /* Colors and the type/radius/spacing scale come from /theme.css (dcode/theme.py), like the main UI. */
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { height: 100%; margin: 0; }
-  body { background: var(--bg); color: var(--text); font: 14px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text); font: var(--font-base)/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
   code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  header { height: 56px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .home { display: flex; align-items: center; text-decoration: none; padding: 4px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
+  header { height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border-bottom: 1px solid var(--border); background: var(--surface); min-width: 0; }
+  .home { display: flex; align-items: center; text-decoration: none; padding: var(--space-1); border-radius: var(--radius-md); flex: none; transition: background var(--speed) var(--ease); }
   .home svg { width: 34px; height: 22px; }
   .home:hover { background: var(--surface-2); }
-  .meta { flex: 1; min-width: 0; }
-  .title { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sub { color: var(--muted); font-size: 12.5px; }
-  select, .btn { height: 34px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 9px; padding: 0 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .meta { flex: 1; min-width: 0; margin-left: var(--space-1); }
+  .title { font-weight: 650; font-size: var(--font-base); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { color: var(--muted); font-size: var(--font-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  select, .btn { height: var(--control-h); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-md); padding: 0 var(--space-3); font: inherit; font-size: var(--font-md); font-weight: 550; cursor: pointer; white-space: nowrap; flex: none; transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease); }
+  select { max-width: 200px; min-width: 0; flex: 0 1 auto; }
   .btn:hover, select:hover { background: var(--surface-2); }
-  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
-  .btn.primary:hover { background: var(--primary-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
   a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   main { flex: 1; min-height: 0; overflow: auto; }
+  /* An artifact page draws on white, as the page it is (its own styles assume a white page). */
   iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
-  pre.code { margin: 0; padding: 20px 24px; font-size: 13px; line-height: 1.6; background: var(--code-bg); min-height: 100%; }
-  .md { max-width: 820px; margin: 0 auto; padding: 32px 28px 60px; font-size: 15.5px; line-height: 1.7; }
-  .md h1, .md h2, .md h3 { line-height: 1.3; } .md code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
-  .md pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; } .md pre code { background: none; padding: 0; }
-  .csv { border-collapse: collapse; margin: 18px; font-size: 13.5px; background: var(--surface); }
-  .csv th, .csv td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  .csv th { background: var(--surface-2); position: sticky; top: 0; }
-  .banner { padding: 8px 14px; background: var(--warning-soft); color: var(--warning); font-size: 13px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--border); }
-  .empty { display: grid; place-items: center; height: 100%; color: var(--muted); }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: 13px; }
-  @media (max-width: 700px) { .hide-sm { display: none; } }
+  pre.code { margin: 0; padding: var(--space-5) var(--space-6); font-size: var(--font-md); line-height: 1.6; background: var(--code-bg); min-height: 100%; }
+  .md { max-width: 820px; margin: 0 auto; padding: var(--space-8) var(--space-6) 64px; font-size: var(--font-lg); line-height: 1.7; }
+  .md h1, .md h2, .md h3 { line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+  .md h1 { font-size: var(--font-2xl); } .md h2 { font-size: var(--font-xl); } .md h3 { font-size: var(--font-lg); }
+  .md code { background: var(--surface-2); padding: 1px 6px; border-radius: var(--radius-sm); font-size: .88em; }
+  .md pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); overflow-x: auto; font-size: var(--font-md); } .md pre code { background: none; padding: 0; }
+  .md li::marker { color: var(--muted); }
+  .csv { border-collapse: separate; border-spacing: 0; margin: var(--space-5); font-size: var(--font-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .csv th, .csv td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .csv th:last-child, .csv td:last-child { border-right: 0; } .csv tr:last-child td { border-bottom: 0; }
+  .csv th { background: var(--sidebar); font-weight: 600; font-size: var(--font-sm); color: var(--text-2); position: sticky; top: 0; }
+  .banner { padding: var(--space-2) var(--space-4); background: var(--warning-soft); color: var(--warning); font-size: var(--font-md); display: flex; gap: var(--space-3); align-items: center; border-bottom: 1px solid var(--border); }
+  .empty { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: var(--font-md); padding: var(--space-6); text-align: center; }
+  .toast { position: fixed; bottom: var(--space-6); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--font-md); font-weight: 500; box-shadow: var(--shadow-lg); }
+  @media (max-width: 700px) {
+    .hide-sm { display: none; }
+    header { gap: var(--space-1); padding: 0 var(--space-2); }
+    .btn, select { padding: 0 var(--space-2); font-size: var(--font-sm); }
+    .md { padding: var(--space-6) var(--space-4) 48px; font-size: var(--font-base); }
+  }
+  @media (max-width: 480px) {
+    /* the title gets its own line, the actions go under it */
+    header { height: auto; flex-wrap: wrap; justify-content: flex-end; row-gap: var(--space-2); padding: var(--space-2); }
+    .meta { flex: 1 1 calc(100% - 56px); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
