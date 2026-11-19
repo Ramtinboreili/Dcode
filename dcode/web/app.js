@@ -129,6 +129,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     plug: '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+    ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
   };
   const svg = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[name] || P.info}</svg>`;
   const icon = (name, cls = "i") => h("span", { class: cls, html: svg(name) });
@@ -381,12 +382,13 @@
     const params = new URLSearchParams(hash.includes("=") ? hash : "");
     app.classList.remove("sb-open");
     const [page, sub] = hash.split(":");
-    if (["settings", "memory", "artifacts", "db", "cron"].includes(page) || params.get("a")) {
+    if (["settings", "memory", "artifacts", "db", "cron", "jira"].includes(page) || params.get("a")) {
       // Deep link to a dialog / artifact over the current (or first live) session.
       if (!S.mode && S.sessions.length) openSession(S.sessions[0].id);
       if (params.get("a")) return openArtifact(params.get("a"));
       if (page === "db") return openDatabases(sub);
       if (page === "cron") return openCron(sub);
+      if (page === "jira") return openJira(sub);
       return page === "settings" ? openSettings(sub) : page === "memory" ? openMemory() : openArtifacts();
     }
     if (params.get("s")) openSession(params.get("s"));
@@ -2472,6 +2474,194 @@
         } }, "Save")));
   }
   $("#open-cron").addEventListener("click", () => openCron());
+
+  // =====================================================================
+  // Jira: new issues planned into subtasks, worked on when you say go
+  // =====================================================================
+  const J = { data: null, key: null, form: null, run: null, log: "", timer: null };
+  const JIRA_STATE = {
+    existing: ["info", "", "Before Dcode"], new: ["sparkles", "run", "New"], planning: ["refresh", "run", "Planning"],
+    planned: ["review", "warn", "Waiting for your go"], plan_failed: ["alert", "bad", "Plan failed"], queued: ["clock", "run", "Queued"],
+    working: ["refresh", "run", "Working"], done: ["check", "ok", "Done"], failed: ["alert", "bad", "Failed"], stopped: ["x", "warn", "Stopped"],
+  };
+  const STEP_STATE = { todo: ["clock", ""], working: ["refresh", "run"], done: ["check", "ok"], failed: ["alert", "bad"] };
+  const jiraIssue = () => (J.data?.issues || []).find((i) => i.key === J.key);
+  function jiraBadge(state) {
+    const [ic, cls, label] = JIRA_STATE[state] || ["info", "", state];
+    return h("span", { class: "run-badge " + cls }, ["planning", "working"].includes(state) ? h("span", { class: "spin" }) : icon(ic), label);
+  }
+  async function refreshJira() {
+    try { J.data = await api("GET", "/api/jira"); } catch (_) { return; }
+    const waiting = J.data.counts?.waiting || 0;
+    const pill = $("#jira-count");
+    pill.textContent = waiting; pill.hidden = !waiting;
+    pill.title = waiting ? `${waiting} planned issue(s) waiting for your go` : "";
+  }
+  async function openJira(key) {
+    openModal("#jira-modal");
+    await refreshJira();
+    J.form = null; J.run = null;
+    const issues = (J.data?.issues || []);
+    if (key && issues.some((i) => i.key === key.toUpperCase())) J.key = key.toUpperCase();
+    if (!jiraIssue()) J.key = (issues.find((i) => i.state !== "existing") || {}).key || null;
+    if (!J.data?.settings?.url) jiraForm();
+    await loadJiraLog();
+    renderJira();
+    clearInterval(J.timer);
+    J.timer = setInterval(async () => {
+      if ($("#jira-modal").hidden) return clearInterval(J.timer);
+      if (J.form) return; // don't redraw a form being filled in
+      await refreshJira(); await loadJiraLog(); renderJira();
+    }, 3000);
+  }
+  async function loadJiraLog() {
+    const issue = jiraIssue();
+    const runs = issue?.runs || [];
+    if (J.run && !runs.some((r) => r.id === J.run)) J.run = null;
+    const run = J.run || runs[runs.length - 1]?.id;
+    if (!issue || !run) { J.log = ""; return; }
+    try { J.log = (await api("GET", `/api/jira/issues/${encodeURIComponent(issue.key)}/log?run=${encodeURIComponent(run)}`)).text; } catch (_) { J.log = ""; }
+  }
+  function renderJira() {
+    const d = J.data || { issues: [], settings: {}, status: {} };
+    const st = d.settings || {};
+    const issues = d.issues || [];
+    const fresh = issues.filter((i) => i.state !== "existing");
+    const older = issues.filter((i) => i.state === "existing");
+    const row = (i) => h("button", { class: "cron-job" + (i.key === J.key && !J.form ? " active" : ""),
+      onclick: async () => { J.key = i.key; J.form = null; J.run = null; await loadJiraLog(); renderJira(); } },
+      h("span", { class: "row-main" }, h("div", { class: "row-title" }, h("span", { class: "mono jira-key" }, i.key), " ", i.summary),
+        h("div", { class: "row-sub jira-sub" }, i.state === "existing" ? "" : jiraBadge(i.state), [i.type, i.status].filter(Boolean).join(" · "))));
+    const watch = st.enabled ? (d.status?.last_error ? "can't reach Jira" : `watching · checked ${when(d.status?.last_poll).slice(11) || "soon"}`) : "paused";
+    $("#jira-side").replaceChildren(
+      h("div", { class: "with-btn" },
+        h("button", { class: "btn grow", onclick: () => jiraForm() }, icon("settings"), "Settings"),
+        st.enabled ? h("button", { class: "btn", title: "Check Jira now", "aria-label": "Check Jira now", onclick: async () => {
+          try { await api("POST", "/api/jira/poll", {}); toast("Checking Jira…"); setTimeout(async () => { await refreshJira(); renderJira(); }, 2500); } catch (e) { toast(e.message, true); }
+        } }, icon("refresh")) : ""),
+      st.url ? h("div", { class: "sb-empty jira-watch" + (d.status?.last_error ? " bad" : "") }, h("span", { class: "live-dot" + (st.enabled ? "" : " off") }), watch) : "",
+      h("div", { class: "db-tables" }, ...fresh.map(row),
+        older.length ? h("details", { class: "jira-older" }, h("summary", {}, `Before Dcode was connected (${older.length})`), ...older.map(row)) : ""),
+      h("div", { class: "sb-empty" }, st.url ? "New issues are planned into subtasks. Nothing in your project changes until you start the work."
+        : "Connect Jira: new issues assigned to you get a plan of subtasks, and Dcode does them when you say go."));
+    const main = $("#jira-main");
+    if (J.form) return main.replaceChildren(jiraFormView());
+    if (d.status?.last_error && !jiraIssue()) return main.replaceChildren(h("div", { class: "empty-state" }, icon("alert"), d.status.last_error));
+    const issue = jiraIssue();
+    if (!issue) return main.replaceChildren(h("div", { class: "empty-state" }, icon("ticket"),
+      st.enabled ? "No new issues yet. Dcode checks your Jira in the background, even with no terminal open." : "Turn the watcher on in Settings to start."));
+    main.replaceChildren(jiraIssueView(issue));
+    const log = $(".cron-log", main);
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  function jiraIssueView(i) {
+    const st = J.data?.settings || {};
+    const act = async (what, msg) => {
+      try { await api("POST", `/api/jira/issues/${encodeURIComponent(i.key)}/${what}`, {}); if (msg) toast(msg); await refreshJira(); await loadJiraLog(); renderJira(); }
+      catch (e) { toast(e.message, true); }
+    };
+    const busy = ["planning", "queued", "working"].includes(i.state);
+    const steps = i.subtasks || [];
+    const canWork = steps.length && !busy && steps.some((s) => s.state !== "done");
+    const modeText = st.mode === "auto" ? "may edit files and run commands without asking" : "may edit files; anything else it would ask for is refused";
+    const start = () => {
+      if (!confirm(`Start the work on ${i.key}?\n\nDcode works through ${steps.filter((s) => s.state !== "done").length} subtask(s) on its own, in ${(st.folders || {})[i.project] || (st.folders || {})["*"] || "the project folder"}.\nIt ${modeText}.`)) return;
+      act("work", "Work started");
+    };
+    const bar = h("div", { class: "db-bar" },
+      h("a", { class: "db-crumb mono jira-link", href: i.url, target: "_blank", rel: "noopener", title: "Open in Jira" }, i.key, icon("external")),
+      jiraBadge(i.state), h("span", { class: "muted" }, [i.type, i.status].filter(Boolean).join(" · ")),
+      h("span", { class: "grow" }),
+      busy ? h("button", { class: "btn sm danger", onclick: () => act("stop", "Stopping…") }, icon("stop"), "Stop")
+        : h("button", { class: "btn sm", onclick: () => act("plan", "Planning…") }, icon("refresh"), steps.length ? "Plan again" : "Plan"),
+      canWork ? h("button", { class: "btn sm primary", onclick: start }, icon("play"), i.state === "failed" || i.state === "stopped" ? "Continue" : "Start work") : "",
+      !busy ? h("button", { class: "btn sm ghost", title: "Hide from this list", onclick: () => act("dismiss") }, icon("x")) : "");
+    const head = h("div", { class: "db-pad jira-head" },
+      h("h3", {}, i.summary),
+      i.note ? h("div", { class: "help" + (["failed", "plan_failed"].includes(i.state) ? " lock" : "") }, i.note) : "",
+      i.description ? h("details", { class: "jira-desc" }, h("summary", {}, "Description"), h("pre", {}, i.description)) : "");
+    const plan = steps.length ? h("ol", { class: "jira-steps" }, ...steps.map((s) => {
+      const [ic, cls] = STEP_STATE[s.state] || STEP_STATE.todo;
+      return h("li", { class: "jira-step " + (s.state || "todo") },
+        h("span", { class: "step-dot " + cls }, s.state === "working" ? h("span", { class: "spin" }) : icon(ic)),
+        h("div", { class: "row-main" }, h("div", { class: "row-title" }, s.key ? h("span", { class: "mono jira-key" }, s.key) : "", " ", s.summary),
+          s.detail ? h("div", { class: "row-sub" }, s.detail) : ""));
+    })) : h("div", { class: "empty-state small" }, icon("review"), i.state === "planning" ? "Dcode is reading the issue and the project…" : "No plan yet.");
+    const runs = (i.runs || []).slice().reverse();
+    const runList = h("div", { class: "cron-runs" }, ...runs.map((r) => h("button", { class: "cron-run" + (r.id === (J.run || runs[0]?.id) ? " active" : ""),
+      onclick: async () => { J.run = r.id; await loadJiraLog(); renderJira(); } },
+      runBadge(r.status), h("span", { class: "row-main" }, r.kind === "plan" ? "Plan" : `Subtask ${(r.subtask ?? 0) + 1}`),
+      h("span", { class: "meta" }, [when(r.started).slice(5), r.duration != null ? r.duration + "s" : ""].filter(Boolean).join(" · ")))));
+    bar.classList.add("jira-bar");
+    return h("div", { class: "jira-view" }, bar, head, h("div", { class: "db-pad" }, h("div", { class: "jira-label" }, "Subtasks"), plan),
+      runs.length ? h("div", { class: "cron-split" }, runList, h("pre", { class: "cron-log" }, J.log || "(no output yet)")) : "");
+  }
+  function jiraForm() {
+    const s = J.data?.settings || {};
+    J.form = { ...s, token: "", types: (s.types || []).join(", "),
+      folderRows: Object.entries(s.folders || {}).map(([project, folder]) => ({ project, folder })) };
+    if (!J.form.folderRows.length) J.form.folderRows.push({ project: "", folder: S.info?.cwd || "" });
+    renderJira();
+  }
+  function jiraFormView() {
+    const f = J.form;
+    const set = (k) => (v) => { f[k] = v; };
+    const payload = () => ({ enabled: f.enabled, url: f.url, auth: f.auth, user: f.user, jql: f.jql, types: f.types, interval: f.interval,
+      subtasks: f.subtasks, mode: f.mode, go_word: f.go_word, close_parent: f.close_parent, done_status: f.done_status, verify: f.verify,
+      ca_file: f.ca_file, timeout: f.timeout, ...(f.token ? { token: f.token } : {}),
+      folders: Object.fromEntries(f.folderRows.filter((r) => r.project && r.folder).map((r) => [r.project.trim().toUpperCase(), r.folder.trim()])) });
+    const result = h("div", { class: "help" }, "");
+    const auth = h("select", { class: "select" }, ...[["bearer", "Personal access token (Jira Data Center / Server)"], ["basic", "User + API token (Jira Cloud)"]]
+      .map(([k, label]) => { const o = h("option", { value: k }, label); if (k === (f.auth || "bearer")) o.selected = true; return o; }));
+    auth.addEventListener("change", () => { f.auth = auth.value; renderJira(); });
+    const mode = h("select", { class: "select" }, ...[["accept_edits", "May edit files"], ["auto", "May edit files and run commands"]]
+      .map(([k, label]) => { const o = h("option", { value: k }, label); if (k === f.mode) o.selected = true; return o; }));
+    mode.addEventListener("change", () => { f.mode = mode.value; });
+    const folders = h("div", { class: "jira-folders" }, ...f.folderRows.map((r, n) => h("div", { class: "with-btn" },
+      textInput(r.project, (v) => { r.project = v; }, { class: "input mono", placeholder: "OPS or *", style: "max-width:110px", "aria-label": "Project key" }),
+      textInput(r.folder, (v) => { r.folder = v; }, { class: "input mono", placeholder: "/path/to/the/project", "aria-label": "Folder" }),
+      h("button", { class: "icon-btn", title: "Remove", "aria-label": "Remove", onclick: () => { f.folderRows.splice(n, 1); renderJira(); } }, icon("trash")))),
+      h("button", { class: "btn sm ghost", onclick: () => { f.folderRows.push({ project: "", folder: "" }); renderJira(); } }, icon("plus"), "Add a project"));
+    return h("div", { class: "db-pad db-form" },
+      h("h3", {}, "Connect Jira"),
+      section("Sign-in", "Dcode reads and updates Jira as you. The token is stored on this machine only (readable by you alone) and is never shown again.",
+        field("Jira address", textInput(f.url || "", set("url"), { placeholder: "https://jira.example.com", spellcheck: "false" })),
+        field("Sign in with", auth),
+        f.auth === "basic" ? field("User (on Jira Cloud: your email)", textInput(f.user || "", set("user"), { autocomplete: "username" })) : "",
+        field(f.auth === "basic" ? "API token" : "Personal access token", textInput("", set("token"), { type: "password", autocomplete: "new-password",
+          placeholder: f.token_set ? "•••••••• saved: type a new one to replace it" : "paste the token" })),
+        h("div", { class: "grid2" }, setRow("Check the certificate", "Turn off only for an internal Jira whose certificate you trust.", toggle(f.verify !== false, set("verify"))),
+          field("CA file (optional)", textInput(f.ca_file || "", set("ca_file"), { class: "input mono", placeholder: "/etc/pki/internal-ca.pem" }))),
+        h("div", { class: "with-btn" }, h("button", { class: "btn", onclick: async () => {
+          result.className = "help"; result.textContent = "Trying…";
+          try {
+            const r = await api("POST", "/api/jira/test", payload());
+            result.className = r.ok ? "help ok" : "help lock";
+            result.textContent = r.ok ? `Signed in as ${r.me.name || r.me.login}. The query finds ${r.matches} open issue(s) now.` : r.error;
+          } catch (e) { result.className = "help lock"; result.textContent = e.message; }
+        } }, icon("plug"), "Test the connection"), result)),
+      section("What triggers Dcode", "An issue that matches this query and appears after you connect is planned into subtasks. Sub-tasks themselves never trigger anything.",
+        field("Query (JQL)", textInput(f.jql || "", set("jql"), { class: "input mono", spellcheck: "false" })),
+        h("div", { class: "grid2" },
+          field("Issue types (empty: all)", textInput(f.types || "", set("types"), { placeholder: "Task, Bug, Story" })),
+          field("Check every (seconds)", textInput(f.interval || 120, set("interval"), { type: "number", min: 30 }))),
+        setRow("Add the subtasks in Jira", "Off keeps the plan in Dcode only.", toggle(f.subtasks !== false, set("subtasks")))),
+      section("Where the code is", "Each Jira project's folder on this machine. * is every other project. Without a folder, Dcode can plan from the issue's text but can't do the work.", folders),
+      section("Doing the work", "Only after your go: Start work here, /jira go KEY in the terminal, or a comment from your own Jira account with the go word.",
+        h("div", { class: "grid2" }, field("It may…", mode, help("Nobody is there to approve: whatever this doesn't allow is refused and the subtask stops.")),
+          field("Go word in a Jira comment (empty: off)", textInput(f.go_word ?? "dcode go", set("go_word")))),
+        h("div", { class: "grid2" }, field("Time limit per subtask (minutes)", textInput(Math.round((f.timeout || 3600) / 60), (v) => { f.timeout = Math.max(1, v) * 60; }, { type: "number", min: 1 })),
+          field("Done status (optional)", textInput(f.done_status || "", set("done_status"), { placeholder: "the first 'done' status" }))),
+        setRow("Close the issue when all subtasks are done", "Off leaves it for your review.", toggle(!!f.close_parent, set("close_parent")))),
+      setRow("Watch Jira", "Dcode's background service checks Jira even with no terminal open.", toggle(!!f.enabled, set("enabled"))),
+      h("div", { class: "with-btn", style: "margin-top:8px" }, h("span", { class: "grow" }),
+        J.data?.settings?.url ? h("button", { class: "btn ghost", onclick: () => { J.form = null; renderJira(); } }, "Cancel") : "",
+        h("button", { class: "btn primary", onclick: async () => {
+          try { await api("PUT", "/api/jira/settings", payload()); toast("Jira settings saved"); J.form = null; await refreshJira(); renderJira(); }
+          catch (e) { toast(e.message, true); }
+        } }, "Save")));
+  }
+  $("#open-jira").addEventListener("click", () => openJira());
 
   // =====================================================================
   // Boot

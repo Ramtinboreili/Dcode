@@ -642,6 +642,7 @@ a.sb-link { text-decoration: none; }
 /* ---------- databases ---------- */
 .dialog.full { width: min(1280px, 100%); height: calc(100vh - 40px); max-height: none; }
 .dialog-body.db { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 0; }
+.dialog-body.db > .db-side, .dialog-body.db > .db-main { min-width: 0; }
 .db-side { border-right: 1px solid var(--border); background: var(--sidebar); display: flex; flex-direction: column; gap: 10px; padding: 14px 12px; min-height: 0; }
 .db-conn { display: flex; flex-direction: column; gap: 8px; }
 .db-conn .with-btn { align-items: center; }
@@ -730,6 +731,40 @@ a.sb-link { text-decoration: none; }
 #cron-side > .btn { justify-content: center; }
 #cron-side .sb-empty { font-size: 11.5px; }
 .db-bar .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* ---------- Jira ---------- */
+#jira-side { gap: 10px; }
+#jira-side .btn.grow { flex: 1; justify-content: center; }
+.jira-watch { display: flex; align-items: center; gap: 8px; font-size: var(--font-xs); }
+.jira-watch.bad { color: var(--danger); }
+.jira-key { font-size: var(--font-sm); color: var(--primary-text); font-weight: 600; }
+.jira-older summary { cursor: pointer; padding: var(--space-2); font-size: var(--font-xs); color: var(--muted); }
+.jira-view { display: flex; flex-direction: column; min-height: 100%; min-width: 0; }
+.jira-sub { display: flex; align-items: center; gap: var(--space-2); margin-top: 3px; }
+.jira-bar { flex-wrap: wrap; row-gap: var(--space-2); }
+.jira-link { display: inline-flex; align-items: center; gap: var(--space-1); }
+.jira-link .i { width: 14px; height: 14px; }
+.jira-head h3 { margin: 0 0 var(--space-2); font-size: var(--font-lg); letter-spacing: -.01em; }
+.jira-desc summary { cursor: pointer; font-size: var(--font-sm); color: var(--muted); margin-top: var(--space-2); }
+.jira-desc pre { margin: var(--space-2) 0 0; padding: var(--space-3); background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); font-size: var(--font-sm); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
+.jira-label { font-size: var(--font-xs); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; margin-bottom: var(--space-2); }
+.jira-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.jira-step { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2); border-radius: var(--radius-md); }
+.jira-step.working { background: var(--primary-soft); }
+.jira-step .row-main { flex: 1; min-width: 0; }
+.jira-step .row-title { font-weight: 560; color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+.jira-step.done .row-title { color: var(--muted); }
+.jira-step .row-sub { font-size: var(--font-sm); color: var(--muted); }
+.step-dot { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: var(--radius-full); border: 1px solid var(--border-strong); color: var(--muted); }
+.step-dot .i { width: 13px; height: 13px; }
+.step-dot.ok { background: var(--success); border-color: var(--success); color: var(--bg); }
+.step-dot.bad { border-color: var(--danger); color: var(--danger); }
+.step-dot.run { border-color: var(--primary); color: var(--primary); }
+.jira-folders { display: flex; flex-direction: column; gap: var(--space-2); }
+.jira-folders > .btn { align-self: flex-start; }
+.help.ok { color: var(--success); }
+.empty-state.small { padding: var(--space-4); }
+
 @media (max-width: 900px) { .cron-split { grid-template-columns: 1fr; grid-template-rows: minmax(90px, 30%) minmax(0, 1fr); } .cron-runs { border-right: 0; border-bottom: 1px solid var(--border); } }
 
 /* export menu in the top bar, import button beside the chat search */

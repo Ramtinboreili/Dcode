@@ -652,6 +652,9 @@ class JiraWatcher:
                     for item in issue.get("subtasks") or []:
                         if item.get("state") == "working":
                             item["state"] = "todo"
+                for run in issue.get("runs") or []:
+                    if run.get("status") == "running":
+                        run.update(status="stopped", finished=run.get("finished") or _now())
             _store_state(state)
 
     def _loop(self) -> None:
