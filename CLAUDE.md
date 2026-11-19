@@ -15,11 +15,11 @@ Dcode is a coding agent (terminal + per-user localhost web UI) for **local / air
 ## Commands
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest -q                 # ~785 tests, ~2 min
+.venv/bin/python -m pytest -q                 # ~800 tests, ~2 min
 .venv/bin/ruff check dcode tests              # must pass
 PYTHONPATH=. .venv/bin/dcode                  # run from source (see macOS .pth gotcha)
 PYTHONPATH=. .venv/bin/python -m dcode manager serve --host 127.0.0.1 --port 8790 --data /tmp/dm   # the Dcode Manager
-python docs/dev/terminal_e2e.py [--binary /opt/homebrew/bin/dcode] [--verbose]   # 99 real-terminal checks (every slash command)
+python docs/dev/terminal_e2e.py [--binary /opt/homebrew/bin/dcode] [--verbose]   # 101 real-terminal checks (every slash command)
 python docs/dev/screen.py --type "say hello" [--html out.html]       # rendered screen (needs pyte)
 make mac PYTHON=.venv/bin/python              # macOS binary → /opt/homebrew/bin/dcode (no sudo)
 make deb                                      # Linux .deb (build on matching Linux host)

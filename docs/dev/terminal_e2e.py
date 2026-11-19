@@ -307,6 +307,10 @@ def main() -> int:
         check("/cron shows the last result", term.expect(r"echo-hello-from-cron\s+every year on January 1 at 00:00[\s\S]{0,60}last\s+ok"))
         term.send("/cron rm echo-hello-from-cron\r")  # an enabled job would keep the hub alive (checked below)
         check("/cron rm", term.expect(r"Removed the job echo-hello-from-cron"))
+        term.send("/jira\r")  # not connected in a fresh home: it says how to connect, and the hub serves the screen
+        check("/jira says how to connect", term.expect(r"Jira isn't connected yet"))
+        status, body = hub("GET", "/api/jira")
+        check("the hub serves Jira's state without a token", status == 200 and body["settings"]["token_set"] is False)
         term.send("tell me about this project and make an artifact\r")
         check("follow-through after an announced-but-skipped artifact",
               term.expect(r"Reminding the model to follow through") and term.expect(r"◆ Artifact"))

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — Jira, one design system, and the fixes from the first real runs
+
+The owner validated the earlier phases in their own use and chose 1.0.0. The Jira feature was tested against a stand-in Jira only.
 
 - **Jira.** Connect your Jira (Data Center personal access token, or Cloud email and API token) on the new Jira screen. Dcode watches your JQL in the background; a new issue (task, bug, story…) is read together with its project's code and planned into subtasks, which are added to the issue in Jira. Nothing in the project changes until you say go: **Start work**, `/jira go KEY`, or a comment with `dcode go` from your own Jira account. Then each subtask is one unattended run in the work mode you chose, moved to Done with what it changed; a failure stops the work and says why on the issue. `/jira` lists where each issue is. See the guide's Jira section.
 - **`dcode run --answer-file PATH`** writes the task's final answer to a file.

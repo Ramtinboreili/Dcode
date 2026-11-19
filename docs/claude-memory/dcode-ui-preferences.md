@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-04T21:57:10.038Z
 ---
 
-CLI: Claude Code-like layout (input pinned at bottom between rules, status line) but with Dcode's own identity; white text, blue only on structure; quiet output (one line per artifact save, no raw JSON); show helpers/background jobs live; end every task with a report. Web: ChatGPT-like, white+blue, light/dark, humanized. Artifacts: one per chat, updated in place.
+CLI: Claude Code-like layout (input pinned at bottom between rules, status line) but with Dcode's own identity; white text, blue only on structure; quiet output (one line per artifact save, no raw JSON); show helpers/background jobs live; end every task with a report. Web: ChatGPT-like, white+blue, light/dark, humanized. Artifacts: one per chat, updated in place. Since 2026-11-19 both web UIs (Dcode and the Manager) share one scale in `theme.SCALE` (type, radius, spacing): new CSS uses those tokens, never ad-hoc pixel sizes or colors.
 
 **Why:** user explicitly asked for each (said "too like claude code", "blue is too much", "i just want one artifact").
 **How to apply:** verify visuals on rendered screens (docs/dev/screen.py --html, headless Chrome) before claiming done. Related: [[git-and-release-workflow]].
