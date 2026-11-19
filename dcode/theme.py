@@ -65,6 +65,35 @@ DARK: dict[str, str] = {
 # Kept for callers that want "the" palette (the default theme is light).
 TOKENS = LIGHT
 
+# --- Web scale (both themes, both UIs) ----------------------------------------------
+# One type, radius and spacing scale for Dcode's web UI and the Dcode Manager, so the two
+# read as one product. Stylesheets use these instead of ad-hoc pixel values.
+SCALE: dict[str, str] = {
+    "font-xs": "11.5px",     # badges, overlines
+    "font-sm": "12.5px",     # secondary text, table meta, code
+    "font-md": "13.5px",     # controls, dense lists
+    "font-base": "14px",     # body
+    "font-lg": "16px",       # section titles
+    "font-xl": "20px",       # dialog titles
+    "font-2xl": "24px",      # page titles
+    "radius-sm": "6px",      # chips, inline code, small buttons
+    "radius-md": "10px",     # buttons, inputs, rows
+    "radius-lg": "14px",     # cards, panels, dialogs' inner blocks
+    "radius-xl": "18px",     # dialogs, the composer
+    "radius-full": "999px",  # pills, avatars
+    "space-1": "4px",
+    "space-2": "8px",
+    "space-3": "12px",
+    "space-4": "16px",
+    "space-5": "20px",
+    "space-6": "24px",
+    "space-8": "32px",
+    "control-h": "34px",     # buttons and inputs
+    "control-h-sm": "28px",
+    "ease": "cubic-bezier(.2, .7, .2, 1)",
+    "speed": ".14s",
+}
+
 # --- Terminal colors (work on light and dark backgrounds) ------------------------
 PRIMARY = "#3B82F6"
 PRIMARY_SOFT = "#60A5FA"
@@ -94,7 +123,7 @@ def css_variables() -> str:
     """Both palettes as CSS variables; ``data-theme`` on <html> forces one."""
     light, dark = _block(LIGHT), _block(DARK)
     return (
-        f":root {{\n{light}\n  color-scheme: light;\n}}\n"
+        f":root {{\n{_block(SCALE)}\n{light}\n  color-scheme: light;\n}}\n"
         "@media (prefers-color-scheme: dark) {\n"
         f"  :root:not([data-theme=\"light\"]) {{\n{dark}\n  color-scheme: dark;\n  }}\n"
         "}\n"
