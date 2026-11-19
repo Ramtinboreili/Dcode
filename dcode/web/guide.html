@@ -286,6 +286,7 @@ dcode</pre></div>
       <tr><td><code>/jobs</code></td><td>Background jobs (servers, watchers): see their output, stop them</td></tr>
       <tr><td><code>/db</code></td><td>Databases: connections, tables, queries, summary, export (see <a href="#en-db">Databases</a>)</td></tr>
       <tr><td><code>/cron</code></td><td>Scheduled jobs and their logs (see <a href="#en-cron">Scheduled jobs</a>)</td></tr>
+      <tr><td><code>/jira</code></td><td>Jira issues Dcode planned: <code>/jira go|plan|stop|log KEY</code> (see <a href="#en-jira">Jira</a>)</td></tr>
       <tr><td><code>/version</code> · <code>/guide</code></td><td>Show the version; open this guide</td></tr>
       <tr><td><code>/setup</code> · <code>/exit</code></td><td>Run setup again; quit (your chat is saved)</td></tr>
     </tbody>
@@ -495,7 +496,37 @@ description: Writing Ansible playbooks and roles our team's way.
     <li>The same unattended mode is available to you: <code>dcode run --mode auto "update the changelog"</code>.</li>
   </ul>
 
-  <h2 id="en-mcp"><span class="num">12</span>External tools (MCP servers)</h2>
+  <h2 id="en-jira"><span class="num">12</span>Jira</h2>
+  <p>Connect your Jira and Dcode watches it for you. When a new issue reaches you (a task, a bug, a story…), Dcode reads it and the project's code, plans the work as <strong>subtasks</strong> and adds them to the issue in Jira. Then it waits: <strong>nothing in your project changes until you say go</strong>. On your go, it does the subtasks one by one, moves each finished one to Done and comments what it changed.</p>
+  <ol>
+    <li><strong>Connect:</strong> web UI → <strong>Jira</strong> (sidebar) → Settings. Give the Jira address and a token: a <em>personal access token</em> on Jira Data Center / Server, or your email and an <em>API token</em> on Jira Cloud. <strong>Test the connection</strong> shows who you are signed in as.</li>
+    <li><strong>Say where the code is:</strong> each Jira project's folder on this machine (for example <code>OPS</code> → <code>/srv/ops-repo</code>; <code>*</code> for every other project).</li>
+    <li><strong>Choose what triggers it:</strong> a JQL query. The default is the unresolved issues assigned to you. Issues that were already there when you connected are listed apart and left alone.</li>
+    <li>Switch <strong>Watch Jira</strong> on and save. Dcode checks every two minutes (you can change it), even with no terminal open.</li>
+  </ol>
+  <p><strong>Saying go</strong>, any of these:</p>
+  <ul>
+    <li><strong>Start work</strong> on the issue in the web UI.</li>
+    <li><code>/jira go OPS-12</code> in the terminal.</li>
+    <li>A comment on the issue, from your own Jira account, containing <code>dcode go</code> (you can change the word, or turn it off). Comments from anyone else never start anything.</li>
+  </ul>
+  <div class="code"><div class="bar"><span>terminal</span><button>Copy</button></div><pre>/jira                 issues Dcode planned, and where each one is
+/jira go OPS-12       start the work on a planned issue
+/jira plan OPS-12     plan it (again)
+/jira stop OPS-12     stop planning or work
+/jira log OPS-12      the output of its last run
+/jira open            the Jira screen and its settings</pre></div>
+  <h3>Good to know</h3>
+  <ul>
+    <li><strong>Planning only reads.</strong> It runs in plan mode in the project's folder. Without a folder, Dcode plans from the issue's text alone and can't do the work until you add one.</li>
+    <li><strong>The work runs unattended</strong>, like a scheduled Dcode prompt: nobody is there to approve, so choose what it may do (edit files, or edit files and run commands). Whatever that doesn't allow is refused, the subtask stops and Dcode says why on the issue. Your rules still apply. <strong>Continue</strong> picks up at the first unfinished subtask.</li>
+    <li>The issue itself stays open for your review, unless you turn on <strong>Close the issue when all subtasks are done</strong>.</li>
+    <li>Each run's output is kept: the Jira screen shows it, and so does <code>/jira log</code>.</li>
+    <li>Settings and the token live in <code>~/.dcode/jira</code>, readable by you alone. The token is never shown again or sent anywhere but your Jira. A project folder can't change any of it.</li>
+    <li>For an internal Jira with its own certificate authority, give the CA file; turning certificate checks off is there as a last resort.</li>
+  </ul>
+
+  <h2 id="en-mcp"><span class="num">13</span>External tools (MCP servers)</h2>
   <p>An MCP server is a program on your machine that gives Dcode extra tools: your ticket system, your monitoring, an internal API. Dcode starts it with each session and talks to it over its standard input and output. No network is involved unless the server itself uses one.</p>
   <div class="code"><div class="bar"><span>terminal</span><button>Copy</button></div><pre>/mcp add tickets python3 /opt/mcp/tickets_server.py
 /mcp                          servers, their state and tools
@@ -509,7 +540,7 @@ description: Writing Ansible playbooks and roles our team's way.
     <li>A server that fails to start or stops answering is reported in <code>/mcp</code>; Dcode keeps working without it.</li>
   </ul>
 
-  <h2 id="en-editors"><span class="num">13</span>Editors, second terminals and scripts</h2>
+  <h2 id="en-editors"><span class="num">14</span>Editors, second terminals and scripts</h2>
   <h3>A second terminal: <code>dcode attach</code></h3>
   <p>Join a session that is already running, from another terminal. You see the same task live, can send messages and <code>!commands</code>, answer approvals and switch mode. Leaving it (<code>/exit</code> or <kbd>Ctrl</kbd>+<kbd>C</kbd> twice) detaches; the session keeps running.</p>
   <div class="code"><div class="bar"><span>shell</span><button>Copy</button></div><pre>dcode attach                 <span class="c"># the session on this machine (asks if there are several)</span>
@@ -535,7 +566,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li>Everything the web UI does goes through a local HTTP API. It is described at <code>/api/openapi.json</code> on the web UI's address (OpenAPI 3.1): sessions, messages, approvals, chats, artifacts, databases, scheduled jobs.</li>
   </ul>
 
-  <h2 id="en-small"><span class="num">14</span>Tips for small models (32K or less)</h2>
+  <h2 id="en-small"><span class="num">15</span>Tips for small models (32K or less)</h2>
   <ul>
     <li>Give clear, specific tasks: "add input validation to <code>api/users.py</code>" works better than "improve the code".</li>
     <li>Keep helpers on. Exploration happens outside the main context, so long sessions stay accurate.</li>
@@ -545,7 +576,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li>Start a <code>/new</code> chat when you switch to an unrelated task.</li>
   </ul>
 
-  <h2 id="en-config"><span class="num">15</span>Configuration</h2>
+  <h2 id="en-config"><span class="num">16</span>Configuration</h2>
   <p>Settings are saved in <code>~/.dcode/config.json</code>, and you can change them in the web UI or with slash commands. Environment variables override the file; the web UI shows those fields as read-only.</p>
   <table>
     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
@@ -564,7 +595,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
   </table>
   <p>Old <code>CODE_ONE_*</code> variables still work, and an existing <code>~/.code-one</code> folder is copied over on first run.</p>
 
-  <h2 id="en-security"><span class="num">16</span>Security</h2>
+  <h2 id="en-security"><span class="num">17</span>Security</h2>
   <ul>
     <li><strong>Folder sandbox:</strong> file tools stay in the project folder. If Dcode needs a file outside it, it asks first.</li>
     <li><strong>Approvals:</strong> commands, deletions and commits always ask first, unless you turn on auto-approve (only for trusted, sandboxed machines).</li>
@@ -579,7 +610,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li><strong>Artifacts</strong> run in a sandbox with no network access.</li>
   </ul>
 
-  <h2 id="en-trouble"><span class="num">17</span>Troubleshooting</h2>
+  <h2 id="en-trouble"><span class="num">18</span>Troubleshooting</h2>
   <table>
     <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
     <tbody>
@@ -592,7 +623,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     </tbody>
   </table>
 
-  <h2 id="en-ref"><span class="num">18</span>Quick reference</h2>
+  <h2 id="en-ref"><span class="num">19</span>Quick reference</h2>
   <div class="code"><div class="bar"><span>cheatsheet</span><button>Copy</button></div><pre>dcode                       <span class="c"># start in the current folder</span>
 dcode --setup               <span class="c"># run setup again</span>
 dcode --model NAME --context-window 32768
@@ -718,6 +749,7 @@ dcode</pre></div>
       <tr><td><code>/jobs</code></td><td>کارهای پس‌زمینه (سرورها، watcherها): دیدن خروجی و متوقف کردن</td></tr>
       <tr><td><code>/db</code></td><td>پایگاه‌های داده: اتصال‌ها، جدول‌ها، کوئری، خلاصه، خروجی (بخش <a href="#fa-db">پایگاه‌های داده</a>)</td></tr>
       <tr><td><code>/cron</code></td><td>کارهای زمان‌بندی‌شده و لاگ‌هایشان (بخش <a href="#fa-cron">کارهای زمان‌بندی‌شده</a>)</td></tr>
+      <tr><td><code>/jira</code></td><td>issueهای Jira که Dcode برنامه‌ریزی کرده: <code dir="ltr">/jira go|plan|stop|log KEY</code> (بخش <a href="#fa-jira">Jira</a>)</td></tr>
       <tr><td><code>/version</code> · <code>/guide</code></td><td>نمایش نسخه؛ باز کردن همین راهنما</td></tr>
       <tr><td><code>/setup</code> · <code>/exit</code></td><td>راه‌اندازی دوباره؛ خروج (گفتگو ذخیره می‌شود)</td></tr>
     </tbody>
@@ -928,7 +960,37 @@ description: Writing Ansible playbooks and roles our team's way.
     <li>همین حالتِ بدون‌حضور برای خودتان هم در دسترس است: <code dir="ltr">dcode run --mode auto "update the changelog"</code>.</li>
   </ul>
 
-  <h2 id="fa-mcp"><span class="num">۱۲</span>ابزارهای بیرونی (سرورهای MCP)</h2>
+  <h2 id="fa-jira"><span class="num">۱۲</span>Jira</h2>
+  <p>Jira خود را وصل کنید تا Dcode آن را برایتان زیر نظر بگیرد. وقتی issue تازه‌ای به شما می‌رسد (task، bug، story و…)، Dcode آن را همراه با کد پروژه می‌خواند، کار را به چند <strong>زیرکار (subtask)</strong> تقسیم می‌کند و آن‌ها را در Jira زیر همان issue می‌سازد. بعد منتظر می‌ماند: <strong>تا شما نگویید «شروع کن»، چیزی در پروژه‌تان تغییر نمی‌کند</strong>. با اجازهٔ شما زیرکارها را یکی‌یکی انجام می‌دهد، هر کدام که تمام شد را به Done می‌برد و در یک کامنت می‌نویسد چه چیزی را تغییر داده است.</p>
+  <ol>
+    <li><strong>اتصال:</strong> رابط وب ← <strong>Jira</strong> (نوار کناری) ← Settings. نشانی Jira و یک توکن بدهید: در Jira Data Center / Server یک <em>personal access token</em>، و در Jira Cloud ایمیل‌تان و یک <em>API token</em>. دکمهٔ <strong>Test the connection</strong> نشان می‌دهد با چه حسابی وارد شده‌اید.</li>
+    <li><strong>جای کد را بگویید:</strong> پوشهٔ هر پروژهٔ Jira روی همین ماشین (مثلاً <code dir="ltr">OPS</code> ← <code dir="ltr">/srv/ops-repo</code>؛ و <code dir="ltr">*</code> برای همهٔ پروژه‌های دیگر).</li>
+    <li><strong>چه چیزی Dcode را به کار بیندازد:</strong> یک کوئری JQL. پیش‌فرض، issueهای حل‌نشده‌ای است که به شما سپرده شده‌اند. issueهایی که هنگام اتصال از قبل بوده‌اند جدا نشان داده می‌شوند و دست‌نخورده می‌مانند.</li>
+    <li><strong>Watch Jira</strong> را روشن و ذخیره کنید. Dcode هر دو دقیقه (قابل تغییر) سر می‌زند، حتی وقتی هیچ ترمینالی باز نیست.</li>
+  </ol>
+  <p><strong>گفتن «شروع کن»</strong>، به هر کدام از این راه‌ها:</p>
+  <ul>
+    <li>دکمهٔ <strong>Start work</strong> روی issue در رابط وب.</li>
+    <li><code dir="ltr">/jira go OPS-12</code> در ترمینال.</li>
+    <li>کامنتی روی issue، از حساب Jira خود شما، که <code dir="ltr">dcode go</code> در آن باشد (این کلمه قابل تغییر یا خاموش‌کردن است). کامنت هیچ کس دیگری چیزی را شروع نمی‌کند.</li>
+  </ul>
+  <div class="code"><div class="bar"><span>terminal</span><button>Copy</button></div><pre>/jira                 issues Dcode planned, and where each one is
+/jira go OPS-12       start the work on a planned issue
+/jira plan OPS-12     plan it (again)
+/jira stop OPS-12     stop planning or work
+/jira log OPS-12      the output of its last run
+/jira open            the Jira screen and its settings</pre></div>
+  <h3>خوب است بدانید</h3>
+  <ul>
+    <li><strong>برنامه‌ریزی فقط می‌خواند.</strong> در حالت plan و در پوشهٔ پروژه اجرا می‌شود. اگر پوشه‌ای تعیین نشده باشد، Dcode فقط از روی متن issue برنامه می‌ریزد و تا پوشه را اضافه نکنید نمی‌تواند کار را انجام دهد.</li>
+    <li><strong>انجام کار بدون حضور شماست</strong>، مثل یک کار زمان‌بندی‌شدهٔ Dcode: کسی نیست که تأیید کند، پس انتخاب کنید چه کاری مجاز است (فقط ویرایش فایل، یا ویرایش فایل و اجرای دستور). هر چیزی که مجاز نباشد رد می‌شود، آن زیرکار متوقف می‌شود و Dcode دلیلش را روی issue می‌نویسد. قانون‌های شما همچنان اعمال می‌شوند. دکمهٔ <strong>Continue</strong> از اولین زیرکار ناتمام ادامه می‌دهد.</li>
+    <li>خود issue برای بازبینی شما باز می‌ماند، مگر اینکه <strong>Close the issue when all subtasks are done</strong> را روشن کنید.</li>
+    <li>خروجی هر اجرا نگه داشته می‌شود: در صفحهٔ Jira و با <code dir="ltr">/jira log</code>.</li>
+    <li>تنظیمات و توکن در <code dir="ltr">~/.dcode/jira</code> هستند و فقط خود شما می‌توانید آن‌ها را بخوانید. توکن دیگر نمایش داده نمی‌شود و جز به Jira خودتان به جایی فرستاده نمی‌شود. پوشهٔ یک پروژه نمی‌تواند هیچ‌کدام را تغییر دهد.</li>
+    <li>برای یک Jira داخلی با مرجع گواهی (CA) خودش، فایل CA را بدهید؛ خاموش‌کردن بررسی گواهی فقط آخرین راه است.</li>
+  </ul>
+
+  <h2 id="fa-mcp"><span class="num">۱۳</span>ابزارهای بیرونی (سرورهای MCP)</h2>
   <p>سرور MCP برنامه‌ای روی سیستم خودتان است که به Dcode ابزارهای تازه می‌دهد: سامانهٔ تیکت، مانیتورینگ، یک API داخلی. Dcode آن را با هر نشست اجرا می‌کند و از راه ورودی و خروجی استاندارد با آن حرف می‌زند. شبکه‌ای در کار نیست، مگر خودِ سرور از شبکه استفاده کند.</p>
   <div class="code"><div class="bar"><span>terminal</span><button>Copy</button></div><pre>/mcp add tickets python3 /opt/mcp/tickets_server.py
 /mcp                          servers, their state and tools
@@ -942,7 +1004,7 @@ description: Writing Ansible playbooks and roles our team's way.
     <li>اگر سروری اجرا نشود یا پاسخ ندهد، در <code>/mcp</code> گزارش می‌شود و Dcode بدون آن به کارش ادامه می‌دهد.</li>
   </ul>
 
-  <h2 id="fa-editors"><span class="num">۱۳</span>ویرایشگرها، ترمینال دوم و اسکریپت‌ها</h2>
+  <h2 id="fa-editors"><span class="num">۱۴</span>ویرایشگرها، ترمینال دوم و اسکریپت‌ها</h2>
   <h3>ترمینال دوم: <code dir="ltr">dcode attach</code></h3>
   <p>از یک ترمینال دیگر به نشستی که همین حالا در حال اجراست وصل شوید. همان کار را زنده می‌بینید و می‌توانید پیام و <code dir="ltr">!command</code> بفرستید، به تأییدها پاسخ بدهید و حالت را عوض کنید. با خروج (<code>/exit</code> یا دو بار <kbd>Ctrl</kbd>+<kbd>C</kbd>) فقط جدا می‌شوید و نشست به کارش ادامه می‌دهد.</p>
   <div class="code"><div class="bar"><span>shell</span><button>Copy</button></div><pre>dcode attach                 <span class="c"># the session on this machine (asks if there are several)</span>
@@ -968,7 +1030,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li>هر کاری که رابط وب می‌کند از یک API محلیِ HTTP می‌گذرد. شرح آن در <code>/api/openapi.json</code> روی نشانی رابط وب هست (OpenAPI 3.1): نشست‌ها، پیام‌ها، تأییدها، گفتگوها، آرتیفکت‌ها، پایگاه‌های داده و کارهای زمان‌بندی‌شده.</li>
   </ul>
 
-  <h2 id="fa-small"><span class="num">۱۴</span>نکته‌هایی برای مدل‌های کوچک (۳۲K یا کمتر)</h2>
+  <h2 id="fa-small"><span class="num">۱۵</span>نکته‌هایی برای مدل‌های کوچک (۳۲K یا کمتر)</h2>
   <ul>
     <li>کارهای واضح و مشخص بدهید: «به <code>api/users.py</code> اعتبارسنجی ورودی اضافه کن» بهتر از «کد را بهتر کن» جواب می‌دهد.</li>
     <li>دستیارهای کمکی را روشن نگه دارید؛ کاوش بیرون از زمینهٔ اصلی انجام می‌شود و نشست‌های طولانی دقیق می‌مانند.</li>
@@ -978,7 +1040,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li>وقتی سراغ کاری بی‌ارتباط می‌روید، با <code>/new</code> گفتگوی تازه شروع کنید.</li>
   </ul>
 
-  <h2 id="fa-config"><span class="num">۱۵</span>تنظیمات</h2>
+  <h2 id="fa-config"><span class="num">۱۶</span>تنظیمات</h2>
   <p>تنظیمات در <code>~/.dcode/config.json</code> ذخیره می‌شوند و می‌توانید آن‌ها را در رابط وب یا با دستورهای اسلش تغییر دهید. متغیرهای محیطی بر فایل اولویت دارند و رابط وب آن فیلدها را فقط‌خواندنی نشان می‌دهد.</p>
   <table>
     <thead><tr><th>متغیر</th><th>معنی</th></tr></thead>
@@ -997,7 +1059,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
   </table>
   <p>متغیرهای قدیمی <code>CODE_ONE_*</code> هنوز کار می‌کنند و پوشهٔ قدیمی <code>~/.code-one</code> در اولین اجرا منتقل می‌شود.</p>
 
-  <h2 id="fa-security"><span class="num">۱۶</span>امنیت</h2>
+  <h2 id="fa-security"><span class="num">۱۷</span>امنیت</h2>
   <ul>
     <li><strong>محدودیت پوشه:</strong> ابزارهای فایل داخل پوشهٔ پروژه می‌مانند. اگر Dcode به فایلی بیرون از آن نیاز داشته باشد، اول اجازه می‌گیرد.</li>
     <li><strong>تأییدها:</strong> اجرای دستور، حذف فایل و commit همیشه اول اجازه می‌گیرند، مگر تأیید خودکار را روشن کنید (فقط برای سیستم‌های مطمئن و ایزوله).</li>
@@ -1012,7 +1074,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     <li><strong>آرتیفکت‌ها</strong> در محیط ایزوله و بدون دسترسی به شبکه اجرا می‌شوند.</li>
   </ul>
 
-  <h2 id="fa-trouble"><span class="num">۱۷</span>رفع مشکل</h2>
+  <h2 id="fa-trouble"><span class="num">۱۸</span>رفع مشکل</h2>
   <table>
     <thead><tr><th>مشکل</th><th>راه‌حل</th></tr></thead>
     <tbody>
@@ -1025,7 +1087,7 @@ code --install-extension editors/vscode/dcode-*.vsix</pre></div>
     </tbody>
   </table>
 
-  <h2 id="fa-ref"><span class="num">۱۸</span>مرجع سریع</h2>
+  <h2 id="fa-ref"><span class="num">۱۹</span>مرجع سریع</h2>
   <div class="code"><div class="bar"><span>cheatsheet</span><button>Copy</button></div><pre>dcode                       <span class="c"># start in the current folder</span>
 dcode --setup               <span class="c"># run setup again</span>
 dcode --model NAME --context-window 32768

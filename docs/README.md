@@ -9,6 +9,7 @@ Developer and project documentation. For **end users**, the bilingual user guide
 | [decisions.md](decisions.md) | Why things are built the way they are (air-gapped, small models, UX, process) |
 | [roadmap.md](roadmap.md) | Current status, honest production-readiness assessment, path to 1.0, backlog |
 | [testing.md](testing.md) | Unit tests, real-terminal e2e, rendered-screen checks, web screenshot tips |
+| Jira | The Jira watcher is documented for users in the guide (section 12) and for developers in [architecture.md](architecture.md#jira) |
 | [manager.md](manager.md) | **Dcode Manager**: the team gateway, users, limits, guards, discovery, monitoring; running it (`deploy/manager` for Kubernetes) |
 | [operations.md](operations.md) | Dev setup, builds, release checklist, air-gapped install, runtime, troubleshooting |
 | [memory.md](memory.md) | What we know about the owner's preferences, environment and working agreements |

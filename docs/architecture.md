@@ -52,6 +52,7 @@ dcode (terminal) ──┐                         ┌── browser (per OS use
 | `hooks.py` | user hooks: `before_tool` (can block), `after_tool`, `task_done`, `approval_needed` |
 | `jobs.py` | background jobs (process group, log file, exit callback) |
 | `db.py` | saved database connections; `Link` (one open connection, the only engine-specific code); schema, summary, guarded `run_query`, streaming exports; text for the model |
+| `jira.py` | Jira: settings (`~/.dcode/jira`, 0600), a REST v2 client over urllib, issue state on disk, `JiraWatcher` (a thread in the hub) that polls, plans and works one job at a time |
 | `schedules.py` | scheduled jobs: cron parser, jobs and runs on disk, `run_job` (log, time limit), `Scheduler` (a thread in the hub) |
 | `headless.py` | `dcode run`: a `Session` with no terminal; approvals are denied, events are printed as plain text |
 | `server.py` | `SessionServer` (per session), `Hub` (per user), registry, token, hub lifecycle (`ensure_hub`, `hub_usable`, `_retire_hub`, clean child env) |
@@ -163,6 +164,14 @@ All UI comes from events, which the web UI can replay from `seq=0`:
   - The whole list, with parameters, is `openapi.py`; `test_every_documented_route_exists` keeps it honest.
 - **Who did it:** a POST to a session may carry `"source": "attach"`. Events then say `by` / `source` = `cli`, `web`, `attach`, `acp` or `run`, and each terminal names the others ("from another terminal").
 
+## Jira
+
+- Settings and the token: `~/.dcode/jira/settings.json` (0600; the token never leaves the hub except to Jira). Issue state: `issues.json`; run logs: `logs/<KEY>/<run>.log`; requests from the terminal: `requests/<KEY>.<plan|work|stop>` (a file each, so the terminal never rewrites the hub's state).
+- The hub owns a `JiraWatcher`: every `interval` seconds it runs the JQL (REST API v2; `/search` on Data Center, `/search/jql` on Cloud, learned from a 404/410). The first poll after connecting takes a baseline: those issues are `existing` and left alone. Later ones are `new` and queued for planning. Sub-tasks never trigger.
+- One worker thread runs the queue in order. **Plan:** `dcode run --mode plan --answer-file F` in the project's folder (or an empty one); the answer's list lines (`- title | detail`) become subtasks, created in Jira under the issue unless turned off, and a comment says so. **Work** (only after a go): one `dcode run --mode <accept_edits|auto>` per unfinished subtask, which moves it to an "In Progress" then a "done" status category (or the named status) and comments the run's answer. A non-zero exit stops the work with the reason on the issue.
+- A go is the UI, `/jira go`, or a comment by the connected account (matched by account id or login) containing the go word, newer than the last comment Dcode saw; Dcode's own comments start with `Dcode: ` and are never read as a go.
+- On hub start, issues left `planning`, `queued` or `working` become `new` or `stopped`, and their running runs `stopped`. The idle watcher keeps the hub alive while Jira is on or busy.
+
 ## Data on disk (`~/.dcode`, or `DCODE_HOME`)
 
 ```
@@ -176,6 +185,7 @@ commands/*.md         your slash commands (projects: .dcode/commands/*.md; .dcod
 artifacts/<id>.json   content + history (≤10 versions)
 db/connections.json   0600 saved database connections · db/exports/ exported files
 cron/jobs.json        scheduled jobs · cron/logs/<job>/ runs.json + one log per run
+jira/settings.json    0600 Jira address, token, JQL, folders · jira/issues.json · jira/logs/<KEY>/ · jira/requests/
 run/                  hub.json, token, sessions/, hub.log, hub.lock, jobs/*.log
 ```
 

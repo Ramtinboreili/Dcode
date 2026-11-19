@@ -60,6 +60,13 @@ Why Dcode is built the way it is. Each decision gives the choice and the reason;
 - **SQLite with one replica** (`Recreate`). The load is one row per request, a single writer is plenty, and it needs no database server on the cluster.
 - **Cluster changes only on an admin's click,** each with a confirmation that says what happens (scaling to 0 frees the GPU memory and fails every request). Discovery itself only reads.
 
+## Jira
+
+- **Polling, not webhooks.** A webhook needs Jira to reach the user's machine, which a per-user localhost hub on an air-gapped network usually can't offer. A JQL every two minutes is enough for issue work.
+- **Plan freely, change nothing until go.** Planning is read-only (plan mode), so it can run on every new issue. Work changes the project and runs unattended, so it needs an explicit go, and a go in Jira counts only from the connected account: anyone who can comment must not be able to run commands on the user's machine.
+- **One run per subtask.** Each subtask gets a fresh small context (it matters at 16–32K), its own log and its own Done; a failure stops at a known point and Continue resumes there.
+- **The parent stays open by default**: work done unattended deserves a human look before the issue is closed.
+
 ## Small-model behavior
 - **Helpers start with an empty context.** Exploration doesn't fill the main window; only a capped report returns. Only read-only roles run in parallel, so helpers never write the same file at once.
 - **Index, don't inline.** Skills appear as `name: description` (full text via `skill_use`), and memories as an index plus recall of the most relevant ones.

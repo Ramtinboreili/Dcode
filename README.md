@@ -42,6 +42,7 @@ Dcode works with any OpenAI-compatible server (Ollama, vLLM, llama.cpp, LM Studi
   - The model can ask you multiple-choice questions.
 - **Databases.** Save a connection to PostgreSQL, MySQL / MariaDB or SQLite and browse it like a small DBeaver in the web UI (tables, data, structure, SQL editor, summary, export), use `/db` in the terminal, or just ask Dcode. Dcode has the rights of the database user you give it. Reads are read-only and limited; every change needs your confirmation in every mode; heavy tables are not exported whole.
 - **Scheduled jobs.** Run a shell command or a Dcode prompt on a cron schedule and read each run's log (`/cron`, or the Scheduled screen). They run in the background with no terminal open. `dcode run "<prompt>"` does one task unattended.
+- **Jira.** Connect your Jira (Data Center PAT or Cloud token) and Dcode watches it in the background: a new issue assigned to you is read with the project's code and planned into subtasks in Jira. On your go (the Jira screen, `/jira go KEY`, or a `dcode go` comment from your own account) it does them one by one and moves each to Done with what it changed. Nothing changes in the project before your go.
 - **External tools (MCP).** Local MCP servers add tools (`/mcp add …`). Only the tool names go into the prompt; the model loads one tool's details when it needs them, so many tools cost little context.
 - **More than one way in.** `dcode attach` joins a running session from another terminal (also through an SSH tunnel). `dcode acp` puts Dcode inside Zed and other ACP editors, and `editors/vscode` holds a small VS Code extension. The hub's HTTP API is described at `/api/openapi.json`.
 - **Everyday conveniences.** `!command` to run something yourself, `/editor`, `/thinking`, `/details`, `/notify`, `/undo` and `/redo`, `/sessions` and `dcode --continue`, `/export` and `dcode import`, `/stats`.
@@ -103,6 +104,7 @@ dcode/
   db.py        database connections, schema, guarded queries, export
   schedules.py scheduled jobs (cron), runs and logs, the scheduler
   headless.py  `dcode run`: one unattended task
+  jira.py      Jira: the REST client, the watcher in the hub, plans and work runs
   attach.py    `dcode attach`: a second terminal on a running session
   acp.py       `dcode acp`: Agent Client Protocol for editors
   mcp.py       MCP stdio client: external tools, described on demand
