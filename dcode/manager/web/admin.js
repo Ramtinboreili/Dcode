@@ -2,8 +2,10 @@
 window.DM_ADMIN = (DM) => {
   "use strict";
   const { h, s, api, attempt, ask, toast, drawer, closeDrawer, field, text, numberInput, select, periodSelect, check, toggle,
-    intOrNull, usageBar, table, td, emptyState, icon, num, short, ms, when, until, host, enc, PERIOD, PAGES, S, render } = DM;
-  const COLORS = ["#2563EB", "#0891B2", "#16A34A", "#D97706", "#9333EA", "#DB2777", "#64748B", "#0D9488"];
+    intOrNull, usageBar, table, th, section, td, emptyState, icon, num, short, ms, when, until, host, enc, PERIOD, PAGES, S, render } = DM;
+  // Chart series colors come from the palette (dcode/theme.py), so they follow light and dark.
+  const COLORS = ["var(--primary)", "var(--accent)", "var(--success)", "var(--warning)", "color-mix(in srgb, var(--primary) 55%, var(--danger))",
+    "var(--muted)", "color-mix(in srgb, var(--accent) 50%, var(--success))", "var(--danger)"];
   let FAMILIES = [];
   let MODELS = [];
 
@@ -17,7 +19,7 @@ window.DM_ADMIN = (DM) => {
       h("button", { class: r === range ? "on" : null, text: r, onclick: () => { sessionStorage.setItem("dm-range", r); render(); } })));
     page.append(h("div", { class: "page-head" }, h("div", {}, h("h1", { text: "Monitoring" }),
       h("p", { text: "Every request through the gateway: who used which model, how much, and how fast it answered." })),
-      h("div", { class: "actions" }, seg, h("button", { class: "btn small", title: "Refresh", onclick: () => render() }, icon("refresh")))));
+      h("div", { class: "actions" }, seg, h("button", { class: "btn icon", title: "Refresh", "aria-label": "Refresh", onclick: () => render() }, icon("refresh")))));
     const t = data.total;
     page.append(h("div", { class: "tiles" },
       tile(num(t.requests), "requests"), tile(short(t.prompt_tokens), "tokens in"), tile(short(t.completion_tokens), "tokens out"),
@@ -28,10 +30,8 @@ window.DM_ADMIN = (DM) => {
     page.append(h("div", { class: "card" }, h("h2", {}, "Tokens over time", h("small", { text: `${range} · ${Math.round(data.bucket_seconds / 60)} min per bar` })),
       Object.keys(data.series).length ? [stackedBars(data, colorOf), h("div", { class: "legend" }, Object.entries(colorOf).map(([m, c]) =>
         h("span", {}, h("i", { style: { background: c } }), m)))] : h("div", { class: "empty" }, emptyState("No traffic in this range"))));
-    page.append(h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Models" }),
-      table(["", "Model", h("th", { class: "right", text: "Requests" }), h("th", { class: "right", text: "Tokens in / out" }),
-        h("th", { class: "right", text: "p50 / p95" }), h("th", { class: "right", text: "First token" }), h("th", { class: "right", text: "Tokens/s" }),
-        h("th", { class: "right", text: "Errors" }), "Server now"],
+    page.append(section("Models",
+      table(["", "Model", th("Requests"), th("Tokens in / out"), th("p50 / p95"), th("First token"), th("Tokens/s"), th("Errors"), "Server now"],
       [...new Set([...models.map((m) => m.model), ...listed.models.map((m) => m.id)])].map((name) => {
         const m = models.find((x) => x.model === name) || {};
         const l = liveBy[name] || { checking: true };
@@ -51,17 +51,17 @@ window.DM_ADMIN = (DM) => {
       }
     }).catch(() => {});
     page.append(h("div", { class: "cols" },
-      h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Top users" }),
-        table(["User", h("th", { class: "right", text: "Requests" }), h("th", { class: "right", text: "Tokens" }), "Models", "Last"],
+      section("Top users",
+        table(["User", th("Requests"), th("Tokens"), "Models", "Last"],
           data.users.slice(0, 12).map((u) => h("tr", {}, td(h("b", { text: u.user })), td(num(u.requests), "right num"), td(short(u.tokens), "right num"),
             td(u.models.join(", "), "wrap"), td(when(u.last)))), emptyState("Nobody used a model in this range"))),
-      h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Recent problems" }),
+      section("Recent problems",
         table(["When", "Who", "What"], data.problems.slice(0, 10).map((p) => h("tr", {}, td(when(p.ts)), td(p.user || "—"),
           td(h("span", {}, h("span", { class: "badge " + (p.status >= 500 ? "red" : "amber"), text: p.guard ? p.guard.split(" ")[0] : String(p.status) }), " ",
             h("span", { class: "muted small", text: `${p.model}: ${p.error}`.slice(0, 140) })), "wrap"))), emptyState("No errors or refusals")))));
-    page.append(h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Devices" }),
+    page.append(section("Devices",
       table(["User", "Key", "Client", "Last used", "Made", ""], clients.clients.slice(0, 30).map((c) => h("tr", {},
-        td(h("b", { text: c.username })), td(h("span", {}, c.name, " ", h("code", { class: "muted", text: c.prefix + "…" }), c.revoked ? h("span", { class: "badge", text: "revoked" }) : null)),
+        td(h("b", { text: c.username })), td(h("span", {}, c.name, " ", h("code", { class: "muted", text: c.prefix + "…" }), c.revoked ? [" ", h("span", { class: "badge", text: "revoked" })] : null)),
         td(c.client || "—"), td(when(c.last_used)), td(when(c.created)),
         td(c.revoked ? "" : h("button", { class: "btn small danger", text: "Revoke", onclick: async () => {
           if (!(await ask(`Revoke ${c.username}'s key?`, `“${c.name}” stops working at once; that device needs \`dcode login\` again.`, "Revoke", true))) return;
@@ -79,7 +79,8 @@ window.DM_ADMIN = (DM) => {
   }
   function tile(value, label, bad) { return h("div", { class: "tile" + (bad ? " bad" : "") }, h("b", { text: value }), h("span", { text: label })); }
   function stackedBars(data, colorOf) {
-    const W = 760, H = 190, L = 44, B = 22, T = 8;
+    const narrow = matchMedia("(max-width: 720px)").matches;  // fewer units on a phone, so the labels stay readable
+    const W = narrow ? 420 : 760, H = narrow ? 200 : 190, L = 44, B = 22, T = 8;
     const n = data.requests_series.length;
     const totals = Array.from({ length: n }, (_, i) => Object.values(data.series).reduce((a, sr) => a + sr[i], 0));
     const max = niceMax(Math.max(1, ...totals));
@@ -95,7 +96,7 @@ window.DM_ADMIN = (DM) => {
       for (const [model, series] of Object.entries(data.series)) {
         const v = series[i];
         if (!v) continue;
-        svg.append(s("rect", { x: L + i * bw + 1, y: y(base + v), width: Math.max(1, bw - 2), height: y(base) - y(base + v), fill: colorOf[model], rx: 1.5 },
+        svg.append(s("rect", { x: L + i * bw + 1, y: y(base + v), width: Math.max(1, bw - 2), height: y(base) - y(base + v), style: `fill: ${colorOf[model]}`, rx: 1.5 },
           s("title", {}, `${model}: ${num(v)} tokens`)));
         base += v;
       }
@@ -116,7 +117,7 @@ window.DM_ADMIN = (DM) => {
       h("p", { text: "Each model is a name users ask for and the server that answers it. Turn models off, set their context length, limits, guards, and who may use them." })),
       h("div", { class: "actions" }, h("a", { class: "btn", href: "#/discovery" }, icon("radar"), "Find on the cluster"),
         h("button", { class: "btn primary", onclick: () => modelDrawer(null) }, icon("plus"), "Add model"))));
-    page.append(table(["On", "Model", "Server", "Family", h("th", { class: "right", text: "Context" }), "Limit per user", "Who", "Guard", "Deployment"],
+    page.append(table(["On", "Model", "Server", "Family", th("Context"), "Limit per user", "Who", "Guard", "Deployment"],
       data.models.map((m) => h("tr", { class: "click", onclick: () => modelDrawer(m) },
         td(toggle(m.enabled, async (on, input) => {
           if (!on && !(await ask(`Turn ${m.id} off?`, "Requests to it are refused until you turn it on again. Its server keeps running.", "Turn off", true))) { input.checked = true; return; }
@@ -253,7 +254,7 @@ window.DM_ADMIN = (DM) => {
           : `Scales ${d.link.namespace}/${d.link.name} to 1. It needs its GPU memory free; loading takes a few minutes.`, running ? "Stop it" : "Start it", running);
         if (go && await attempt(() => api("POST", `/api/admin/models/${enc(m.id)}/scale`, { replicas: running ? 0 : 1 }), running ? "Stopping…" : "Starting…")) setTimeout(() => loadDeployment(m, box), 1500);
       } })),
-      h("div", { class: "card", style: { display: "grid", gap: "12px" } }, h("h2", { text: "Context length" }), field("Tokens", len, "The gateway refuses longer requests and tells clients this window."), apply,
+      h("div", { class: "card stack" }, h("h2", { text: "Context length" }), field("Tokens", len, "The gateway refuses longer requests and tells clients this window."), apply,
         h("div", { class: "actions" }, h("button", { class: "btn", text: "Set", onclick: async () => {
           const value = intOrNull(len.value);
           if (apply.input.checked && !(await ask("Restart the model server?", `${d.link.namespace}/${d.link.name} restarts with --max-model-len ${value}. ${m.id} is unavailable until it has loaded.`, "Restart it", true))) return;
@@ -272,10 +273,10 @@ window.DM_ADMIN = (DM) => {
     const [data, models] = await Promise.all([api("GET", "/api/admin/discovery"), api("GET", "/api/admin/models")]);
     FAMILIES = models.families; MODELS = models.models;
     busy.remove();
-    page.append(h("div", { class: "muted small", text: `Namespaces: ${data.namespaces.join(", ") || "none"} · models folder: ${data.models_path || "not set"}` }));
+    page.append(h("div", { class: "meta", text: `Namespaces: ${data.namespaces.join(", ") || "none"} · models folder: ${data.models_path || "not set"}` }));
     if (data.error) page.append(h("div", { class: "note bad", text: data.error }));
-    page.append(h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Model servers" }),
-      table(["Deployment", "Image", "Replicas", "Serves", h("th", { class: "right", text: "Context" }), "Address", ""],
+    page.append(section("Model servers",
+      table(["Deployment", "Image", "Replicas", "Serves", th("Context"), "Address", ""],
         data.servers.map((d) => {
           const served = d.served.length ? d.served : [{ id: d.args.served_name || d.service || d.deployment, max_model_len: d.args.max_model_len, guessed: true }];
           return served.map((sv) => h("tr", {},
@@ -289,9 +290,9 @@ window.DM_ADMIN = (DM) => {
               description: `${d.namespace}/${d.deployment}`, metrics_url: d.url ? d.url.replace(/\/v1$/, "/metrics") : "",
               deployment: { namespace: d.namespace, name: d.deployment, container: d.container } }) }))));
         }), emptyState("No model servers found", data.error ? "Fix the connection above first." : "Check the namespaces in Settings."))));
-    page.append(h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Weights in the models folder" }),
+    page.append(section("Weights in the models folder",
       data.weights_error ? h("div", { class: "note", text: data.weights_error }) : null,
-      table(["Model", "Format", h("th", { class: "right", text: "Size" }), "Architecture", h("th", { class: "right", text: "Trained context" }), "Path", ""],
+      table(["Model", "Format", th("Size"), "Architecture", th("Trained context"), "Path", ""],
         data.weights.map((w) => h("tr", {}, td(h("b", { text: w.name })), td(w.format), td(short(w.size) + "B", "right num"), td(w.architecture || "—"),
           td(w.context ? num(w.context) : "—", "right num"), td(h("code", { class: "muted small", text: w.path })),
           td(w.served ? h("span", { class: "badge green", text: "served" }) : h("span", { class: "badge", text: "not served" })))),
@@ -305,12 +306,12 @@ window.DM_ADMIN = (DM) => {
     page.append(h("div", { class: "page-head" }, h("div", {}, h("h1", { text: "Users" }),
       h("p", { text: "Who can sign in, which models they may use, and how many tokens. Reset someone's usage when they need more before the period ends." })),
       h("div", { class: "actions" }, h("button", { class: "btn primary", onclick: () => newUser() }, icon("plus"), "Add user"))));
-    page.append(table(["User", "Role", "Status", "Usage (all models)", "Keys", "Last seen"], data.users.map((u) => h("tr", { class: "click", onclick: () => userDrawer(u.id) },
+    page.append(table(["User", "Role", "Status", "Usage (all models)", th("Keys"), "Last seen"], data.users.map((u) => h("tr", { class: "click", onclick: () => userDrawer(u.id) },
       td(h("div", {}, h("b", { text: u.username }), u.name ? h("div", { class: "muted small", text: u.name }) : null)),
       td(h("span", { class: "badge " + (u.role === "admin" ? "blue" : ""), text: u.role })),
       td(u.enabled ? h("span", { class: "badge green", text: "active" }) : h("span", { class: "badge red", text: "disabled" })),
       td(h("div", { style: { display: "grid", gap: "4px", minWidth: "170px" } }, h("span", { class: "small num", text: u.usage.limit === null ? `${short(u.usage.used)} tokens · no limit` : `${short(u.usage.used)} of ${short(u.usage.limit)} ${PERIOD[u.usage.period]}` }), usageBar(u.usage.used, u.usage.limit))),
-      td(num(u.keys), "num"), td(when(u.last_seen)))), emptyState("No users")));
+      td(num(u.keys), "right num"), td(when(u.last_seen)))), emptyState("No users yet", "Add one to let them sign in.")));
   };
   function newUser() {
     const f = { username: text("", { autocomplete: "off", spellcheck: "false" }), name: text(""), password: text(randomPassword(), { autocomplete: "off" }),
@@ -340,9 +341,9 @@ window.DM_ADMIN = (DM) => {
     const rows = data.access.map((a) => {
       const own = check("", a.explicit);
       const allowed = h("input", { type: "checkbox", checked: a.explicit ? a.allowed : a.allowed, "aria-label": `${a.model} allowed` });
-      const limit = numberInput(a.own_limit, { placeholder: a.model_limit === null ? "no limit" : short(a.model_limit), style: { width: "110px", height: "30px" } });
+      const limit = numberInput(a.own_limit, { class: "sm", placeholder: a.model_limit === null ? "no limit" : short(a.model_limit), style: { width: "110px" } });
       const period = periodSelect(a.own_period || "", "model's");
-      Object.assign(period.style, { height: "30px", width: "130px" });
+      period.classList.add("sm"); period.style.width = "130px";
       const sync = () => { [allowed, limit, period].forEach((el) => { el.disabled = !own.input.checked; }); };
       own.input.addEventListener("change", sync); sync();
       const row = h("tr", {}, td(h("div", {}, h("b", { text: a.model }), h("div", { class: "muted small", text: (a.model_access === "all" ? "everyone" : "chosen users") + (a.enabled ? "" : " · off") }))),
@@ -363,8 +364,8 @@ window.DM_ADMIN = (DM) => {
       h("div", { class: "grid2" }, field("Full name", f.name), field("Role", f.role)), enabled,
       h("div", { class: "grid2" }, field("Total tokens (all models)", f.limit), field("Counted", f.period)),
       field("New password", f.password, "Signs them out of the web UI. Their Dcode keys keep working; revoke those in Monitoring → Devices if needed."),
-      h("div", {}, h("h2", { style: { fontSize: "15px", margin: "6px 0 4px" }, text: "Models" }),
-        h("p", { class: "muted small", style: { margin: "0 0 8px" }, text: "Tick “Own rules” to allow or deny a model for this user, or give them their own limit. Otherwise the model's settings apply." }),
+      section("Models",
+        h("p", { class: "section-note", text: "Tick “Own rules” to allow or deny a model for this user, or give them their own limit. Otherwise the model's settings apply." }),
         table(["Model", "Own rules", "Allowed", "Tokens", "Counted", "Used"], rows, emptyState("No models yet")))],
     [h("div", { class: "left" }, h("button", { class: "btn danger", text: "Delete user", onclick: async () => {
       if (!(await ask(`Delete ${u.username}?`, "They can't sign in and their keys stop working. Their usage history stays.", "Delete", true))) return;
@@ -384,21 +385,20 @@ window.DM_ADMIN = (DM) => {
     const params = new URLSearchParams((location.hash.split("?")[1]) || "");
     const [data, users, models] = await Promise.all([api("GET", `/api/admin/requests?limit=200&${params}`), api("GET", "/api/admin/users"), api("GET", "/api/admin/models")]);
     const go = (key, value) => { if (value) params.set(key, value); else params.delete(key); location.hash = "#/requests?" + params; };
-    const userSel = select([["", "Everyone"], ...users.users.map((u) => [u.username, u.username])], params.get("user") || "", { onchange: (e) => go("user", e.target.value), style: { width: "170px" } });
-    const modelSel = select([["", "Every model"], ...models.models.map((m) => [m.id, m.id])], params.get("model") || "", { onchange: (e) => go("model", e.target.value), style: { width: "190px" } });
+    const userSel = select([["", "Everyone"], ...users.users.map((u) => [u.username, u.username])], params.get("user") || "", { onchange: (e) => go("user", e.target.value), style: { width: "auto", minWidth: "150px" } });
+    const modelSel = select([["", "Every model"], ...models.models.map((m) => [m.id, m.id])], params.get("model") || "", { onchange: (e) => go("model", e.target.value), style: { width: "auto", minWidth: "160px" } });
     const problems = check("Only problems", !!params.get("problems"));
     problems.input.addEventListener("change", () => go("problems", problems.input.checked ? "1" : ""));
     page.append(h("div", { class: "page-head" }, h("div", {}, h("h1", { text: "Requests" }), h("p", { text: "The latest requests through the gateway, newest first." })),
       h("div", { class: "actions" }, userSel, modelSel, problems)));
-    page.append(table(["When", "User", "Model", "Status", h("th", { class: "right", text: "In" }), h("th", { class: "right", text: "Out" }),
-      h("th", { class: "right", text: "Time" }), h("th", { class: "right", text: "First token" }), "Client", "Note"],
-    data.requests.map((r) => h("tr", {}, td(when(r.ts)), td(r.username || (r.endpoint === "guard" ? "guard" : "—")), td(h("span", {}, r.model_id, r.endpoint !== "chat" ? h("span", { class: "badge", text: r.endpoint }) : null)),
+    page.append(table(["When", "User", "Model", "Status", th("In"), th("Out"), th("Time"), th("First token"), "Client", "Note"],
+    data.requests.map((r) => h("tr", {}, td(when(r.ts)), td(r.username || (r.endpoint === "guard" ? "guard" : "—")), td(h("span", {}, r.model_id, r.endpoint !== "chat" ? [" ", h("span", { class: "badge", text: r.endpoint })] : null)),
       td(h("span", { class: "badge " + (r.status === 200 ? "green" : r.status >= 500 ? "red" : "amber"), text: String(r.status) })),
       td(num(r.prompt_tokens) + (r.estimated ? "~" : ""), "right num"), td(num(r.completion_tokens) + (r.estimated ? "~" : ""), "right num"),
       td(ms(r.latency_ms), "right num"), td(ms(r.ttft_ms), "right num"), td(h("span", { class: "muted small", text: r.client || "" })),
       td(h("span", { class: "muted small", text: [r.guard, r.error].filter(Boolean).join(" · ").slice(0, 160) }), "wrap"))),
-    emptyState("No requests yet")));
-    page.append(h("div", { class: "muted small", text: "~ = estimated from the text length (the server sent no token counts)." }));
+    emptyState("No requests yet", "They show up here as soon as someone uses a model.")));
+    page.append(h("div", { class: "meta", text: "~ = estimated from the text length (the server sent no token counts)." }));
   };
 
   // ---------- settings ----------
@@ -411,11 +411,11 @@ window.DM_ADMIN = (DM) => {
     page.append(h("div", { class: "page-head" }, h("div", {}, h("h1", { text: "Settings" }), h("p", { text: "The manager's name, when usage periods start, defaults for new users, and where to find models." }))));
     page.append(h("datalist", { id: "dm-zones" }, zones.map((z) => h("option", { value: z }))));
     page.append(h("div", { class: "cols" },
-      h("div", { class: "card", style: { display: "grid", gap: "14px" } }, h("h2", { text: "General" }),
+      h("div", { class: "card stack" }, h("h2", { text: "General" }),
         h("div", { class: "grid2" }, field("Name", f.name, "Shown in the UI and to Dcode when people sign in."), field("Time zone", f.tz, "Days, weeks and months start here.")),
         h("div", { class: "grid2" }, field("Default tokens per user (all models)", f.limit), field("Counted", f.period)),
         field("Web sign-in lasts (hours)", f.hours),
-        h("h2", { style: { marginTop: "6px" }, text: "Discovery" }),
+        h("h2", { text: "Discovery" }),
         field("Namespaces to search", f.ns, "Comma-separated, e.g. vllm, ai-models."), field("Models folder", f.path, "A folder of model weights the manager can read."),
         field("Kubernetes API", f.kube, "Leave empty in the cluster. Elsewhere, a `kubectl proxy` URL such as http://127.0.0.1:8001."),
         h("div", { class: "actions" }, h("button", { class: "btn primary", text: "Save settings", onclick: async () => {
@@ -424,14 +424,14 @@ window.DM_ADMIN = (DM) => {
           const saved = await attempt(() => api("PUT", "/api/admin/settings", body), "Settings saved");
           if (saved) { S.info.name = saved.name; render(); }
         } }))),
-      h("div", { style: { display: "grid", gap: "16px" } },
-        h("div", { class: "card", style: { display: "grid", gap: "10px" } }, h("h2", { text: "Reset everyone's usage" }),
-          h("p", { class: "muted", style: { margin: 0 }, text: `Every user's token counts start from zero now. Last done: ${when(st.global_reset_at)}.` }),
+      h("div", { class: "stackcol" },
+        h("div", { class: "card stack" }, h("h2", { text: "Reset everyone's usage" }),
+          h("p", { class: "muted", text: `Every user's token counts start from zero now. Last done: ${when(st.global_reset_at)}.` }),
           h("div", {}, h("button", { class: "btn danger", text: "Reset everyone's usage", onclick: async () => {
             if (!(await ask("Reset everyone's usage?", "All users start from zero on every model and in total. The history stays in Monitoring.", "Reset everyone", true))) return;
             if (await attempt(() => api("POST", "/api/admin/reset-usage"), "Everyone's usage was reset")) render();
           } }))),
-        h("div", {}, h("h2", { style: { fontSize: "15px", margin: "0 0 10px" }, text: "Changes" }),
+        section("Changes",
           table(["When", "Who", "What"], audit.audit.slice(0, 40).map((a) => h("tr", {}, td(when(a.ts)), td(a.username || "—"),
             td(h("span", {}, h("b", { text: a.action.replace(/_/g, " ") }), " ", h("span", { class: "muted small", text: a.detail.slice(0, 120) })), "wrap"))), emptyState("No changes yet"))))));
   };

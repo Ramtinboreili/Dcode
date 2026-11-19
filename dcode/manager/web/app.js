@@ -142,7 +142,7 @@
     try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { toast("Select the text and copy it", true); }
   }
   function codeLine(text) {
-    return h("div", { class: "code" }, h("code", { text }), h("button", { class: "btn small ghost", title: "Copy", onclick: () => copy(text) }, icon("copy")));
+    return h("div", { class: "code" }, h("code", { text }), h("button", { class: "btn small ghost icon", title: "Copy", "aria-label": "Copy", onclick: () => copy(text) }, icon("copy")));
   }
 
   // ---------- drawer ----------
@@ -152,7 +152,7 @@
     const scrim = h("div", { class: "scrim" });
     const panel = h("aside", { class: "drawer", role: "dialog", "aria-modal": "true", "aria-label": title },
       h("header", {}, h("div", { style: { minWidth: 0 } }, h("h2", { text: title }), subtitle ? h("div", { class: "muted small", text: subtitle }) : null),
-        h("button", { class: "btn ghost small", title: "Close", onclick: closeDrawer }, icon("x"))),
+        h("button", { class: "btn ghost icon", title: "Close", "aria-label": "Close", onclick: closeDrawer }, icon("x"))),
       h("div", { class: "body" }, body), footer ? h("footer", {}, footer) : null);
     scrim.addEventListener("click", closeDrawer);
     const onKey = (e) => { if (e.key === "Escape" && !$(".dialog")) closeDrawer(); };
@@ -200,10 +200,16 @@
   }
   function table(head, rows, empty) {
     if (!rows.length) return h("div", { class: "table-wrap" }, h("div", { class: "empty" }, empty));
+    const body = h("tbody", {}, rows);
+    for (const row of body.querySelectorAll("tr.click")) {  // rows that open a drawer work from the keyboard too
+      row.tabIndex = 0;
+      row.addEventListener("keydown", (e) => { if (e.target === row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); row.click(); } });
+    }
     return h("div", { class: "table-wrap" }, h("table", {},
-      h("thead", {}, h("tr", {}, head.map((c) => (typeof c === "string" ? h("th", { text: c }) : c)))),
-      h("tbody", {}, rows)));
+      h("thead", {}, h("tr", {}, head.map((c) => (typeof c === "string" ? h("th", { text: c }) : c)))), body));
   }
+  const th = (label) => h("th", { class: "right", text: label });  // a right-aligned (numeric) column
+  const section = (title, ...kids) => h("section", { class: "section" }, h("h2", { class: "section-title" }, title), kids);
   const td = (content, cls) => h("td", cls ? { class: cls } : {}, content);
   const emptyState = (title, line, action) => [h("b", { text: title }), line ? h("span", { text: line }) : null, action || null];
 
@@ -239,8 +245,9 @@
     S.route = currentRoute();
     const main = h("main", { class: "main", id: "main" });
     const shell = h("div", { class: "app" }, sidebar(), h("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column" } },
-      h("div", { class: "mobile-bar" }, h("button", { class: "btn ghost small", "aria-label": "Menu", onclick: () => shell.classList.toggle("nav-open") }, icon("menu")),
-        logo(), h("b", { text: (S.info && S.info.name) || "Dcode Manager" })), main));
+      h("div", { class: "mobile-bar" }, h("button", { class: "btn ghost icon", "aria-label": "Menu", onclick: () => shell.classList.toggle("nav-open") }, icon("menu")),
+        logo(), h("b", { text: (S.info && S.info.name) || "Dcode Manager" })), main),
+      h("div", { class: "nav-scrim", onclick: () => shell.classList.remove("nav-open") }));
     root.replaceChildren(shell);
     document.title = `${PAGE_TITLES[S.route]} · ${(S.info && S.info.name) || "Dcode Manager"}`;
     const page = h("div", { class: "page" });
@@ -261,8 +268,8 @@
       isAdmin() ? [h("div", { class: "nav-label", text: "Admin" }), h("div", { class: "nav" }, ADMIN_PAGES.map(link))] : null,
       h("div", { class: "me" }, h("div", { class: "avatar", text: (S.me.name || S.me.username).slice(0, 1) }),
         h("div", { class: "who" }, h("b", { text: S.me.name || S.me.username }), h("span", { text: S.me.role === "admin" ? "Admin" : "User" })),
-        h("button", { class: "btn ghost small", title: "Change password", onclick: changePassword }, icon("key")),
-        h("button", { class: "btn ghost small", title: "Sign out", onclick: signOut }, icon("out"))));
+        h("button", { class: "btn ghost small icon", title: "Change password", "aria-label": "Change password", onclick: changePassword }, icon("key")),
+        h("button", { class: "btn ghost small icon", title: "Sign out", "aria-label": "Sign out", onclick: signOut }, icon("out"))));
   }
 
   // ---------- sign in ----------
@@ -350,7 +357,7 @@
       const made = await attempt(() => api("POST", "/api/me/keys", { name: name.value || "key" }));
       if (!made) return;
       body.replaceChildren(h("div", { class: "note", text: "Copy the key now: it won't be shown again." }),
-        field("API key", h("div", { class: "code" }, h("code", { class: "secret", text: made.api_key }), h("button", { class: "btn small ghost", onclick: () => copy(made.api_key) }, icon("copy")))),
+        field("API key", h("div", { class: "code" }, h("code", { class: "secret", text: made.api_key }), h("button", { class: "btn small ghost icon", title: "Copy", "aria-label": "Copy", onclick: () => copy(made.api_key) }, icon("copy")))),
         field("Base URL (OpenAI-compatible)", codeLine(made.base_url)));
       make.remove();
     } });
@@ -372,10 +379,10 @@
         h("dt", { text: "Base URL" }), h("dd", {}, h("code", { text: origin + "/v1" })),
         h("dt", { text: "API key" }), h("dd", {}, h("a", { href: "#/keys", text: "Make one in API keys" })),
         h("dt", { text: "Endpoints" }), h("dd", { text: "/v1/models, /v1/chat/completions, /v1/embeddings and other model routes" })))));
-    page.append(h("div", {}, h("h2", { style: { fontSize: "15px" }, text: "Models you can use" }),
-      table(["Model", "Kind", "Family", "Context", "Max reply"], models.map((m) => h("tr", {},
-        td(h("b", { text: m.id })), td(m.kind), td(m.family || "—"), td(m.context_length ? num(m.context_length) + " tokens" : "—", "num"),
-        td(m.max_output_tokens ? num(m.max_output_tokens) : "—", "num"))), emptyState("No models open to you yet"))));
+    page.append(section("Models you can use",
+      table(["Model", "Kind", "Family", th("Context"), th("Max reply")], models.map((m) => h("tr", {},
+        td(h("b", { text: m.id })), td(m.kind), td(m.family || "—"), td(m.context_length ? num(m.context_length) + " tokens" : "—", "right num"),
+        td(m.max_output_tokens ? num(m.max_output_tokens) : "—", "right num"))), emptyState("No models open to you yet", "Ask an admin to open one to you."))));
   }
 
   // PAGES, admin pages and boot are defined below.
@@ -383,7 +390,7 @@
   const PAGE_TITLES = { usage: "Usage", keys: "API keys", connect: "Connect Dcode", monitoring: "Monitoring", models: "Models",
     discovery: "Discovery", users: "Users", requests: "Requests", settings: "Settings" };
   window.DM = { h, s, $, api, attempt, ask, toast, drawer, closeDrawer, field, text, numberInput, select, periodSelect, check,
-    toggle, intOrNull, usageBar, table, td, emptyState, icon, num, short, ms, when, until, host, enc, PERIOD, PERIODS, PAGES, S,
+    toggle, intOrNull, usageBar, table, th, section, td, emptyState, icon, num, short, ms, when, until, host, enc, PERIOD, PERIODS, PAGES, S,
     render, codeLine, copy, isAdmin };
   document.addEventListener("DOMContentLoaded", () => { if (window.DM_ADMIN) window.DM_ADMIN(window.DM); boot(); });
 })();
