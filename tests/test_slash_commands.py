@@ -284,3 +284,19 @@ def test_db_cron_mcp(term, isolated):
     assert "Scheduled" in shown
     assert "df -h" in term.run("/cron")
     assert "/mcp add" in term.run("/mcp")
+
+
+def test_jira(term, isolated, tmp_path):
+    from dcode import jira
+
+    assert "isn't connected yet" in term.run("/jira")
+    assert "Usage: /jira" in term.run("/jira go not-a-key")
+    jira.save_settings({"url": "https://jira.example.com", "token": "pat", "enabled": True})
+    jira.write_private_json(jira._issues_file(), {"baseline": True, "issues": {"OPS-7": {
+        "key": "OPS-7", "summary": "Rotate [the] certs", "state": "planned", "created": "2026-11-19",
+        "subtasks": [{"summary": "a", "state": "done"}, {"summary": "b", "state": "todo"}], "runs": []}}})
+    shown = term.run("/jira")
+    assert "OPS-7" in shown and "Rotate [the] certs" in shown and "planned · 1/2 done" in shown
+    assert "Starting the work on OPS-7" in term.run("/jira go ops-7")
+    assert (jira._requests_dir() / "OPS-7.work").exists()  # the hub's watcher takes it from here
+    assert "No runs for OPS-7" in term.run("/jira log OPS-7")

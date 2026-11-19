@@ -438,6 +438,8 @@ class TerminalApp:
                 self._db(arg.strip())
             elif command == "/cron":
                 self._cron(arg.strip())
+            elif command == "/jira":
+                self._jira(arg.strip())
             elif command == "/mcp":
                 self._mcp(arg.strip())
             elif command == "/clear":
@@ -815,6 +817,60 @@ class TerminalApp:
                 self._cron_logs(schedules, job)
         except schedules.ScheduleError as exc:
             ui.notice(str(exc), "error")
+
+    # --- Jira ----------------------------------------------------------------------------------------
+    def _jira(self, arg: str) -> None:
+        """/jira · /jira go|plan|stop|log <KEY> · /jira open"""
+        from . import jira
+
+        word, _, rest = arg.partition(" ")
+        word, key = word.lower(), jira.clean_key(rest)
+        if word in ("open", "settings"):
+            return self._open_web("#jira", "Jira")
+        if not word:
+            return self._jira_list(jira)
+        if word not in ("go", "plan", "stop", "log", "logs") or not key:
+            ui.notice("Usage: /jira · /jira go|plan|stop|log <KEY> (like OPS-12) · /jira open", "warning")
+            return
+        if word in ("log", "logs"):
+            issue = jira.get_issue(key)
+            runs = (issue or {}).get("runs") or []
+            if not runs:
+                ui.notice(f"No runs for {key} yet.", "warning")
+                return
+            ui.console.print(ui._escape(jira.read_log(key, runs[-1]["id"]).rstrip() or "(empty log)"), highlight=False)
+            return
+        if not jira.enabled():
+            ui.notice("Jira isn't connected. Connect it in the web UI: /jira open", "warning")
+            return
+        jira.request(key, "work" if word == "go" else word)  # Dcode's background service picks it up
+        ui.notice({"go": f"Starting the work on {key}.", "plan": f"Planning {key}.", "stop": f"Stopping {key}."}[word] +
+                  " See where it is with /jira", "success")
+        self._cron_service_hint()
+
+    def _jira_list(self, jira: Any) -> None:
+        settings = jira.load_settings()
+        if not settings.get("url"):
+            ui.notice("Jira isn't connected yet. Connect it in the web UI (/jira open): its address, a token and "
+                      "which folder holds each project's code.")
+            return
+        issues = [i for i in jira.list_issues() if i.get("state") != "existing"][:15]
+        state = jira.load_state()
+        watching = "watching" if settings.get("enabled") else "paused"
+        ui.console.print(f"{ui.PAD}[bold]Jira[/] [{MUTED}]· {ui._escape(settings['url'])} · {watching}"
+                         + (f" · last check {state['last_poll'].replace('T', ' ')}" if state["last_poll"] else "") + "[/]")
+        if state["last_error"]:
+            ui.notice(state["last_error"], "warning")
+        if not issues:
+            ui.console.print(f"{ui.PAD}  [{MUTED}]No new issues since Jira was connected.[/]")
+        for issue in issues:
+            done = sum(s.get("state") == "done" for s in issue.get("subtasks") or [])
+            steps = f" · {done}/{len(issue['subtasks'])} done" if issue.get("subtasks") else ""
+            ui.console.print(f"{ui.PAD}  [{ACCENT}]{issue['key']}[/]  {ui._escape(issue.get('summary') or '')} "
+                             f"[{MUTED}]· {issue['state'].replace('_', ' ')}{steps}[/]")
+        ui.console.print(f"{ui.PAD}[{MUTED}]/jira go <KEY> starts a planned issue · /jira plan|stop|log <KEY> · "
+                         "/jira open for settings[/]")
+        self._cron_service_hint()
 
     def _cron_service_hint(self) -> None:
         if not self.ui_url:

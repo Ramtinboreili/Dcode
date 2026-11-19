@@ -385,6 +385,7 @@ class Hub:
         self._idle_since: float | None = None
         self._schemas: dict[str, tuple[float, dict[str, Any], str]] = {}  # database schemas, briefly cached
         self.scheduler: Any = None  # scheduled jobs; started in serve()
+        self.jira: Any = None       # the Jira watcher; started in serve()
         outer = self
 
         class Handler(_Handler):
@@ -515,11 +516,15 @@ class Hub:
         from .schedules import Scheduler
 
         self.scheduler = Scheduler(env=_clean_child_env()).start()
+        from .jira import JiraWatcher
+
+        self.jira = JiraWatcher(env=_clean_child_env()).start()
         threading.Thread(target=self._watch, name="dcode-hub-watch", daemon=True).start()
         try:
             self.httpd.serve_forever(poll_interval=0.5)
         finally:
             self.scheduler.stop()
+            self.jira.stop()
             self.httpd.server_close()
             info = _read_json(hub_file())
             if info and info.get("pid") == os.getpid():
@@ -547,9 +552,12 @@ class Hub:
         self.httpd.shutdown()
 
     def _has_scheduled_work(self) -> bool:
+        from .jira import enabled as jira_enabled
         from .schedules import has_enabled_jobs
 
         try:
+            if self.jira and (self.jira.busy() or jira_enabled()):
+                return True  # a Jira watcher, like a scheduled job, works with no terminal open
             return bool(self.scheduler and (self.scheduler.busy() or has_enabled_jobs()))
         except Exception:
             return False
@@ -661,6 +669,8 @@ class Hub:
             return self._db_get(handler, path, query)
         if path == "/api/cron" or path.startswith("/api/cron/"):
             return self._cron(handler, "GET", path, query, {})
+        if path == "/api/jira" or path.startswith("/api/jira/"):
+            return self._jira(handler, "GET", path, query, {})
         if path == "/api/artifacts":
             return handler._json(ArtifactStore().list())
         if path.startswith("/api/artifacts/"):
@@ -783,6 +793,8 @@ class Hub:
             return self._db_mutate(handler, method, path, body)
         if path == "/api/cron" or path.startswith("/api/cron/"):
             return self._cron(handler, method, path, {}, body)
+        if path == "/api/jira" or path.startswith("/api/jira/"):
+            return self._jira(handler, method, path, {}, body)
         if path == "/api/artifacts" and method == "POST":
             meta = ArtifactStore().save(
                 str(body.get("title") or "Untitled"), str(body.get("content") or ""),
@@ -852,6 +864,49 @@ class Hub:
             if method == "POST" and action == "stop":
                 return handler._json({"ok": bool(self.scheduler and self.scheduler.stop_job(job["id"]))})
         except schedules.ScheduleError as exc:
+            return handler._json({"error": str(exc)}, 400)
+        return handler._json({"error": "not found"}, 404)
+
+    # --- Jira ---------------------------------------------------------------------------------
+    def _jira(self, handler: _Handler, method: str, path: str, query: dict[str, list[str]], body: dict[str, Any]) -> None:
+        from . import jira
+
+        parts = [urllib.parse.unquote(p) for p in path[len("/api/jira"):].strip("/").split("/") if p]
+        watcher = self.jira
+        try:
+            if not parts and method == "GET":
+                return handler._json({"settings": jira.public_settings(), "issues": jira.list_issues(),
+                                      "counts": jira.counts(), "status": watcher.status() if watcher else {},
+                                      "modes": jira.WORK_MODES, "running": watcher is not None})
+            if parts == ["settings"] and method == "PUT":
+                settings = jira.save_settings(body)
+                if watcher:
+                    watcher._next_poll = 0.0  # read Jira with the new settings now
+                return handler._json(jira.public_settings(settings))
+            if parts == ["test"] and method == "POST":
+                return handler._json(jira.test_connection(body))
+            if parts == ["poll"] and method == "POST":
+                if watcher is None:
+                    return handler._json({"error": "The Jira watcher isn't running."}, 409)
+                watcher._next_poll = 0.0
+                return handler._json({"ok": True})
+            if len(parts) >= 2 and parts[0] == "issues":
+                key = jira.clean_key(parts[1])
+                action = parts[2] if len(parts) > 2 else ""
+                if method == "GET" and not action:
+                    issue = jira.get_issue(key)
+                    return handler._json(issue) if issue else handler._json({"error": "no such issue"}, 404)
+                if method == "GET" and action == "log":
+                    return handler._json({"text": jira.read_log(key, (query.get("run") or [""])[0])})
+                if watcher is None:
+                    return handler._json({"error": "The Jira watcher isn't running."}, 409)
+                if method == "POST" and action in ("plan", "work"):
+                    return handler._json(watcher.ask(key, action))
+                if method == "POST" and action == "stop":
+                    return handler._json({"ok": watcher.stop_issue(key)})
+                if method == "POST" and action == "dismiss":
+                    return handler._json({"ok": watcher.dismiss(key)})
+        except jira.JiraError as exc:
             return handler._json({"error": str(exc)}, 400)
         return handler._json({"error": "not found"}, 404)
 

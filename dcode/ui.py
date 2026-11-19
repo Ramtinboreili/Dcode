@@ -86,6 +86,7 @@ COMMANDS: dict[str, str] = {
     "/artifacts": "Browse artifacts and open one in your browser",
     "/jobs": "Background jobs: see output, stop them",
     "/cron": "Scheduled jobs: /cron · /cron add · /cron run|on|off|rm|logs <id>",
+    "/jira": "Jira issues Dcode planned: /jira · /jira go|plan|stop|log <KEY> · /jira open",
     "/db": "Databases: /db · /db add · /db <name> [table | SQL | summary | export …]",
     "/mcp": "External tools (MCP servers): /mcp · /mcp add <name> <command…> · /mcp tools <name>",
     "/editor": "Write a long message in your editor ($EDITOR)",

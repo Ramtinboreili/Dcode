@@ -18,11 +18,11 @@ from pathlib import Path
 from typing import Any
 
 USAGE = ("usage: dcode run [--mode plan|accept_edits|auto] [--cwd FOLDER] [--task-id ID] [--trace PATH] "
-         "[--experiment FILE] [--max-steps N] [--json-summary PATH] PROMPT   (PROMPT '-' reads standard input)")
+         "[--experiment FILE] [--max-steps N] [--json-summary PATH] [--answer-file PATH] PROMPT   (PROMPT '-' reads standard input)")
 # Flag -> the variable it sets. Set before the config loads, so a flag and its variable can't disagree.
 ENV_FLAGS = {"--task-id": "DCODE_TASK_ID", "--trace": "DCODE_TRACE", "--experiment": "DCODE_EXPERIMENT"}
-VALUE_FLAGS = (*ENV_FLAGS, "--max-steps", "--json-summary")
-PATH_FLAGS = ("--trace", "--experiment", "--json-summary")
+VALUE_FLAGS = (*ENV_FLAGS, "--max-steps", "--json-summary", "--answer-file")
+PATH_FLAGS = ("--trace", "--experiment", "--json-summary", "--answer-file")
 
 
 def _say(text: str = "") -> None:
@@ -129,6 +129,7 @@ def main(argv: list[str]) -> int:
     failed: list[Any] = []
     denied: list[str] = []
     final_usage: dict[str, Any] = {}
+    answers: list[str] = []  # the main agent's messages; the last one is the task's answer
     # A name of its own, so runs don't pile into one saved chat (or get an auto title).
     label = os.environ.get("DCODE_CRON_JOB") or "run"
     session.thread_name = f"{label} {time.strftime('%Y-%m-%d %H-%M-%S')}"
@@ -148,6 +149,7 @@ def main(argv: list[str]) -> int:
             denied.append(str(event.get("kind")))
             session.resolve_approval(event["id"], False, by="run")
         elif kind == "assistant_message" and agent == "main" and event.get("text"):
+            answers.append(event["text"].strip())
             _say("\n" + event["text"].strip() + "\n")
         elif kind == "error":
             failed.append(event.get("text"))
@@ -179,6 +181,12 @@ def main(argv: list[str]) -> int:
         _say(f"# {len(denied)} action(s) needed approval and were denied ({', '.join(sorted(set(denied)))}). "
              "Nobody answers an unattended run: give the job a mode that allows them.")
         code = 3
+    answer_path = flags.get("--answer-file")
+    if answer_path:  # for a caller that needs the answer itself (the Jira watcher reads the plan from it)
+        try:
+            Path(answer_path).write_text((answers[-1] if answers else "") + "\n", encoding="utf-8")
+        except OSError as exc:
+            _say(f"! Could not write the answer to {answer_path}: {exc}")
     if summary_path:
         _write_summary(summary_path, _summary(session, final_usage, failed, code, time.perf_counter() - started,
                                               os.environ.get("DCODE_TASK_ID", "")))
