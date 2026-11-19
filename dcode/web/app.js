@@ -659,12 +659,14 @@
       ? (a.steps.filter((s) => s.running).pop()?.present || "Working") + "…"
       : n === 1 ? a.steps[0].past : `Worked through ${n} steps`;
     a.summary.replaceChildren(running ? h("span", { class: "spin" }) : icon("right", "i chev"), h("span", { html: label }));
+    a.el.classList.toggle("single", n === 1);  // one step: its own row says it all, no group title above it
   }
   function activityFor(turn) {
     if (!S.activity) {
       const summary = h("summary", {});
       const steps = h("div", { class: "steps" });
-      const el = h("details", { class: "activity" }, summary, steps);
+      // Open, and it stays open when the steps finish: what ran stays on screen, like in the terminal.
+      const el = h("details", { class: "activity", open: true }, summary, steps);
       turn.body.append(el);
       S.activity = { el, summary, list: steps, steps: [], done: false };
     }
@@ -676,8 +678,12 @@
     const res = h("span", { class: "res" });
     const el = h("details", { class: "step" + (history ? "" : " running") },
       h("summary", {}, history ? icon(ic, "si") : h("span", { class: "si", html: '<span class="spin"></span>' }), h("span", { class: "label", html: history ? past : present }), res), pre);
-    return { el, pre, res, ic, present, past, running: !history };
+    return { el, pre, res, ic, present, past, name, running: !history };
   }
+  // Commands keep their output on screen once they finish (first lines, the rest one click away),
+  // the way the terminal prints them. Other tools stay one line, their result a click away.
+  const PEEK_TOOLS = new Set(["run_command", "git_diff", "git_status"]);
+  const PEEK_LINES = 3;
   function finishStep(step, output) {
     step.running = false;
     step.el.classList.remove("running");
@@ -685,8 +691,17 @@
     step.el.querySelector(".label").innerHTML = step.past;
     const out = output || "(no output)";
     step.pre.textContent = out;
-    const lines = out.split("\n").length;
-    step.res.textContent = /^(Blocked|Tool error|Command cancelled|Deletion cancelled|Git commit cancelled|Interrupted)/.test(out) ? "skipped" : lines > 1 ? `${lines} lines` : "";
+    const lines = out.replace(/\n+$/, "").split("\n");
+    const skipped = /^(Blocked|Tool error|Command cancelled|Deletion cancelled|Git commit cancelled|Interrupted)/.test(out);
+    step.res.textContent = skipped ? "skipped" : lines.length > 1 ? `${lines.length} lines` : "";
+    if (!PEEK_TOOLS.has(step.name)) return;
+    step.el.open = true;
+    step.el.classList.add("peek");
+    if (lines.length <= PEEK_LINES) return;
+    step.pre.textContent = lines.slice(0, PEEK_LINES).join("\n");
+    const more = h("button", { class: "more", type: "button", onclick: () => { step.pre.textContent = out; more.remove(); } },
+      `+${lines.length - PEEK_LINES} more lines`);
+    step.pre.after(more);
   }
 
   function render(ev, history) {
@@ -862,7 +877,9 @@
           h("div", { class: "approval-head" }, icon("shield"), `Dcode wants to ${what}${who}`),
           subline, h("pre", {}, ev.detail),
           h("div", { class: "approval-actions" }, allow, always, deny, verdict));
-        S.approvals[ev.id] = { card, allow, always, deny, verdict, subline };
+        // The step this approval holds up: the newest of this agent's steps still running.
+        const waiting = Object.entries(S.tools).reverse().find(([k, s]) => k.startsWith(agent + "/") && s.running);
+        S.approvals[ev.id] = { card, allow, always, deny, verdict, subline, step: waiting ? waiting[1] : null };
         turn.body.append(card);
         if (S.info) { S.info.approvals = [...(S.info.approvals || []), ev]; renderHeader(); }
         scrollDown(true);
@@ -884,6 +901,12 @@
         a.verdict.className = "verdict" + (ev.approved ? " ok" : "");
         const by = ev.by === "cli" ? " in the terminal" : ev.by === "interrupt" ? " (task stopped)" : "";
         a.verdict.replaceChildren(icon(ev.approved ? "check" : "x"), `${ev.approved ? "Allowed" : "Denied"}${by}`);
+        if (a.step && a.step.el.isConnected) {  // the card folds into one line under its step, the output follows
+          a.step.el.querySelector("summary").after(h("div", { class: "decision" + (ev.approved ? " ok" : "") },
+            icon(ev.approved ? "check" : "x"), `${ev.approved ? "Allowed" : "Denied"}${by}`));
+          a.step.el.open = true;
+          a.card.remove();
+        }
         if (!history && ev.approved) showThinking();
         break;
       }

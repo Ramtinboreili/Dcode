@@ -4,6 +4,7 @@ import http.client
 import json
 import threading
 import time
+from pathlib import Path
 
 from conftest import make_config, req
 
@@ -27,6 +28,17 @@ def test_static_and_theme(stack):
     assert status == 200 and b"--primary: #2563EB" in body and b'[data-theme="dark"]' in body
     assert req(stack, "GET", "/static/app.js")[0] == 200
     assert req(stack, "GET", "/static/../server.py")[0] == 404
+
+
+def test_web_ui_keeps_command_output_on_screen():
+    """Reported 2026-11-19: in the web UI a finished command folded to its title ("Ran kubectl …") and the
+    task's steps to one closed line, while the terminal keeps each command's first lines and "+N lines".
+    There is no JavaScript test runner, so this pins the rules the fix rests on (checked by screenshot)."""
+    js = (Path(server.__file__).parent / "web" / "app.js").read_text()
+    assert 'h("details", { class: "activity", open: true }' in js  # the steps stay open when they finish
+    assert 'const PEEK_TOOLS = new Set(["run_command", "git_diff", "git_status"])' in js
+    assert "step.el.open = true;" in js and "more lines`" in js  # first lines shown, the rest one click away
+    assert 'h("div", { class: "decision"' in js  # a resolved approval becomes one line under its step
 
 
 def test_sessions_and_proxy_round_trip(stack):

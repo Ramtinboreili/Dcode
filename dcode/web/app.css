@@ -281,6 +281,8 @@ a.sb-link { text-decoration: none; }
 .activity > summary:hover { background: var(--surface-2); color: var(--text-2); }
 .activity > summary .chev { width: 14px; height: 14px; transition: transform var(--speed) var(--ease); }
 .activity[open] > summary .chev { transform: rotate(90deg); }
+.activity.single > summary { display: none; }
+.activity.single > .steps { margin-left: 0; padding-left: 0; border-left: 0; }
 .steps { margin: var(--space-1) 0 var(--space-1) var(--space-2); padding-left: var(--space-4); border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
 .step > summary {
   list-style: none; display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-2);
@@ -298,6 +300,13 @@ a.sb-link { text-decoration: none; }
   margin: var(--space-1) 0 var(--space-2) 32px; padding: 10px var(--space-3); background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-md);
   max-height: 320px; overflow: auto; font-size: var(--font-sm); line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--text-2);
 }
+.step .decision { display: flex; align-items: center; gap: var(--space-2); margin: 2px 0 2px 32px; font-size: var(--font-sm); color: var(--muted); }
+.step .decision.ok { color: var(--success); }
+.step .decision .i { width: 14px; height: 14px; }
+.step.peek pre { max-height: 420px; }
+.step .more { display: block; margin: calc(-1 * var(--space-1)) 0 var(--space-2) 32px; padding: 2px var(--space-2); border: 0; background: transparent;
+  color: var(--primary-text); font-size: var(--font-sm); border-radius: var(--radius-sm); cursor: pointer; }
+.step .more:hover { background: var(--surface-2); }
 .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border-strong); border-top-color: var(--primary); border-radius: var(--radius-full); animation: rot .75s linear infinite; flex: none; }
 @keyframes rot { to { transform: rotate(360deg); } }
 
@@ -947,7 +956,7 @@ span.chip-btn:hover { background: transparent; color: var(--text-2); }
   .tab-body { padding: var(--space-1) var(--space-4) var(--space-6); }
   .dialog-foot { padding: var(--space-3) var(--space-4); padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
   .approval { --indent: 0px; padding: var(--space-3) var(--space-4); }
-  .step pre { margin-left: 0; }
+  .step pre, .step .decision, .step .more { margin-left: 0; }
   .bar-row { grid-template-columns: minmax(70px, 34%) 1fr auto; }
   .menu { min-width: min(300px, calc(100vw - 24px)); }
   .suggest { min-width: 0; left: var(--space-2); max-width: calc(100% - 16px); }
