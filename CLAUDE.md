@@ -24,6 +24,7 @@ python docs/dev/screen.py --type "say hello" [--html out.html]       # rendered 
 make mac PYTHON=.venv/bin/python              # macOS binary → /opt/homebrew/bin/dcode (no sudo)
 make deb                                      # Linux .deb (build on matching Linux host)
 make packages                                 # needs docker: portable binary (glibc 2.28) + .deb .rpm .tar.gz Docker image .vsix
+make bundle                                   # after packages: one offline tar with all of them + installer, guide, SHA256SUMS
 ```
 
 ## Map
@@ -85,7 +86,7 @@ make packages                                 # needs docker: portable binary (g
 - Session approvals: don't send an "attention" ping on `approval_request` (it closes the terminal's own menu); only when the web answers.
 
 ## Release checklist
-`dcode/__init__.py` version → `guide.html` (4 version spots + package names) → `README.md` and `docs/operations.md` package names → `editors/vscode/package.json` version → `CHANGELOG.md` → pytest + ruff → `make mac` (and `make packages` on Linux) → `terminal_e2e.py --binary …` → commit `Release X.Y.Z` → `git tag -a vX.Y.Z` → push only if asked.
+`dcode/__init__.py` version → `guide.html` (4 version spots + package names) → `README.md` and `docs/operations.md` package names → `editors/vscode/package.json` version → `CHANGELOG.md` → pytest + ruff → `make mac` (and `make packages` + `make bundle` on Linux) → `terminal_e2e.py --binary …` → commit `Release X.Y.Z` → `git tag -a vX.Y.Z` → push only if asked.
 
 ## The owner
 Builds for air-gapped DevOps work; tests by real use and pastes terminal output/screenshots — treat those as bug reports. Prefers concise updates, honest assessments, ChatGPT-like web UI, Claude-Code-like CLI with Dcode's own identity, one artifact per chat. More in `docs/memory.md`.

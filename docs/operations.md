@@ -20,6 +20,7 @@ PYTHONPATH=. .venv/bin/dcode          # PYTHONPATH: see the hidden-.pth note bel
 | **Portable Linux binary + `.rpm`** | `make linux` (needs docker) | `dist/dcode` built on AlmaLinux 8 (glibc 2.28) and `dist/dcode-<ver>-1.<arch>.rpm` |
 | Tarball / Docker image / VS Code package | `make tarball` · `make docker` · `make vsix` | `dist/dcode-<ver>-linux-<arch>.tar.gz` · `dist/dcode-<ver>-docker-<arch>.tar.gz` (for `docker load`) · `dist/dcode-<ver>.vsix` |
 | Everything for a Linux release | `make packages` | all of the above plus the `.deb`, from the one portable binary |
+| One tar for an offline machine | `make bundle` (after `make packages`) | `dist/dcode-<version>-bundle-linux-<arch>.tar`: the `.deb`, `.rpm`, tarball, installer, `vscode/` extension, `docker/` image, guide, changelog, `README.txt` and `SHA256SUMS` |
 | Offline build host | `PIP_ARGS="--no-index --find-links ./wheels" make binary` | — |
 
 **glibc:** a PyInstaller binary needs a glibc at least as new as its build machine's. `make binary` on Ubuntu 22.04 gives a binary for glibc 2.35+ (not RHEL 8/9, Debian 11, Ubuntu 20.04). `make linux` builds in a container on glibc 2.28, which covers all of them; use it for anything you hand to others.

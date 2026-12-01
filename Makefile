@@ -1,4 +1,4 @@
-.PHONY: help install dev test lint bench-validate bench-smoke binary mac deb linux rpm tarball docker vsix packages clean
+.PHONY: help install dev test lint bench-validate bench-smoke binary mac deb linux rpm tarball docker vsix packages bundle clean
 
 PYTHON ?= python3
 # Optional: point at a private/offline PyPI mirror, e.g.
@@ -73,6 +73,10 @@ docker:
 
 vsix:
 	$(PYTHON) editors/vscode/build_vsix.py dist
+
+# Everything for an offline machine in one tar (after `make packages`).
+bundle:
+	PYTHON=$(PYTHON) bash packaging/build-bundle.sh
 
 packages: linux tarball docker vsix
 	bash packaging/build-deb.sh
