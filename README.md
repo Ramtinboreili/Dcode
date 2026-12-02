@@ -193,10 +193,10 @@ make mac PYTHON=.venv/bin/python   # local macOS build, installs to /opt/homebre
 Copy the `.deb` (or the raw binary) and `packaging/install-airgap.sh` to the server:
 
 ```bash
-sudo ./install-airgap.sh dcode_1.0.0_amd64.deb       # Debian/Ubuntu
-sudo ./install-airgap.sh dcode-1.0.0-1.x86_64.rpm    # RHEL/Rocky/Alma/Fedora/SUSE
+sudo ./install-airgap.sh dcode_1.0.1_amd64.deb       # Debian/Ubuntu
+sudo ./install-airgap.sh dcode-1.0.1-1.x86_64.rpm    # RHEL/Rocky/Alma/Fedora/SUSE
 sudo ./install-airgap.sh ./dcode                     # any Linux/macOS
-tar -xzf dcode-1.0.0-linux-x86_64.tar.gz && ./dcode-1.0.0-linux-x86_64/install.sh   # no root needed
+tar -xzf dcode-1.0.1-linux-x86_64.tar.gz && ./dcode-1.0.1-linux-x86_64/install.sh   # no root needed
 ```
 
 For fully offline builds, prepare a wheelhouse and run `PIP_ARGS="--no-index --find-links ./wheels" make binary`.
