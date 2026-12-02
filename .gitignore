@@ -10,6 +10,8 @@ __pycache__/
 build/
 dist/
 *.deb
+*.rpm
+builds/linux-amd64/
 *.spec.bak
 
 # Virtual environments
