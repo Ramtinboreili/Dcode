@@ -216,10 +216,33 @@ def test_health_reports_version_and_assets(stack):
     try:  # a hub from another Dcode version, or one whose files vanished, is not reused
         server.hub_health = lambda i: {"ok": True, "version": "0.0.0-other", "assets": True}
         assert not server.hub_usable(info)
-        server.hub_health = lambda i: {"ok": True, "version": server.__version__, "assets": False}
+        server.hub_health = lambda i: {"ok": True, "version": server.__version__, "build": server.build_id(), "assets": False}
+        assert not server.hub_usable(info)
+        # A rebuild that keeps the version (1.0.0 rebuilt with a web UI fix): the old hub kept
+        # serving the old app.js, so a finished command still folded to its title.
+        server.hub_health = lambda i: {"ok": True, "version": server.__version__, "build": "oldbuild", "assets": True}
+        assert not server.hub_usable(info)
+        server.hub_health = lambda i: {"ok": True, "version": server.__version__, "assets": True}  # before builds
         assert not server.hub_usable(info)
     finally:
         server.hub_health = real
+    assert health["build"] == server.build_id() == req(stack, "GET", "/api/hub")[1]["build"]
+
+
+def test_build_id_follows_the_web_files(tmp_path, monkeypatch):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "app.js").write_text("old")
+    monkeypatch.setattr(server, "WEB_DIR", web)
+    server.build_id.cache_clear()
+    try:
+        before = server.build_id()
+        (web / "app.js").write_text("new")
+        assert server.build_id() == before  # read once: a running hub keeps what it started with
+        server.build_id.cache_clear()
+        assert server.build_id() != before
+    finally:
+        server.build_id.cache_clear()
 
 
 def test_file_completion_through_the_hub(stack, isolated):

@@ -430,8 +430,20 @@
       es.close();
       if (S.es !== es) return;
       S.es = null;
-      setTimeout(() => { if (S.mode === "session" && S.id === id && !S.ended) connect(); }, 1500);
+      setTimeout(async () => {
+        if (await hubReplaced()) return;
+        if (S.mode === "session" && S.id === id && !S.ended) connect();
+      }, 1500);
     };
+  }
+  // The stream drops when a newer Dcode build replaced the hub: this page's code is the old
+  // one then, so load the new page (same chat) instead of rendering with old code.
+  async function hubReplaced() {
+    try {
+      const hub = await api("GET", "/api/hub");
+      if (S.build && hub.build && hub.build !== S.build) { location.reload(); return true; }
+    } catch (_) { /* hub still restarting: the next retry asks again */ }
+    return false;
   }
   function sessionEnded() {
     S.ended = true; S.busy = false;
@@ -2692,6 +2704,7 @@
   async function boot() {
     try {
       const hub = await api("GET", "/api/hub");
+      S.build = hub.build || "";
       S.user = hub.user || "";
       $("#user-name").textContent = S.user || "Local user";
       $("#user-avatar").textContent = (S.user || "D").charAt(0).toUpperCase();

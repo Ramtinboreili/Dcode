@@ -20,6 +20,8 @@ Topology::
 from __future__ import annotations
 
 import errno
+import functools
+import hashlib
 import hmac
 import http.client
 import json
@@ -72,6 +74,27 @@ COOKIE = "dcode_token"
 SSE_PING = 15.0
 DB_SCHEMA_TTL = 120.0      # seconds the hub reuses a database schema while you browse
 DB_MAX_GRID_ROWS = 5000    # the most rows one query may send to the browser, whatever the page asks for
+
+
+@functools.lru_cache(maxsize=1)
+def build_id() -> str:
+    """What this Dcode build is, beyond its version number.
+
+    A rebuild that keeps the version (a fixed 1.0.0) must still replace a hub left running by
+    the old build, or the browser keeps getting the old web UI. So: the version, the web files'
+    contents and, for a packaged binary, the executable's size and time. Read once, at start.
+    """
+    digest = hashlib.sha256(__version__.encode())
+    for path in sorted(p for p in WEB_DIR.rglob("*") if p.is_file()):
+        digest.update(path.relative_to(WEB_DIR).as_posix().encode())
+        digest.update(path.read_bytes())
+    if getattr(sys, "frozen", False):
+        try:
+            stat = os.stat(sys.executable)
+            digest.update(f"{stat.st_size}:{stat.st_mtime_ns}".encode())
+        except OSError:
+            pass
+    return digest.hexdigest()[:12]
 
 
 # --- runtime files ------------------------------------------------------------------
@@ -381,6 +404,7 @@ class Hub:
         ensure_app_dirs()
         self.token = get_token()
         self.started = time.time()
+        build_id()  # fix what this hub is now, before an upgrade replaces the files under it
         self._had_session = False
         self._idle_since: float | None = None
         self._schemas: dict[str, tuple[float, dict[str, Any], str]] = {}  # database schemas, briefly cached
@@ -437,7 +461,7 @@ class Hub:
                     return self._static("guide.html")  # public docs: no token needed
                 if parsed.path == "/api/health":
                     # "assets" catches a hub whose bundled files vanished (e.g. a deleted unpack dir).
-                    return self._json({"ok": True, "app": "dcode", "version": __version__,
+                    return self._json({"ok": True, "app": "dcode", "version": __version__, "build": build_id(),
                                        "assets": (WEB_DIR / "index.html").is_file()})
                 if parsed.path == "/api/openapi.json" and self._host_ok():
                     from .openapi import spec  # the API written down: routes only, nothing private
@@ -512,7 +536,7 @@ class Hub:
     # --- lifecycle ------------------------------------------------------------------------
     def serve(self) -> None:
         write_private_json(hub_file(), {"pid": os.getpid(), "port": self.port, "url": self.url,
-                                        "version": __version__, "started": self.started})
+                                        "version": __version__, "build": build_id(), "started": self.started})
         from .schedules import Scheduler
 
         self.scheduler = Scheduler(env=_clean_child_env()).start()
@@ -579,7 +603,8 @@ class Hub:
 
     def _api_get(self, handler: _Handler, path: str, query: dict[str, list[str]]) -> None:
         if path == "/api/hub":
-            return handler._json({"version": __version__, "user": _username(), "home": str(run_dir().parent)})
+            return handler._json({"version": __version__, "build": build_id(), "user": _username(),
+                                  "home": str(run_dir().parent)})
         if path == "/api/sessions":
             return handler._json(self._sessions_with_state())
         if path == "/api/threads":
@@ -1178,9 +1203,10 @@ def hub_healthy(info: dict[str, Any] | None) -> bool:
 
 
 def hub_usable(info: dict[str, Any] | None) -> bool:
-    """Healthy, same Dcode version, and its web files are present."""
+    """Healthy, the same Dcode build (not only the same version), and its web files are present."""
     health = hub_health(info)
-    return bool(health) and health.get("version") == __version__ and health.get("assets", True) is not False
+    return (bool(health) and health.get("version") == __version__ and health.get("build") == build_id()
+            and health.get("assets", True) is not False)
 
 
 def _retire_hub(info: dict[str, Any] | None, wait: float = 4.0) -> None:
@@ -1215,7 +1241,7 @@ def ensure_hub(port: int = 0, wait: float = 8.0) -> str | None:
     if hub_usable(info):
         return str(info["url"])  # type: ignore[index]
     if hub_healthy(info):
-        _retire_hub(info)  # another Dcode version, or its files are gone: replace it
+        _retire_hub(info)  # another Dcode version or build, or its files are gone: replace it
     if getattr(sys, "frozen", False):
         command = [sys.executable, "hub"]
     else:
