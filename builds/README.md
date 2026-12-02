@@ -5,7 +5,7 @@ Ready-made binaries, so a new machine can run Dcode without building it first.
 | File | Platform | Built from | Reports version |
 |---|---|---|---|
 | `macos-arm64/dcode` | macOS, Apple Silicon | commit `0456097` on 2026-10-07 (0.3.1 plus the unreleased Phase 3 work) | 0.3.1 |
-| `linux-amd64/` (`.deb`, `.rpm`, `.tar.gz`, `.vsix`) | Linux x86_64, any distribution with glibc 2.28 or newer (built on AlmaLinux 8 with `make packages`) | `Release 1.0.0` plus the web UI output fix (tag `v1.0.0`), 2026-11-20 | 1.0.0 |
+| `linux-amd64/` (`.deb`, `.rpm`, `.tar.gz`, `.vsix`) | Linux x86_64, any distribution with glibc 2.28 or newer (built on AlmaLinux 8 with `make packages`) | `Release 1.0.0` plus the web UI output fix and the hub build check (tag `v1.0.0`), 2026-12-02 | 1.0.0 |
 
 SHA-256 of `macos-arm64/dcode`: `fb577199db5ab6e731de7f2fc893fb6f2dc10930c6726ac6d06ba239b835c4d8`
 
@@ -23,10 +23,10 @@ It passed all 31 checks of `docs/dev/terminal_e2e.py --binary`.
 SHA-256:
 
 ```
-1be573f02c46d4daf0499f1c18b4a0a5b6c351d885263459c8ab89f98e9c1199  dcode-1.0.0-1.x86_64.rpm
-ea9380b4655aaf55638a569c1b5b13547102e4d6b0a1e7bd3b44ddaa40c2a07d  dcode_1.0.0_amd64.deb
-1085732cec518f190136867187ef4a120d9a7622ca2e4422d9c5580b6724ff4c  dcode-1.0.0-linux-x86_64.tar.gz
-60f170effdaa4368fbc4cdd0e9434ebacf392f7900eb95b02609931098faa2d6  dcode-1.0.0.vsix
+38c6327f1dca665a06324fb1589e2189b785002173d264506070e04bd26b6788  dcode-1.0.0-1.x86_64.rpm
+def82c47db5e25de8ff5bef61c0ce2253171d11cb4255c9c173c202ac3a2b08c  dcode_1.0.0_amd64.deb
+36d5f33f24e279471932458051768de5596a30545546a4832d2ae0538484c9be  dcode-1.0.0-linux-x86_64.tar.gz
+fdea174f40681dcf726dd1535cbf21c7a738c114feac507e1331fd4b4a9116ca  dcode-1.0.0.vsix
 ```
 
 ```bash
