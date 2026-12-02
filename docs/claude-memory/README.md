@@ -1,6 +1,6 @@
 # Claude Code session memory
 
-A copy of Claude Code's memory files for this project, taken on 2026-10-07, so work can continue on another machine with the same context.
+A copy of Claude Code's memory files for this project, first taken on 2026-10-07 and refreshed since (last 2026-12-02), so work can continue on another machine with the same context.
 
 | File | What it holds |
 |---|---|
